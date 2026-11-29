@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VÉLOURA ATELIER | Luxury E-Commerce Storefront Demo</title>
+  <meta name="description" content="Live interactive e-commerce demo featuring instant cart drawer, category filtering, and variant selection." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #faf8f5;
+      --card: #ffffff;
+      --ink: #181615;
+      --muted: #6b6560;
+      --accent: #b86b43;
+      --border: #eae5de;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    .demo-banner {
+      background: #111827;
+      color: #fff;
+      padding: 10px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .demo-banner a { color: #fbbf24; text-decoration: none; font-weight: 600; }
+    .demo-cta {
+      background: #fbbf24;
+      color: #111827 !important;
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+    header {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 20px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+    }
+    .logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+    .cart-btn {
+      background: var(--ink);
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .cart-count {
+      background: var(--accent);
+      color: #fff;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+    }
+    .hero {
+      max-width: 1280px;
+      margin: 36px auto;
+      padding: 60px 48px;
+      background: linear-gradient(120deg, #1f1c1a, #332c28);
+      color: #fff;
+      border-radius: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 40px;
+    }
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(36px, 4.5vw, 56px);
+      line-height: 1.08;
+      margin-bottom: 16px;
+    }
+    .hero p { color: #d6cfc9; max-width: 480px; margin-bottom: 24px; }
+    .shop-section {
+      max-width: 1280px;
+      margin: 0 auto 80px;
+      padding: 0 24px;
+    }
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .filters { display: flex; gap: 10px; flex-wrap: wrap; }
+    .filter-btn {
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 24px;
+    }
+    .product-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: flex;
+      flex-direction: column;
+    }
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.06);
+    }
+    .product-img {
+      height: 220px;
+      background: #f3efe9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 64px;
+      position: relative;
+    }
+    .badge {
+      position: absolute;
+      top: 12px; left: 12px;
+      background: var(--ink);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+    .product-body { padding: 20px; flex: 1; display: flex; flex-direction: column; }
+    .product-cat { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); }
+    .product-title { font-size: 17px; font-weight: 700; margin: 4px 0 8px; }
+    .product-price { font-size: 18px; font-weight: 700; color: var(--accent); margin-bottom: 14px; }
+    .swatches { display: flex; gap: 8px; margin-bottom: 16px; }
+    .swatch {
+      width: 18px; height: 18px; border-radius: 50%; border: 2px solid #fff;
+      box-shadow: 0 0 0 1px #ccc; cursor: pointer;
+    }
+    .swatch.active { box-shadow: 0 0 0 2px var(--ink); }
+    .add-btn {
+      margin-top: auto;
+      width: 100%;
+      background: var(--ink);
+      color: #fff;
+      border: none;
+      padding: 12px;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .add-btn:hover { background: var(--accent); }
+    /* Slide-out Cart Drawer */
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      z-index: 2000;
+      justify-content: flex-end;
+    }
+    .drawer-backdrop.open { display: flex; }
+    .drawer {
+      width: 100%;
+      max-width: 420px;
+      background: #fff;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      padding: 24px;
+      box-shadow: -10px 0 40px rgba(0,0,0,0.15);
+    }
+    .drawer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .cart-items { flex: 1; overflow-y: auto; padding: 16px 0; }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .qty-ctrl { display: flex; align-items: center; gap: 8px; }
+    .qty-btn {
+      width: 26px; height: 26px; border-radius: 6px; border: 1px solid var(--border);
+      background: #faf8f5; cursor: pointer; font-weight: bold;
+    }
+    .drawer-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+    }
+    .checkout-btn {
+      width: 100%;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      margin-top: 12px;
+    }
+    @media (max-width: 768px) {
+      .hero { flex-direction: column; padding: 36px 24px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-banner">
+    <a href="../index.html">← Back to Web Studio Portfolio</a>
+    <span>LIVE INTERACTIVE DEMO: <strong>Luxury E-Commerce Storefront</strong></span>
+    <a href="https://wa.me/905377029954?text=Hello!%20I%20tested%20your%20Luxury%20E-Commerce%20Store%20Demo%20and%20want%20to%20launch%20my%20online%20store." target="_blank" class="demo-cta">Order Similar Store ($1,290)</a>
+  </div>
+
+  <header>
+    <div class="logo">VÉLOURA</div>
+    <button class="cart-btn" onclick="toggleCart(true)">
+      <span>Shopping Bag</span>
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </header>
+
+  <section class="hero">
+    <div>
+      <div style="font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: #d4a373; margin-bottom: 12px;">Autumn / Winter Collection</div>
+      <h1>Crafted Objects for Modern Living.</h1>
+      <p>Try the live storefront experience: filter categories, select product finishes, and test the real-time shopping cart drawer.</p>
+      <a href="#catalog" class="cart-btn" style="background: #b86b43; text-decoration: none;">Shop Collection ↓</a>
+    </div>
+    <div style="font-size: 96px; opacity: 0.9;">⌚</div>
+  </section>
+
+  <section class="shop-section" id="catalog">
+    <div class="toolbar">
+      <h2 style="font-family: 'Cormorant Garamond', serif; font-size: 32px;">Curated Essentials</h2>
+      <div class="filters">
+        <button class="filter-btn active" onclick="filterCat('all', this)">All Products</button>
+        <button class="filter-btn" onclick="filterCat('watches', this)">Timepieces</button>
+        <button class="filter-btn" onclick="filterCat('leather', this)">Leather Goods</button>
+        <button class="filter-btn" onclick="filterCat('audio', this)">Acoustic Audio</button>
+      </div>
+    </div>
+
+    <div class="grid" id="productGrid"></div>
+  </section>
+
+  <!-- Cart Drawer -->
+  <div class="drawer-backdrop" id="cartDrawer" onclick="if(event.target===this) toggleCart(false)">
+    <div class="drawer">
+      <div class="drawer-header">
+        <h3>Your Shopping Bag</h3>
+        <button onclick="toggleCart(false)" style="border:none; background:none; font-size:20px; cursor:pointer;">✕</button>
+      </div>
+      <div style="background:#f3efe9; padding:10px; border-radius:8px; font-size:12px; margin-top:12px; text-align:center;" id="shippingMsg">
+        Add $250 more for complimentary Express DHL Shipping
+      </div>
+      <div class="cart-items" id="cartItems"></div>
+      <div class="drawer-footer">
+        <div style="display:flex; justify-content:space-between; font-weight:700; font-size:18px;">
+          <span>Subtotal</span>
+          <span id="cartSubtotal">$0</span>
+        </div>
+        <button class="checkout-btn" onclick="simulateCheckout()">Proceed to Checkout →</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const products = [
+      { id: 1, name: 'Chronograph No. 04', cat: 'watches', price: 340, icon: '⌚', badge: 'Bestseller', colors: ['#181615', '#b86b43', '#475569'] },
+      { id: 2, name: 'Milano Weekender Tote', cat: 'leather', price: 290, icon: '👜', badge: 'Italian Calfskin', colors: ['#5c3a21', '#181615'] },
+      { id: 3, name: 'Studio Reference ANC', cat: 'audio', price: 420, icon: '🎧', badge: 'New', colors: ['#181615', '#d6cfc9'] },
+      { id: 4, name: 'Minimalist Cardholder', cat: 'leather', price: 95, icon: '💳', badge: '', colors: ['#b86b43', '#181615', '#14532d'] },
+      { id: 5, name: 'Automatic Diver 40mm', cat: 'watches', price: 580, icon: '⏱️', badge: 'Limited', colors: ['#0f172a', '#b86b43'] },
+      { id: 6, name: 'Portable Hi-Fi Speaker', cat: 'audio', price: 260, icon: '🔊', badge: '', colors: ['#332c28', '#d6cfc9'] },
+    ];
+    let cart = [];
+    let currentCat = 'all';
+
+    function renderProducts() {
+      const grid = document.getElementById('productGrid');
+      const filtered = currentCat === 'all' ? products : products.filter(p => p.cat === currentCat);
+      grid.innerHTML = filtered.map(p => `
+        <div class="product-card">
+          <div class="product-img">
+            ${p.badge ? `<span class="badge">${p.badge}</span>` : ''}
+            <span>${p.icon}</span>
+          </div>
+          <div class="product-body">
+            <div class="product-cat">${p.cat}</div>
+            <div class="product-title">${p.name}</div>
+            <div class="product-price">$${p.price}</div>
+            <div class="swatches">
+              ${p.colors.map((c, idx) => `<span class="swatch ${idx===0?'active':''}" style="background:${c}" onclick="this.parentNode.querySelectorAll('.swatch').forEach(s=>s.classList.remove('active'));this.classList.add('active');"></span>`).join('')}
+            </div>
+            <button class="add-btn" onclick="addToCart(${p.id})">Add to Bag — $${p.price}</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterCat(cat, btn) {
+      currentCat = cat;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderProducts();
+    }
+
+    function addToCart(id) {
+      const prod = products.find(p => p.id === id);
+      const existing = cart.find(i => i.id === id);
+      if (existing) existing.qty += 1;
+      else cart.push({ ...prod, qty: 1 });
+      updateCartUI();
+      toggleCart(true);
+    }
+
+    function changeQty(id, delta) {
+      const item = cart.find(i => i.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) cart = cart.filter(i => i.id !== id);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const count = cart.reduce((s, i) => s + i.qty, 0);
+      const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      document.getElementById('cartCount').textContent = count;
+      document.getElementById('cartSubtotal').textContent = '$' + subtotal.toLocaleString();
+      const shippingEl = document.getElementById('shippingMsg');
+      if (subtotal >= 250) {
+        shippingEl.textContent = '✓ Complimentary Express DHL Shipping Unlocked!';
+        shippingEl.style.background = '#dcfce7';
+        shippingEl.style.color = '#166534';
+      } else {
+        shippingEl.textContent = `Add $${250 - subtotal} more for complimentary Express DHL Shipping`;
+        shippingEl.style.background = '#f3efe9';
+        shippingEl.style.color = '#181615';
+      }
+      const itemsEl = document.getElementById('cartItems');
+      if (cart.length === 0) {
+        itemsEl.innerHTML = '<p style="text-align:center; color:#6b6560; margin-top:40px;">Your bag is currently empty.</p>';
+      } else {
+        itemsEl.innerHTML = cart.map(i => `
+          <div class="cart-item">
+            <div>
+              <div style="font-weight:700; font-size:14px;">${i.icon} ${i.name}</div>
+              <div style="font-size:12px; color:#6b6560;">$${i.price} each</div>
+            </div>
+            <div class="qty-ctrl">
+              <button class="qty-btn" onclick="changeQty(${i.id}, -1)">-</button>
+              <span style="font-weight:600; font-size:14px;">${i.qty}</span>
+              <button class="qty-btn" onclick="changeQty(${i.id}, 1)">+</button>
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    function toggleCart(open) {
+      document.getElementById('cartDrawer').classList.toggle('open', open);
+    }
+
+    function simulateCheckout() {
+      if (cart.length === 0) { alert('Add a product first to test checkout!'); return; }
+      alert('Demo Checkout Successful! We can integrate Stripe, PayPal, Apple Pay, or Shopify into your custom store.');
+    }
+
+    renderProducts();
+    updateCartUI();
+  </script>
+</body>
+</html>
