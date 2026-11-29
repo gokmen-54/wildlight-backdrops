@@ -872,6 +872,20 @@ def sync_and_deploy():
     # Generate sitemap.xml and robots.txt for Google & Pinterest
     sitemap_path = os.path.join(SHOWCASE_DIR, "sitemap.xml")
     today = datetime.now().strftime("%Y-%m-%d")
+    demo_slugs = [
+        "corporate-business.html", "ecommerce-store.html", "admin-dashboard.html",
+        "medical-clinic.html", "real-estate.html", "restaurant-bistro.html",
+        "law-firm.html", "boutique-hotel.html", "fitness-wellness.html",
+        "automotive-luxury.html", "industrial-factory.html", "beauty-skincare.html"
+    ]
+    demo_urls_xml = "\n".join([
+        f"""  <url>
+    <loc>https://gokmen-54.github.io/wildlight-backdrops/web-studio/demos/{slug}</loc>
+    <lastmod>{today}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>""" for slug in demo_slugs
+    ])
     with open(sitemap_path, "w", encoding="utf-8") as f:
         f.write(f"""<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -887,24 +901,7 @@ def sync_and_deploy():
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
-  <url>
-    <loc>https://gokmen-54.github.io/wildlight-backdrops/web-studio/demos/corporate-business.html</loc>
-    <lastmod>{today}</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://gokmen-54.github.io/wildlight-backdrops/web-studio/demos/ecommerce-store.html</loc>
-    <lastmod>{today}</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://gokmen-54.github.io/wildlight-backdrops/web-studio/demos/admin-dashboard.html</loc>
-    <lastmod>{today}</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-  </url>
+{demo_urls_xml}
 </urlset>
 """)
 
