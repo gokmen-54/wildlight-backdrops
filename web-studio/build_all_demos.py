@@ -813,6 +813,12 @@ def render_outreach(lang):
     is_tr = (lang == "tr")
     base_url = "https://muhendislik.gkmelektrik.com/web-tasarim/demos/" if is_tr else "https://gokmen-54.github.io/wildlight-backdrops/web-studio/demos/"
     options = "".join([f'<option value="{ind["slug"]}" data-tag="{ind[lang]["tag"]}">{ind[lang]["tag"]} — {ind[lang]["brand"]}</option>' for ind in INDUSTRIES])
+    default_biz = '"İşletmeniz"' if is_tr else '"your team"'
+    msg_expr = (
+        '`Merhaba ${biz} ekibi,\\n\\nWeb sitenizi mobilde incelerken müşteri dönüşümünü ve hızını etkileyen birkaç kritik detay fark ettim. Sizin sektörünüze (${tag}) özel çalışan, otomatik teklif/randevu toplayan canlı bir önizleme hazırladım:\\n\\n👉 Canlı Demo: ${link}\\n\\nİsterseniz mevcut siteniz için 60 saniyelik ücretsiz iyileştirme özetini de paylaşabilirim.`'
+        if is_tr else
+        '`Hi ${biz} team,\\n\\nI noticed a couple of mobile speed and conversion gaps on your current website while browsing. I put together a live interactive prototype tailored for ${tag} with built-in lead/booking automation:\\n\\n👉 Live Interactive Demo: ${link}\\n\\nHappy to send over a quick 60-second audit showing how this can lift your inbound inquiries—want me to share it?`'
+    )
     return f"""<!DOCTYPE html>
 <html lang="{lang}">
 <head>
@@ -846,12 +852,12 @@ def render_outreach(lang):
   </div>
   <script>
     function gen() {{
-      const biz = document.getElementById('biz').value.trim() || ({'"İşletmeniz"' if is_tr else '"your team"'});
+      const biz = document.getElementById('biz').value.trim() || {default_biz};
       const sel = document.getElementById('ind');
       const slug = sel.value;
       const tag = sel.options[sel.selectedIndex].dataset.tag;
       const link = "{base_url}" + slug;
-      const msg = {f'`Merhaba ${{biz}} ekibi,\\n\\nWeb sitenizi mobilde incelerken müşteri dönüşümünü ve hızını etkileyen birkaç kritik detay fark ettim. Sizin sektörünüze (${{tag}}) özel çalışan, otomatik teklif/randevu toplayan canlı bir önizleme hazırladım:\\n\\n👉 Canlı Demo: ${{link}}\\n\\nİsterseniz mevcut siteniz için 60 saniyelik ücretsiz iyileştirme özetini de paylaşabilirim.`' if is_tr else f'`Hi ${{biz}} team,\\n\\nI noticed a couple of mobile speed and conversion gaps on your current website while browsing. I put together a live interactive prototype tailored for ${{tag}} with built-in lead/booking automation:\\n\\n👉 Live Interactive Demo: ${{link}}\\n\\nHappy to send over a quick 60-second audit showing how this can lift your inbound inquiries—want me to share it?`'};
+      const msg = {msg_expr};
       document.getElementById('out').value = msg;
     }}
     function copyOut() {{
