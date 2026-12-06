@@ -382,8 +382,8 @@ def build_page_html(listings):
       <!-- Quick Nav -->
       <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-300">
         <a href="#products" class="hover:text-amber-400 transition">Featured Designs</a>
+        <a href="./atelier/" class="text-emerald-400 hover:text-emerald-300 transition font-bold">🛍️ Atelier POD Store</a>
         <a href="./web-studio/" class="text-sky-400 hover:text-sky-300 transition font-bold">💻 Web &amp; Software Studio</a>
-        <a href="#how-it-works" class="hover:text-amber-400 transition">How Direct Orders Work</a>
         <a href="#reviews" class="hover:text-amber-400 transition">Customer Reviews</a>
       </nav>
 
@@ -894,6 +894,12 @@ def sync_and_deploy():
     <lastmod>{today}</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://gokmen-54.github.io/wildlight-backdrops/atelier/</loc>
+    <lastmod>{today}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
   </url>
   <url>
     <loc>https://gokmen-54.github.io/wildlight-backdrops/web-studio/</loc>
