@@ -707,9 +707,9 @@ def render_demo(ind, lang):
 
 def render_hub(lang):
     is_tr = (lang == "tr")
-    title = "GKM Web & Yazılım Stüdyosu | 12 Sektöre Özel Canlı Demo" if is_tr else "Wildlight Web Studio | 12 Bespoke Industry Web Demos"
-    h1 = "İşletmeler İçin <span>Yüksek Dönüşümlü</span> Web Siteleri, E-Ticaret &amp; Admin Panelleri." if is_tr else "Bespoke Websites, <span>E-Commerce</span> &amp; SaaS Dashboards for Every Industry."
-    sub = "Sektörünüze özel gerçek fotoğraf, renk psikolojisi ve interaktif araçlarla hazırlanmış 12 canlı demoyu aşağıdan bizzat test edin." if is_tr else "Explore 12 live, interactive industry prototypes engineered with bespoke photography, conversion psychology, and sub-second performance."
+    title = "GKM AI Otomasyon & Web Stüdyosu | 12 Sektöre Özel Canlı Sistem" if is_tr else "Wildlight AI Automation & Web Studio | 12 Live Industry Systems"
+    h1 = "İşletmeler İçin <span>AI Otomasyon</span>, E-Ticaret &amp; Yüksek Dönüşümlü Web Sistemleri." if is_tr else "AI Workflow Automation, <span>E-Commerce</span> &amp; High-Converting Web Systems."
+    sub = "Sadece tasarım değil; sipariş, randevu, teklif ve müşteri takibini otomatikleştiren 12 sektörel canlı sistemi bizzat test edin." if is_tr else "Don't just buy a static site—deploy automated lead capture, e-commerce checkouts, and custom SaaS/ERP panels. Test 12 live prototypes below."
     
     cards = ""
     for ind in INDUSTRIES:
@@ -809,15 +809,72 @@ def render_hub(lang):
 </html>"""
 
 
+def render_outreach(lang):
+    is_tr = (lang == "tr")
+    base_url = "https://muhendislik.gkmelektrik.com/web-tasarim/demos/" if is_tr else "https://gokmen-54.github.io/wildlight-backdrops/web-studio/demos/"
+    options = "".join([f'<option value="{ind["slug"]}" data-tag="{ind[lang]["tag"]}">{ind[lang]["tag"]} — {ind[lang]["brand"]}</option>' for ind in INDUSTRIES])
+    return f"""<!DOCTYPE html>
+<html lang="{lang}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{'Müşteri Teklif & Outreach Üretici' if is_tr else 'Client Pitch & Outreach Generator'}</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {{ font-family:'Inter',sans-serif; background:#050811; color:#f8fafc; margin:0; padding:32px 20px; }}
+    .wrap {{ max-width:760px; margin:0 auto; background:#0c1222; border:1px solid rgba(255,255,255,0.1); border-radius:20px; padding:32px; }}
+    h1 {{ font-size:24px; margin-bottom:8px; }}
+    p {{ color:#94a3b8; font-size:14px; margin-bottom:24px; }}
+    label {{ display:block; font-size:13px; font-weight:600; margin:14px 0 6px; color:#cbd5e1; }}
+    select, input, textarea {{ width:100%; padding:12px; border-radius:10px; background:#050811; border:1px solid rgba(255,255,255,0.14); color:#fff; font-size:14px; }}
+    .btn {{ background:linear-gradient(135deg,#38bdf8,#6366f1); color:#fff; border:none; padding:12px 20px; border-radius:10px; font-weight:700; cursor:pointer; margin-top:16px; }}
+    a.back {{ color:#38bdf8; text-decoration:none; font-size:13px; font-weight:600; }}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <a href="index.html" class="back">← {'Demolara Dön' if is_tr else 'Back to Demos'}</a>
+    <h1 style="margin-top:14px;">{'🎯 2 Adımlı Müşteri Teklif & Demo Gönderici' if is_tr else '🎯 2-Step Client Outreach Pitch Generator'}</h1>
+    <p>{'Web sitesi eski veya mobil uyumsuz bir işletme bulduğunuzda, sektörünü seçip anında canlı demo linkli ilk mesajı kopyalayın.' if is_tr else 'Find a business with an outdated or slow website, pick their industry, and generate a high-converting 3-line audit message with a live demo.'}</p>
+    <label>{'Hedef İşletme Adı' if is_tr else 'Prospect Company Name'}</label>
+    <input id="biz" placeholder="{'Örn: Yıldız Diş Kliniği' if is_tr else 'e.g. Apex Dental Clinic'}" oninput="gen()" />
+    <label>{'Sektör & Canlı Demo Seç' if is_tr else 'Select Industry Live Demo'}</label>
+    <select id="ind" onchange="gen()">{options}</select>
+    <label>{'Hazır Mesaj (Kopyala & WhatsApp / E-posta / LinkedIn ile Gönder)' if is_tr else 'Ready-to-Send Pitch (Copy & Send via Email / LinkedIn / WhatsApp)'}</label>
+    <textarea id="out" rows="8"></textarea>
+    <button class="btn" onclick="copyOut()">{'Mesajı Kopyala' if is_tr else 'Copy Message'}</button>
+  </div>
+  <script>
+    function gen() {{
+      const biz = document.getElementById('biz').value.trim() || ({'"İşletmeniz"' if is_tr else '"your team"'});
+      const sel = document.getElementById('ind');
+      const slug = sel.value;
+      const tag = sel.options[sel.selectedIndex].dataset.tag;
+      const link = "{base_url}" + slug;
+      const msg = {f'`Merhaba ${{biz}} ekibi,\\n\\nWeb sitenizi mobilde incelerken müşteri dönüşümünü ve hızını etkileyen birkaç kritik detay fark ettim. Sizin sektörünüze (${{tag}}) özel çalışan, otomatik teklif/randevu toplayan canlı bir önizleme hazırladım:\\n\\n👉 Canlı Demo: ${{link}}\\n\\nİsterseniz mevcut siteniz için 60 saniyelik ücretsiz iyileştirme özetini de paylaşabilirim.`' if is_tr else f'`Hi ${{biz}} team,\\n\\nI noticed a couple of mobile speed and conversion gaps on your current website while browsing. I put together a live interactive prototype tailored for ${{tag}} with built-in lead/booking automation:\\n\\n👉 Live Interactive Demo: ${{link}}\\n\\nHappy to send over a quick 60-second audit showing how this can lift your inbound inquiries—want me to share it?`'};
+      document.getElementById('out').value = msg;
+    }}
+    function copyOut() {{
+      navigator.clipboard.writeText(document.getElementById('out').value);
+      alert('{'Kopyalandı!' if is_tr else 'Copied!'}');
+    }}
+    gen();
+  </script>
+</body>
+</html>"""
+
+
 def build_edition(target_dir, lang):
     demos_dir = os.path.join(target_dir, "demos")
     os.makedirs(demos_dir, exist_ok=True)
     with open(os.path.join(target_dir, "index.html"), "w", encoding="utf-8") as f:
         f.write(render_hub(lang))
+    with open(os.path.join(target_dir, "outreach.html"), "w", encoding="utf-8") as f:
+        f.write(render_outreach(lang))
     for ind in INDUSTRIES:
         with open(os.path.join(demos_dir, ind["slug"]), "w", encoding="utf-8") as f:
             f.write(render_demo(ind, lang))
-    print(f"[+] Built 12 {lang.upper()} demos + hub in {target_dir}")
+    print(f"[+] Built 12 {lang.upper()} demos + hub + outreach in {target_dir}")
 
 
 if __name__ == "__main__":
