@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">
+  <channel>
+    <title>Wildlight Atelier | Minimalist Hoodies, Fine Art Canvas &amp; Desk Mats</title>
+    <link>https://gokmen-54.github.io/wildlight-backdrops/atelier/</link>
+    <description>Original minimalist creator apparel, architectural wall art, and ergonomic desk mats shipped worldwide.</description>
+    <item>
+      <g:id>atelier-hoodie-01</g:id>
+      <title>Eclipse Peak 450gsm Heavyweight Hoodie | Minimalist Geometric Streetwear</title>
+      <description>Boxy drop-shoulder 450gsm heavyweight cotton hoodie featuring an original fine-line eclipse peak emblem. Worldwide fulfillment.</description>
+      <link>https://gokmen-54.github.io/wildlight-backdrops/atelier/#catalog</link>
+      <g:image_link>https://gokmen-54.github.io/wildlight-backdrops/atelier/assets/design_hoodie_minimalist.jpg</g:image_link>
+      <g:price>54.00 USD</g:price>
+      <g:availability>in stock</g:availability>
+    </item>
+    <item>
+      <g:id>atelier-canvas-02</g:id>
+      <title>Mediterranean Arch Minimalist Fine Art Canvas Print 24x36 | Warm Home Office Wall Decor</title>
+      <description>Original sunlit brutalist concrete arch and palm shadow fine-art gallery canvas print on solid pine frame.</description>
+      <link>https://gokmen-54.github.io/wildlight-backdrops/atelier/#catalog</link>
+      <g:image_link>https://gokmen-54.github.io/wildlight-backdrops/atelier/assets/design_canvas_arch.jpg</g:image_link>
+      <g:price>65.00 USD</g:price>
+      <g:availability>in stock</g:availability>
+    </item>
+    <item>
+      <g:id>atelier-deskmat-03</g:id>
+      <title>Bronze Topographic Minimalist Desk Mat 900x400mm | Architect &amp; Developer Desk Setup</title>
+      <description>4mm stitched neoprene ergonomic desk mat with brushed bronze topographic contour lines on matte charcoal.</description>
+      <link>https://gokmen-54.github.io/wildlight-backdrops/atelier/#catalog</link>
+      <g:image_link>https://gokmen-54.github.io/wildlight-backdrops/atelier/assets/design_deskmat_topo.jpg</g:image_link>
+      <g:price>34.00 USD</g:price>
+      <g:availability>in stock</g:availability>
+    </item>
+  </channel>
+</rss>
