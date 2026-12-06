@@ -151,19 +151,42 @@
           <span>Total</span>
           <span id="subtotal">$0</span>
         </div>
-        <button class="add-btn" style="background:var(--accent);" onclick="checkoutOrder()">Complete Order via Direct Studio →</button>
+        <button class="add-btn" style="background:var(--accent);" onclick="checkoutOrder()">Proceed to Secure Checkout →</button>
+        <p style="font-size:11px; color:var(--muted); text-align:center; margin-top:8px;">Visa • Mastercard • Apple Pay • Printify / iyzico Ready</p>
       </div>
     </div>
   </div>
 
+  <!-- Payment Gateway / Checkout Modal -->
+  <div class="drawer-bg" id="payModal" style="justify-content:center; align-items:center;" onclick="if(event.target===this) this.classList.remove('open')">
+    <div style="background:#fff; width:92%; max-width:460px; border-radius:20px; padding:28px; box-shadow:0 24px 60px rgba(0,0,0,0.25);">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <h3 style="font-size:19px;">Secure Online Checkout</h3>
+        <button onclick="document.getElementById('payModal').classList.remove('open')" style="border:none; background:none; font-size:20px; cursor:pointer;">✕</button>
+      </div>
+      <div id="orderSummaryBox" style="background:var(--bg); border:1px solid var(--border); padding:12px; border-radius:10px; font-size:13px; margin-bottom:16px;"></div>
+      <label style="display:block; font-size:12px; font-weight:600; margin-bottom:6px;">Your Email (for tracking &amp; receipt)</label>
+      <input type="email" id="custEmail" placeholder="you@example.com" style="width:100%; padding:11px; border:1px solid var(--border); border-radius:10px; margin-bottom:12px;" />
+      <label style="display:block; font-size:12px; font-weight:600; margin-bottom:6px;">Shipping Address</label>
+      <input type="text" id="custAddr" placeholder="Street, City, Country, Postal Code" style="width:100%; padding:11px; border:1px solid var(--border); border-radius:10px; margin-bottom:16px;" />
+      <button class="add-btn" style="background:var(--accent);" onclick="submitDirectCheckout()">Pay &amp; Complete Order →</button>
+    </div>
+  </div>
+
   <script>
+    // Configure your live Printify Pop-Up Store, Shopier, iyzico, or Stripe Payment Link here:
+    const PAYMENT_CONFIG = {
+      checkoutBaseUrl: "", // e.g. "https://wildlight.printify.me" or "https://www.shopier.com/..."
+      merchantEmail: "gomoto253@gmail.com"
+    };
+
     const items = [
-      { id:1, cat:'hoodie', badge:'Bestseller • 450gsm', name:'Builder Heavyweight Hoodie (Obsidian)', desc:'Boxy drop-shoulder fit, 100% combed ring-spun cotton.', price:54, img:'https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=900&q=80' },
-      { id:2, cat:'wallart', badge:'Gallery Canvas 24x36"', name:'Nordic Monochrome Arch Print', desc:'Museum-grade matte cotton canvas on solid pine frame.', price:65, img:'https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&w=900&q=80' },
-      { id:3, cat:'desk', badge:'900x400mm Stitched', name:'Architect Topo Desk Mat', desc:'4mm anti-fray edge stitching, smooth micro-weave surface.', price:34, img:'https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?auto=format&fit=crop&w=900&q=80' },
-      { id:4, cat:'wallart', badge:'Minimalist Series', name:'Brutalist Light Study Canvas', desc:'Archival pigment inks rated 100+ years fade resistance.', price:69, img:'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80' },
-      { id:5, cat:'hoodie', badge:'Limited Capsule', name:'Dark Academia Heavy Crewneck', desc:'Garment-dyed heavyweight fleece for cool studio mornings.', price:49, img:'https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=900&q=80' },
-      { id:6, cat:'desk', badge:'Everyday Carry', name:'Minimalist Leather Studio Sleeve', desc:'Full-grain protective sleeve for 14"–16" workstations.', price:39, img:'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=900&q=80' }
+      { id:1, cat:'hoodie', badge:'Bestseller • 450gsm', name:'Builder Heavyweight Hoodie (Obsidian)', desc:'Boxy drop-shoulder fit, 100% combed ring-spun cotton.', price:54, img:'https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=900&q=80', payUrl:'' },
+      { id:2, cat:'wallart', badge:'Gallery Canvas 24x36"', name:'Nordic Monochrome Arch Print', desc:'Museum-grade matte cotton canvas on solid pine frame.', price:65, img:'https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&w=900&q=80', payUrl:'' },
+      { id:3, cat:'desk', badge:'900x400mm Stitched', name:'Architect Topo Desk Mat', desc:'4mm anti-fray edge stitching, smooth micro-weave surface.', price:34, img:'https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?auto=format&fit=crop&w=900&q=80', payUrl:'' },
+      { id:4, cat:'wallart', badge:'Minimalist Series', name:'Brutalist Light Study Canvas', desc:'Archival pigment inks rated 100+ years fade resistance.', price:69, img:'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80', payUrl:'' },
+      { id:5, cat:'hoodie', badge:'Limited Capsule', name:'Dark Academia Heavy Crewneck', desc:'Garment-dyed heavyweight fleece for cool studio mornings.', price:49, img:'https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=900&q=80', payUrl:'' },
+      { id:6, cat:'desk', badge:'Everyday Carry', name:'Minimalist Leather Studio Sleeve', desc:'Full-grain protective sleeve for 14"–16" workstations.', price:39, img:'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=900&q=80', payUrl:'' }
     ];
     let cat = 'all', cart = [];
     function render() {
@@ -217,10 +240,28 @@
     function toggleCart(o) { document.getElementById('drawer').classList.toggle('open', o); }
     function checkoutOrder() {
       if (!cart.length) { alert('Add an item first.'); return; }
+      if (cart.length === 1 && cart[0].payUrl) {
+        window.open(cart[0].payUrl, '_blank');
+        return;
+      }
+      if (PAYMENT_CONFIG.checkoutBaseUrl) {
+        window.open(PAYMENT_CONFIG.checkoutBaseUrl, '_blank');
+        return;
+      }
+      const summary = cart.map(i => `${i.qty}x ${i.name} ($${i.price})`).join('<br>');
+      const total = cart.reduce((s,i)=>s+i.qty*i.price,0);
+      document.getElementById('orderSummaryBox').innerHTML = `${summary}<hr style="margin:8px 0;border:none;border-top:1px solid #ddd;"/><strong>Total: $${total}</strong>`;
+      toggleCart(false);
+      document.getElementById('payModal').classList.add('open');
+    }
+    function submitDirectCheckout() {
+      const email = document.getElementById('custEmail').value.trim();
+      const addr = document.getElementById('custAddr').value.trim();
+      if (!email || !addr) { alert('Please enter your email and shipping address.'); return; }
       const summary = cart.map(i => `${i.qty}x ${i.name} ($${i.price})`).join(', ');
       const total = cart.reduce((s,i)=>s+i.qty*i.price,0);
-      const msg = `Hello Wildlight Atelier! I would like to order:\n${summary}\nTotal: $${total}`;
-      window.open('https://wa.me/905377029954?text=' + encodeURIComponent(msg), '_blank');
+      const body = `Order Details:\n${summary}\nTotal: $${total}\n\nCustomer Email: ${email}\nShipping Address: ${addr}\n\nPlease send the secure card payment link.`;
+      window.location.href = `mailto:${PAYMENT_CONFIG.merchantEmail}?subject=${encodeURIComponent('New Wildlight Atelier Order ($' + total + ')')}&body=${encodeURIComponent(body)}`;
     }
     render(); updateCart();
   </script>
