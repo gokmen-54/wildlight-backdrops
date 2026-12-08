@@ -774,6 +774,7 @@ def render_hub(lang):
     <header>
       <a href="index.html" class="logo"><span class="logo-badge">W</span> {'GKM Web & Yazılım Stüdyosu' if is_tr else 'Wildlight Web Studio'}</a>
       <div style="display:flex; gap:12px; align-items:center;">
+        <a href="https://gokmen07.gumroad.com/l/feugbt" target="_blank" rel="noopener" style="background:linear-gradient(135deg,#f59e0b,#d97706); color:#050811; padding:10px 18px; border-radius:10px; text-decoration:none; font-weight:800; font-size:13px;">{'12 Şablon Kaynak Kodu Al ($49)' if is_tr else 'Buy All 12 Templates ($49)'}</a>
         <a href="https://wa.me/905377029954" target="_blank" class="wa-btn">{'WhatsApp Teklif Hattı' if is_tr else 'WhatsApp Direct Desk'}</a>
       </div>
     </header>
