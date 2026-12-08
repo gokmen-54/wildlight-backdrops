@@ -1,49 +1,8 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Client Pitch & Outreach Generator</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
-  <style>
-    body { font-family:'Inter',sans-serif; background:#050811; color:#f8fafc; margin:0; padding:32px 20px; }
-    .wrap { max-width:760px; margin:0 auto; background:#0c1222; border:1px solid rgba(255,255,255,0.1); border-radius:20px; padding:32px; }
-    h1 { font-size:24px; margin-bottom:8px; }
-    p { color:#94a3b8; font-size:14px; margin-bottom:24px; }
-    label { display:block; font-size:13px; font-weight:600; margin:14px 0 6px; color:#cbd5e1; }
-    select, input, textarea { width:100%; padding:12px; border-radius:10px; background:#050811; border:1px solid rgba(255,255,255,0.14); color:#fff; font-size:14px; }
-    .btn { background:linear-gradient(135deg,#38bdf8,#6366f1); color:#fff; border:none; padding:12px 20px; border-radius:10px; font-weight:700; cursor:pointer; margin-top:16px; }
-    a.back { color:#38bdf8; text-decoration:none; font-size:13px; font-weight:600; }
-  </style>
-</head>
-<body>
-  <div class="wrap">
-    <a href="index.html" class="back">← Back to Demos</a>
-    <h1 style="margin-top:14px;">🎯 2-Step Client Outreach Pitch Generator</h1>
-    <p>Find a business with an outdated or slow website, pick their industry, and generate a high-converting 3-line audit message with a live demo.</p>
-    <label>Prospect Company Name</label>
-    <input id="biz" placeholder="e.g. Apex Dental Clinic" oninput="gen()" />
-    <label>Select Industry Live Demo</label>
-    <select id="ind" onchange="gen()"><option value="corporate-business.html" data-tag="Corporate & B2B Consulting">Corporate & B2B Consulting — AETHERIS GLOBAL</option><option value="ecommerce-store.html" data-tag="Luxury E-Commerce Storefront">Luxury E-Commerce Storefront — VÉLOURA ATELIER</option><option value="admin-dashboard.html" data-tag="SaaS & Enterprise Admin Panel">SaaS & Enterprise Admin Panel — NEXUSOPS ERP</option><option value="medical-clinic.html" data-tag="Medical & Dental Aesthetics">Medical & Dental Aesthetics — AURADENT & CLINIC</option><option value="real-estate.html" data-tag="Luxury Real Estate & Architecture">Luxury Real Estate & Architecture — VANGUARD ESTATES</option><option value="restaurant-bistro.html" data-tag="Fine Dining & Boutique Cafe">Fine Dining & Boutique Cafe — L'OSTERIA AURELIA</option><option value="law-firm.html" data-tag="Law Firm & Legal Advisory">Law Firm & Legal Advisory — STERLING & VANCE LLP</option><option value="boutique-hotel.html" data-tag="Boutique Hotel & Hospitality">Boutique Hotel & Hospitality — AZUREA COVE RESORT</option><option value="fitness-wellness.html" data-tag="Fitness Studio & Athletic Club">Fitness Studio & Athletic Club — KINETIX LAB</option><option value="automotive-luxury.html" data-tag="Automotive Showroom & Detailing">Automotive Showroom & Detailing — APEX MOTORS & DETAIL</option><option value="industrial-factory.html" data-tag="Manufacturing, Automation & Energy">Manufacturing, Automation & Energy — TITANTECH INDUSTRIAL</option><option value="beauty-skincare.html" data-tag="Beauty Salon & Skincare Brand">Beauty Salon & Skincare Brand — LUMIÈRE BOTANICALS</option></select>
-    <label>Ready-to-Send Pitch (Copy & Send via Email / LinkedIn / WhatsApp)</label>
-    <textarea id="out" rows="8"></textarea>
-    <button class="btn" onclick="copyOut()">Copy Message</button>
-  </div>
-  <script>
-    function gen() {
-      const biz = document.getElementById('biz').value.trim() || "your team";
-      const sel = document.getElementById('ind');
-      const slug = sel.value;
-      const tag = sel.options[sel.selectedIndex].dataset.tag;
-      const link = "https://gokmen-54.github.io/wildlight-backdrops/web-studio/demos/" + slug;
-      const msg = `Hi ${biz} team,\n\nI noticed a couple of mobile speed and conversion gaps on your current website while browsing. I put together a live interactive prototype tailored for ${tag} with built-in lead/booking automation:\n\n👉 Live Interactive Demo: ${link}\n\nHappy to send over a quick 60-second audit showing how this can lift your inbound inquiries—want me to share it?`;
-      document.getElementById('out').value = msg;
-    }
-    function copyOut() {
-      navigator.clipboard.writeText(document.getElementById('out').value);
-      alert('Copied!');
-    }
-    gen();
-  </script>
-</body>
-</html>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Outreach Generator</title></head>
+<body style="font-family:Inter,sans-serif;background:#050811;color:#fff;padding:32px;"><div style="max-width:700px;margin:0 auto;background:#0c1222;padding:28px;border-radius:16px;">
+<a href="index.html" style="color:#38bdf8;text-decoration:none;">← Back</a><h2>Outreach Generator</h2>
+<input id="biz" placeholder="Company" oninput="gen()" style="width:100%;padding:10px;margin:12px 0;background:#050811;color:#fff;border:1px solid #334155;border-radius:8px;"/>
+<select id="ind" onchange="gen()" style="width:100%;padding:10px;margin-bottom:12px;background:#050811;color:#fff;border:1px solid #334155;border-radius:8px;"><option value="corporate-business.html" data-tag="Corporate & B2B Consulting">Corporate & B2B Consulting — AETHERIS GLOBAL</option><option value="ecommerce-store.html" data-tag="Luxury E-Commerce Storefront">Luxury E-Commerce Storefront — VÉLOURA ATELIER</option><option value="admin-dashboard.html" data-tag="SaaS & Enterprise Admin Panel">SaaS & Enterprise Admin Panel — NEXUSOPS ERP</option><option value="medical-clinic.html" data-tag="Medical & Dental Aesthetics">Medical & Dental Aesthetics — AURADENT CLINIC</option><option value="real-estate.html" data-tag="Luxury Real Estate & Architecture">Luxury Real Estate & Architecture — VANGUARD ESTATES</option><option value="restaurant-bistro.html" data-tag="Fine Dining & Boutique Cafe">Fine Dining & Boutique Cafe — L'OSTERIA AURELIA</option><option value="law-firm.html" data-tag="Law Firm & Legal Advisory">Law Firm & Legal Advisory — STERLING & VANCE LLP</option><option value="boutique-hotel.html" data-tag="Boutique Hotel & Hospitality">Boutique Hotel & Hospitality — AZUREA COVE RESORT</option><option value="fitness-wellness.html" data-tag="Fitness Studio & Athletic Club">Fitness Studio & Athletic Club — KINETIX LAB</option><option value="automotive-luxury.html" data-tag="Automotive Showroom & Detailing">Automotive Showroom & Detailing — APEX MOTORS & DETAIL</option><option value="industrial-factory.html" data-tag="Manufacturing, Automation & Energy">Manufacturing, Automation & Energy — TITANTECH INDUSTRIAL</option><option value="beauty-skincare.html" data-tag="Beauty Salon & Skincare Studio">Beauty Salon & Skincare Studio — LUMIÈRE ATELIER</option></select>
+<textarea id="out" rows="6" style="width:100%;padding:10px;background:#050811;color:#fff;border:1px solid #334155;border-radius:8px;"></textarea>
+</div><script>function gen(){const biz=document.getElementById('biz').value||"your team";const s=document.getElementById('ind');const link="https://gokmen-54.github.io/wildlight-backdrops/web-studio/demos/"+s.value;const tag=s.options[s.selectedIndex].dataset.tag;document.getElementById('out').value=`Hi ${biz} team,\n\nI put together a live interactive prototype tailored for ${tag}:\n\n👉 Live Demo: ${link}`;}gen();</script></body></html>

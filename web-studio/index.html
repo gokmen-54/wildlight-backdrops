@@ -1,247 +1,164 @@
-<!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Wildlight AI Automation & Web Studio | 12 Live Industry Systems</title>
-  <meta name="description" content="Don't just buy a static site—deploy automated lead capture, e-commerce checkouts, and custom SaaS/ERP panels. Test 12 live prototypes below." />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
-  <style>
-    :root { --bg:#050811; --surface:#0c1222; --border:rgba(255,255,255,0.09); --text:#f8fafc; --muted:#94a3b8; --accent:#38bdf8; }
-    * { box-sizing:border-box; margin:0; padding:0; }
-    body { font-family:'Inter',sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
-    .container { max-width:1260px; margin:0 auto; padding:0 24px; }
-    header { padding:22px 0; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); flex-wrap:wrap; gap:12px; }
-    .logo { font-weight:800; font-size:19px; color:#fff; text-decoration:none; display:flex; align-items:center; gap:10px; }
-    .logo-badge { background:linear-gradient(135deg,#38bdf8,#6366f1); padding:4px 10px; border-radius:8px; font-size:13px; }
-    .hero { text-align:center; padding:68px 0 42px; max-width:860px; margin:0 auto; }
-    h1 { font-family:'Playfair Display',serif; font-size:clamp(34px,5vw,58px); line-height:1.1; margin-bottom:18px; }
-    h1 span { background:linear-gradient(135deg,#38bdf8,#a5b4fc,#fbbf24); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
-    .hero p { color:var(--muted); font-size:17px; margin-bottom:28px; }
-    .filters { display:flex; justify-content:center; gap:10px; margin-bottom:36px; flex-wrap:wrap; }
-    .f-btn { background:var(--surface); color:var(--muted); border:1px solid var(--border); padding:9px 20px; border-radius:999px; font-weight:600; font-size:13px; cursor:pointer; }
-    .f-btn.active { background:var(--accent); color:#050811; border-color:var(--accent); }
-    .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(330px, 1fr)); gap:26px; padding-bottom:80px; }
-    .demo-card { background:var(--surface); border:1px solid var(--border); border-radius:18px; overflow:hidden; display:flex; flex-direction:column; transition:transform 0.25s, border-color 0.25s; }
-    .demo-card:hover { transform:translateY(-5px); border-color:rgba(56,189,248,0.5); }
-    .thumb-wrap { height:210px; position:relative; overflow:hidden; }
-    .thumb-wrap img { width:100%; height:100%; object-fit:cover; transition:transform 0.4s; }
-    .demo-card:hover .thumb-wrap img { transform:scale(1.06); }
-    .thumb-tag { position:absolute; bottom:12px; left:12px; font-size:11px; font-weight:700; padding:5px 10px; border-radius:6px; text-transform:uppercase; }
-    .card-content { padding:22px; flex:1; display:flex; flex-direction:column; }
-    .card-content h3 { font-size:18px; font-weight:700; }
-    .price-pill { font-size:12px; font-weight:700; color:#34d399; background:rgba(16,185,129,0.12); padding:3px 9px; border-radius:6px; }
-    .card-content p { color:var(--muted); font-size:13.5px; margin:8px 0 20px; flex:1; }
-    .launch-btn { display:block; text-align:center; background:linear-gradient(135deg,#38bdf8,#6366f1); color:#fff; text-decoration:none; padding:12px; border-radius:10px; font-weight:700; font-size:14px; }
-    .wa-btn { background:#10b981; color:#fff; padding:10px 20px; border-radius:10px; text-decoration:none; font-weight:700; font-size:13.5px; }
-    footer { border-top:1px solid var(--border); padding:32px 0; text-align:center; color:var(--muted); font-size:13px; }
-  </style>
-</head>
-<body>
-  <div class="container">
-    <header>
-      <a href="index.html" class="logo"><span class="logo-badge">W</span> Wildlight Web Studio</a>
-      <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
-        <a href="https://gokmen07.gumroad.com/l/krvuxu" target="_blank" rel="noopener" style="background:rgba(56,189,248,0.14); border:1px solid rgba(56,189,248,0.4); color:#38bdf8; padding:10px 16px; border-radius:10px; text-decoration:none; font-weight:700; font-size:13px;">Free B2B Template ($0+)</a>
-        <a href="https://gokmen07.gumroad.com/l/feugbt" target="_blank" rel="noopener" style="background:linear-gradient(135deg,#f59e0b,#d97706); color:#050811; padding:10px 18px; border-radius:10px; text-decoration:none; font-weight:800; font-size:13px;">Buy All 12 Templates ($49)</a>
-        <a href="https://wa.me/905377029954" target="_blank" class="wa-btn">WhatsApp Direct Desk</a>
-      </div>
-    </header>
-
-    <section class="hero">
-      <h1>AI Workflow Automation, <span>E-Commerce</span> &amp; High-Converting Web Systems.</h1>
-      <p>Don't just buy a static site—deploy automated lead capture, e-commerce checkouts, and custom SaaS/ERP panels. Test 12 live prototypes below.</p>
-      <div class="filters">
-        <button class="f-btn active" onclick="filterDemos('all', this)">All Industries (12)</button>
-        <button class="f-btn" onclick="filterDemos('business', this)">Corporate & B2B</button>
-        <button class="f-btn" onclick="filterDemos('ecommerce', this)">E-Commerce & SaaS</button>
-        <button class="f-btn" onclick="filterDemos('lifestyle', this)">Medical & Lifestyle</button>
-      </div>
-    </section>
-
-    <div class="grid" id="demoGrid">
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Wildlight AI Automation & Web Studio | 12 Live Industry Systems</title><meta name="description" content="12 bespoke industry systems built across 4 distinct UI architectures—test interactive menus, live carts, and SaaS telemetry."/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet"/>
+<style>
+  :root{--bg:#050811;--surface:#0c1222;--border:rgba(255,255,255,0.09);--text:#f8fafc;--muted:#94a3b8;--accent:#38bdf8;}
+  *{box-sizing:border-box;margin:0;padding:0;} body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;}
+  .container{max-width:1260px;margin:0 auto;padding:0 24px;} header{padding:22px 0;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);flex-wrap:wrap;gap:12px;}
+  .logo{font-weight:800;font-size:19px;color:#fff;text-decoration:none;display:flex;align-items:center;gap:10px;} .logo-badge{background:linear-gradient(135deg,#38bdf8,#6366f1);padding:4px 10px;border-radius:8px;font-size:13px;}
+  .hero{text-align:center;padding:64px 0 38px;max-width:860px;margin:0 auto;} h1{font-family:'Playfair Display',serif;font-size:clamp(34px,5vw,56px);line-height:1.1;margin-bottom:16px;}
+  h1 span{background:linear-gradient(135deg,#38bdf8,#a5b4fc,#fbbf24);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+  .filters{display:flex;justify-content:center;gap:10px;margin-bottom:36px;flex-wrap:wrap;} .f-btn{background:var(--surface);color:var(--muted);border:1px solid var(--border);padding:9px 20px;border-radius:999px;font-weight:600;font-size:13px;cursor:pointer;}
+  .f-btn.active{background:var(--accent);color:#050811;border-color:var(--accent);} .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:26px;padding-bottom:80px;}
+  .demo-card{background:var(--surface);border:1px solid var(--border);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform 0.25s;} .demo-card:hover{transform:translateY(-5px);border-color:rgba(56,189,248,0.5);}
+  .thumb-wrap{height:210px;position:relative;overflow:hidden;} .thumb-wrap img{width:100%;height:100%;object-fit:cover;}
+  .thumb-tag{position:absolute;bottom:12px;left:12px;font-size:11px;font-weight:700;padding:5px 10px;border-radius:6px;text-transform:uppercase;}
+  .card-content{padding:22px;flex:1;display:flex;flex-direction:column;} .price-pill{font-size:12px;font-weight:700;color:#34d399;background:rgba(16,185,129,0.12);padding:3px 9px;border-radius:6px;}
+  .card-content p{color:var(--muted);font-size:13.5px;margin:8px 0 20px;flex:1;} .launch-btn{display:block;text-align:center;background:linear-gradient(135deg,#38bdf8,#6366f1);color:#fff;text-decoration:none;padding:12px;border-radius:10px;font-weight:700;font-size:14px;}
+</style></head><body><div class="container">
+<header><a href="index.html" class="logo"><span class="logo-badge">W</span> Wildlight Web Studio</a>
+<div style="display:flex;gap:10px;flex-wrap:wrap;">
+  <a href="https://gokmen07.gumroad.com/l/krvuxu" target="_blank" style="background:rgba(56,189,248,0.14);border:1px solid rgba(56,189,248,0.4);color:#38bdf8;padding:9px 15px;border-radius:10px;text-decoration:none;font-weight:700;font-size:13px;">Free Template ($0+)</a>
+  <a href="https://gokmen07.gumroad.com/l/feugbt" target="_blank" style="background:linear-gradient(135deg,#f59e0b,#d97706);color:#050811;padding:9px 16px;border-radius:10px;text-decoration:none;font-weight:800;font-size:13px;">Buy All 12 ($49)</a>
+</div></header>
+<section class="hero"><h1>AI Workflow Automation, <span>E-Commerce</span> &amp; High-Converting Web Systems.</h1><p style="color:var(--muted);margin-bottom:28px;">12 bespoke industry systems built across 4 distinct UI architectures—test interactive menus, live carts, and SaaS telemetry.</p>
+<div class="filters">
+  <button class="f-btn active" onclick="filterDemos('all',this)">All (12)</button>
+  <button class="f-btn" onclick="filterDemos('business',this)">Corporate & B2B</button>
+  <button class="f-btn" onclick="filterDemos('ecommerce',this)">E-Commerce & SaaS</button>
+  <button class="f-btn" onclick="filterDemos('lifestyle',this)">Medical & Lifestyle</button>
+</div></section>
+<div class="grid">
         <div class="demo-card" data-cat="business">
-          <div class="thumb-wrap">
-            <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80" alt="AETHERIS GLOBAL" loading="lazy" />
-            <span class="thumb-tag" style="background:#d4af37; color:#070b14;">Corporate & B2B Consulting</span>
-          </div>
+          <div class="thumb-wrap"><img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80" alt="AETHERIS GLOBAL" loading="lazy" />
+          <span class="thumb-tag" style="background:#d4af37; color:#0b1120;">Corporate & B2B Consulting</span></div>
           <div class="card-content">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-              <h3>AETHERIS GLOBAL</h3>
-              <span class="price-pill">$490</span>
+              <h3>AETHERIS GLOBAL</h3><span class="price-pill">$490</span>
             </div>
-            <p>We architect resilient supply chains, digital transformation roadmaps, and cross-border expansion frameworks.</p>
+            <p>We architect resilient supply chains, AI workflows, and cross-border expansion frameworks.</p>
             <a href="demos/corporate-business.html" class="launch-btn">Launch Live Demo →</a>
           </div>
         </div>
         <div class="demo-card" data-cat="ecommerce">
-          <div class="thumb-wrap">
-            <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=80" alt="VÉLOURA ATELIER" loading="lazy" />
-            <span class="thumb-tag" style="background:#b86b43; color:#ffffff;">Luxury E-Commerce Storefront</span>
-          </div>
+          <div class="thumb-wrap"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=80" alt="VÉLOURA ATELIER" loading="lazy" />
+          <span class="thumb-tag" style="background:#b86b43; color:#ffffff;">Luxury E-Commerce Storefront</span></div>
           <div class="card-content">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-              <h3>VÉLOURA ATELIER</h3>
-              <span class="price-pill">$1,290</span>
+              <h3>VÉLOURA ATELIER</h3><span class="price-pill">$1,290</span>
             </div>
-            <p>Editorial luxury retail experience engineered for maximum conversion, variant selection, and instant mobile checkout.</p>
+            <p>Editorial luxury retail storefront engineered for high Average Order Value and instant checkout.</p>
             <a href="demos/ecommerce-store.html" class="launch-btn">Launch Live Demo →</a>
           </div>
         </div>
         <div class="demo-card" data-cat="ecommerce">
-          <div class="thumb-wrap">
-            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80" alt="NEXUSOPS ERP" loading="lazy" />
-            <span class="thumb-tag" style="background:#6366f1; color:#ffffff;">SaaS & Enterprise Admin Panel</span>
-          </div>
+          <div class="thumb-wrap"><img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80" alt="NEXUSOPS ERP" loading="lazy" />
+          <span class="thumb-tag" style="background:#6366f1; color:#ffffff;">SaaS & Enterprise Admin Panel</span></div>
           <div class="card-content">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-              <h3>NEXUSOPS ERP</h3>
-              <span class="price-pill">$2,490</span>
+              <h3>NEXUSOPS ERP</h3><span class="price-pill">$2,490</span>
             </div>
-            <p>Unify orders, CRM pipelines, live revenue telemetry, and automated role permissions in one ultra-fast dashboard.</p>
+            <p>Unify live orders, revenue telemetry, and role permissions in one ultra-fast dashboard.</p>
             <a href="demos/admin-dashboard.html" class="launch-btn">Launch Live Demo →</a>
           </div>
         </div>
         <div class="demo-card" data-cat="lifestyle">
-          <div class="thumb-wrap">
-            <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&q=80" alt="AURADENT & CLINIC" loading="lazy" />
-            <span class="thumb-tag" style="background:#0d9488; color:#ffffff;">Medical & Dental Aesthetics</span>
-          </div>
+          <div class="thumb-wrap"><img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&q=80" alt="AURADENT CLINIC" loading="lazy" />
+          <span class="thumb-tag" style="background:#0d9488; color:#ffffff;">Medical & Dental Aesthetics</span></div>
           <div class="card-content">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-              <h3>AURADENT & CLINIC</h3>
-              <span class="price-pill">$590</span>
+              <h3>AURADENT CLINIC</h3><span class="price-pill">$590</span>
             </div>
-            <p>Designed for dental clinics, aesthetic surgeons, and private medical practices to convert international health-tourism patients.</p>
+            <p>Built for dental & aesthetic clinics to convert local and international health-tourism patients.</p>
             <a href="demos/medical-clinic.html" class="launch-btn">Launch Live Demo →</a>
           </div>
         </div>
         <div class="demo-card" data-cat="business">
-          <div class="thumb-wrap">
-            <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=80" alt="VANGUARD ESTATES" loading="lazy" />
-            <span class="thumb-tag" style="background:#c8a97e; color:#111315;">Luxury Real Estate & Architecture</span>
-          </div>
+          <div class="thumb-wrap"><img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=80" alt="VANGUARD ESTATES" loading="lazy" />
+          <span class="thumb-tag" style="background:#c8a97e; color:#111315;">Luxury Real Estate & Architecture</span></div>
           <div class="card-content">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-              <h3>VANGUARD ESTATES</h3>
-              <span class="price-pill">$690</span>
+              <h3>VANGUARD ESTATES</h3><span class="price-pill">$690</span>
             </div>
-            <p>Showcase high-ticket developments, interactive floor plans, and investment yields for discerning global buyers.</p>
+            <p>Showcase high-ticket developments, interactive floor specs, and rental yields.</p>
             <a href="demos/real-estate.html" class="launch-btn">Launch Live Demo →</a>
           </div>
         </div>
         <div class="demo-card" data-cat="lifestyle">
-          <div class="thumb-wrap">
-            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80" alt="L'OSTERIA AURELIA" loading="lazy" />
-            <span class="thumb-tag" style="background:#e0a96d; color:#180d10;">Fine Dining & Boutique Cafe</span>
-          </div>
+          <div class="thumb-wrap"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80" alt="L'OSTERIA AURELIA" loading="lazy" />
+          <span class="thumb-tag" style="background:#e0a96d; color:#160c0f;">Fine Dining & Boutique Cafe</span></div>
           <div class="card-content">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-              <h3>L'OSTERIA AURELIA</h3>
-              <span class="price-pill">$490</span>
+              <h3>L'OSTERIA AURELIA</h3><span class="price-pill">$490</span>
             </div>
-            <p>Captivate guests with mouth-watering dish photography, instant QR digital menus, and frictionless table reservations.</p>
+            <p>Interactive tasting menu, curated cellar pairings, and instant table reservations.</p>
             <a href="demos/restaurant-bistro.html" class="launch-btn">Launch Live Demo →</a>
           </div>
         </div>
         <div class="demo-card" data-cat="business">
-          <div class="thumb-wrap">
-            <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1200&q=80" alt="STERLING & VANCE LLP" loading="lazy" />
-            <span class="thumb-tag" style="background:#c9a24d; color:#0c1118;">Law Firm & Legal Advisory</span>
-          </div>
+          <div class="thumb-wrap"><img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1200&q=80" alt="STERLING & VANCE LLP" loading="lazy" />
+          <span class="thumb-tag" style="background:#c9a24d; color:#0c1118;">Law Firm & Legal Advisory</span></div>
           <div class="card-content">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-              <h3>STERLING & VANCE LLP</h3>
-              <span class="price-pill">$540</span>
+              <h3>STERLING & VANCE LLP</h3><span class="price-pill">$540</span>
             </div>
-            <p>Authoritative digital presence for law firms, corporate attorneys, and tax advisors to earn immediate client trust.</p>
+            <p>Authoritative digital presence for law firms and corporate attorneys to earn instant trust.</p>
             <a href="demos/law-firm.html" class="launch-btn">Launch Live Demo →</a>
           </div>
         </div>
         <div class="demo-card" data-cat="lifestyle">
-          <div class="thumb-wrap">
-            <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=80" alt="AZUREA COVE RESORT" loading="lazy" />
-            <span class="thumb-tag" style="background:#0284c7; color:#ffffff;">Boutique Hotel & Hospitality</span>
-          </div>
+          <div class="thumb-wrap"><img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=80" alt="AZUREA COVE RESORT" loading="lazy" />
+          <span class="thumb-tag" style="background:#0284c7; color:#ffffff;">Boutique Hotel & Hospitality</span></div>
           <div class="card-content">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-              <h3>AZUREA COVE RESORT</h3>
-              <span class="price-pill">$790</span>
+              <h3>AZUREA COVE RESORT</h3><span class="price-pill">$790</span>
             </div>
-            <p>Commission-free direct booking engine that turns OTA browsers into high-margin direct hotel reservations.</p>
+            <p>Commission-free direct booking engine turning visitors into direct suite reservations.</p>
             <a href="demos/boutique-hotel.html" class="launch-btn">Launch Live Demo →</a>
           </div>
         </div>
         <div class="demo-card" data-cat="lifestyle">
-          <div class="thumb-wrap">
-            <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=80" alt="KINETIX LAB" loading="lazy" />
-            <span class="thumb-tag" style="background:#a3e635; color:#09090b;">Fitness Studio & Athletic Club</span>
-          </div>
+          <div class="thumb-wrap"><img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=80" alt="KINETIX LAB" loading="lazy" />
+          <span class="thumb-tag" style="background:#a3e635; color:#09090b;">Fitness Studio & Athletic Club</span></div>
           <div class="card-content">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-              <h3>KINETIX LAB</h3>
-              <span class="price-pill">$490</span>
+              <h3>KINETIX LAB</h3><span class="price-pill">$490</span>
             </div>
-            <p>High-energy membership platform for gyms, CrossFit boxes, and pilates studios with live class schedules.</p>
+            <p>High-energy membership platform with live class schedules and trial pass booking.</p>
             <a href="demos/fitness-wellness.html" class="launch-btn">Launch Live Demo →</a>
           </div>
         </div>
         <div class="demo-card" data-cat="business">
-          <div class="thumb-wrap">
-            <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80" alt="APEX MOTORS & DETAIL" loading="lazy" />
-            <span class="thumb-tag" style="background:#ef4444; color:#ffffff;">Automotive Showroom & Detailing</span>
-          </div>
+          <div class="thumb-wrap"><img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80" alt="APEX MOTORS & DETAIL" loading="lazy" />
+          <span class="thumb-tag" style="background:#ef4444; color:#ffffff;">Automotive Showroom & Detailing</span></div>
           <div class="card-content">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-              <h3>APEX MOTORS & DETAIL</h3>
-              <span class="price-pill">$590</span>
+              <h3>APEX MOTORS & DETAIL</h3><span class="price-pill">$590</span>
             </div>
-            <p>Built for luxury car dealerships, PPF detailing studios, and performance garages to showcase inventory and book bays.</p>
+            <p>Built for luxury car dealerships and PPF studios to showcase inventory and book bays.</p>
             <a href="demos/automotive-luxury.html" class="launch-btn">Launch Live Demo →</a>
           </div>
         </div>
         <div class="demo-card" data-cat="business">
-          <div class="thumb-wrap">
-            <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1200&q=80" alt="TITANTECH INDUSTRIAL" loading="lazy" />
-            <span class="thumb-tag" style="background:#f59e0b; color:#0f172a;">Manufacturing, Automation & Energy</span>
-          </div>
+          <div class="thumb-wrap"><img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1200&q=80" alt="TITANTECH INDUSTRIAL" loading="lazy" />
+          <span class="thumb-tag" style="background:#f59e0b; color:#0f172a;">Manufacturing, Automation & Energy</span></div>
           <div class="card-content">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-              <h3>TITANTECH INDUSTRIAL</h3>
-              <span class="price-pill">$590</span>
+              <h3>TITANTECH INDUSTRIAL</h3><span class="price-pill">$590</span>
             </div>
-            <p>Designed for OEM manufacturers, electrical automation firms, and exporters to capture high-value B2B RFQs.</p>
+            <p>Designed for OEM manufacturers and automation firms to capture high-value B2B RFQs.</p>
             <a href="demos/industrial-factory.html" class="launch-btn">Launch Live Demo →</a>
           </div>
         </div>
         <div class="demo-card" data-cat="lifestyle">
-          <div class="thumb-wrap">
-            <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1200&q=80" alt="LUMIÈRE BOTANICALS" loading="lazy" />
-            <span class="thumb-tag" style="background:#be7c6b; color:#ffffff;">Beauty Salon & Skincare Brand</span>
-          </div>
+          <div class="thumb-wrap"><img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1200&q=80" alt="LUMIÈRE ATELIER" loading="lazy" />
+          <span class="thumb-tag" style="background:#b06d5c; color:#ffffff;">Beauty Salon & Skincare Studio</span></div>
           <div class="card-content">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-              <h3>LUMIÈRE BOTANICALS</h3>
-              <span class="price-pill">$490</span>
+              <h3>LUMIÈRE ATELIER</h3><span class="price-pill">$490</span>
             </div>
-            <p>Soft editorial aesthetic for beauty studios, laser clinics, and D2C skincare brands to drive bookings and sales.</p>
+            <p>Bespoke editorial salon experience with interactive treatment menu & instant appointment booking.</p>
             <a href="demos/beauty-skincare.html" class="launch-btn">Launch Live Demo →</a>
           </div>
-        </div></div>
-
-    <footer>
-      © 2026 Wildlight Web & Software Studio • gomoto253@gmail.com • +90 537 702 99 54
-    </footer>
-  </div>
-
-  <script>
-    function filterDemos(cat, btn) {
-      document.querySelectorAll('.f-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      document.querySelectorAll('.demo-card').forEach(c => {
-        c.style.display = (cat === 'all' || c.dataset.cat === cat) ? 'flex' : 'none';
-      });
-    }
-  </script>
-</body>
-</html>
+        </div></div></div>
+<script>function filterDemos(c,b){document.querySelectorAll('.f-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('.demo-card').forEach(x=>x.style.display=(c==='all'||x.dataset.cat===c)?'flex':'none');}</script></body></html>

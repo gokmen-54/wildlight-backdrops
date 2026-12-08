@@ -1,15 +1,14 @@
 #!/usr/bin/env python3
 """
-Builds 12 Ultra-Premium Industry Web Demos + Main Agency Showcase
-for BOTH:
-  1. International English Edition -> wildlight_showcase/web-studio/
-  2. Turkish Edition -> gkm_engineering_hub/docs/web-tasarim/
-Zero emoji placeholders: uses verified 200 OK high-res photography,
-bespoke sector palettes, and real interactive tools per industry.
+Builds 12 Distinct, ThemeForest-Caliber Industry Web Demos + Hubs + Outreach
+Uses 4 completely different layout architectures so every industry looks bespoke:
+  - Architecture A ('editorial'): Full-bleed luxury editorial + interactive Menu/Treatment/Suite selector & instant booking
+  - Architecture B ('bento'): Dark Bento Grid + live SVG telemetry/schedule & interactive table
+  - Architecture C ('commerce'): Lookbook Storefront + live variant picker & slide-out Bag/Garage drawer
+  - Architecture D ('architectural'): Swiss Executive Grid + interactive filterable portfolio/cases & multi-step consultation
 """
 
 import os
-import json
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 GKM_DIR = os.path.abspath(os.path.join(BASE_DIR, "..", "..", "gkm_engineering_hub", "docs", "web-tasarim"))
@@ -39,776 +38,628 @@ PHOTOS = {
 
 INDUSTRIES = [
     {
-        "slug": "corporate-business.html",
-        "cat": "business",
-        "photo": PHOTOS["corp"],
-        "bg": "#070b14", "surface": "#0f172a", "text": "#f8fafc", "muted": "#94a3b8", "accent": "#d4af37", "btn_text": "#070b14",
-        "font_head": "Playfair Display",
+        "slug": "corporate-business.html", "arch": "architectural", "cat": "business",
+        "photo": PHOTOS["corp"], "bg": "#0b1120", "surface": "#111827", "text": "#f8fafc", "muted": "#94a3b8", "accent": "#d4af37", "btn_text": "#0b1120",
         "en": {
-            "brand": "AETHERIS GLOBAL", "tag": "Corporate & B2B Consulting",
+            "brand": "AETHERIS GLOBAL", "tag": "Corporate & B2B Consulting", "price": "$490",
             "title": "Precision Strategy for Global Market Leaders.",
-            "sub": "We architect resilient supply chains, digital transformation roadmaps, and cross-border expansion frameworks.",
-            "cta": "Book Strategy Call", "price": "$490",
-            "stats": [("$2.4B+", "Client Revenue Unlocked"), ("38%", "Avg. Cost Reduction"), ("99.2%", "Retention Rate")],
-            "cards": [
-                ("Digital Transformation", "Modernize legacy ERP workflows and deploy automated executive BI pipelines.", PHOTOS["saas"]),
-                ("Global Supply Chain", "Eliminate bottlenecks across 18 international trade corridors with predictive analytics.", PHOTOS["factory"]),
-                ("M&A Advisory", "Commercial due diligence and post-merger integration for mid-market leaders.", PHOTOS["corp"]),
-            ],
-            "calc_title": "Operational Savings Estimator", "calc_label": "Annual Company Revenue ($M)", "calc_unit": "M", "calc_mult": 82000, "calc_suffix": " Projected Annual Savings"
+            "sub": "We architect resilient supply chains, AI workflows, and cross-border expansion frameworks.",
+            "cta": "Book Strategy Call",
+            "items": [
+                ("Digital Transformation", "Modernize legacy ERP & deploy executive BI dashboards.", "$4.2M Avg Impact", PHOTOS["saas"]),
+                ("Global Supply Chain", "Eliminate bottlenecks across 18 trade corridors.", "27% Faster Lead Time", PHOTOS["factory"]),
+                ("Cross-Border M&A", "Commercial due diligence & post-merger integration.", "$890M Closed", PHOTOS["corp"]),
+            ]
         },
         "tr": {
-            "brand": "AETHERIS DANIŞMANLIK", "tag": "Kurumsal & B2B Danışmanlık",
+            "brand": "AETHERIS DANIŞMANLIK", "tag": "Kurumsal & B2B Danışmanlık", "price": "14.900 TL",
             "title": "Küresel Pazar Liderleri İçin Stratejik Mühendislik.",
-            "sub": "İşletmeniz için yüksek dönüşümlü kurumsal kimlik, dijital dönüşüm ve B2B müşteri kazanım altyapıları kuruyoruz.",
-            "cta": "Strateji Görüşmesi Planla", "price": "14.900 TL",
-            "stats": [("140+", "Kurumsal Referans"), ("%38", "Operasyonel Tasarruf"), ("%99.2", "Müşteri Memnuniyeti")],
-            "cards": [
-                ("Dijital Dönüşüm", "Eski iş süreçlerini modernize edin, bulut tabanlı yönetim panellerine geçin.", PHOTOS["saas"]),
-                ("Tedarik & Operasyon", "Üretim ve lojistik hatlarınızda anlık veri takibi ile maliyetleri düşürün.", PHOTOS["factory"]),
-                ("Kurumsal Büyüme", "Uluslararası pazarlara açılmak için güven veren çok dilli web mimarisi.", PHOTOS["corp"]),
-            ],
-            "calc_title": "Yıllık Verimlilik Kazancı Hesaplayıcı", "calc_label": "Yıllık Şirket Cirosu (Milyon TL)", "calc_unit": "M TL", "calc_mult": 82000, "calc_suffix": " TL Tahmini Yıllık Kazanç"
+            "sub": "İşletmeniz için yüksek dönüşümlü kurumsal kimlik, dijital dönüşüm ve B2B büyüme altyapıları kuruyoruz.",
+            "cta": "Strateji Görüşmesi Planla",
+            "items": [
+                ("Dijital Dönüşüm", "Eski iş süreçlerini bulut tabanlı yönetim panellerine taşıyın.", "%38 Verimlilik", PHOTOS["saas"]),
+                ("Tedarik & Operasyon", "Üretim ve lojistik hatlarında anlık veri takibi.", "7/24 İzleme", PHOTOS["factory"]),
+                ("Kurumsal İhracat", "Çok dilli, yüksek güven veren küresel web mimarisi.", "140+ Referans", PHOTOS["corp"]),
+            ]
         }
     },
     {
-        "slug": "ecommerce-store.html",
-        "cat": "ecommerce",
-        "photo": PHOTOS["watch"],
-        "bg": "#faf8f5", "surface": "#ffffff", "text": "#181615", "muted": "#6b6560", "accent": "#b86b43", "btn_text": "#ffffff",
-        "font_head": "Cormorant Garamond",
+        "slug": "ecommerce-store.html", "arch": "commerce", "cat": "ecommerce",
+        "photo": PHOTOS["watch"], "bg": "#faf8f5", "surface": "#ffffff", "text": "#181615", "muted": "#6b6560", "accent": "#b86b43", "btn_text": "#ffffff",
         "en": {
-            "brand": "VÉLOURA ATELIER", "tag": "Luxury E-Commerce Storefront",
+            "brand": "VÉLOURA ATELIER", "tag": "Luxury E-Commerce Storefront", "price": "$1,290",
             "title": "Crafted Objects for Modern Living.",
-            "sub": "Editorial luxury retail experience engineered for maximum conversion, variant selection, and instant mobile checkout.",
-            "cta": "Shop Collection", "price": "$1,290",
-            "stats": [("4.9★", "Verified Buyer Rating"), ("24h", "Express DHL Dispatch"), ("100%", "Stripe & Apple Pay Ready")],
-            "cards": [
-                ("Chronograph No. 04 — $340", "Sapphire crystal, surgical-grade steel, and Italian calfskin strap.", PHOTOS["watch"]),
-                ("Milano Weekender Tote — $290", "Full-grain vegetable-tanned leather crafted in Florence.", PHOTOS["leather"]),
-                ("Studio Reference ANC — $420", "Acoustic aluminum chambers with 45-hour lossless battery.", PHOTOS["audio"]),
-            ],
-            "calc_title": "Interactive Cart & Revenue Simulator", "calc_label": "Monthly Store Visitors (x1,000)", "calc_unit": "K Visits", "calc_mult": 480, "calc_suffix": " Estimated Monthly Sales ($)"
+            "sub": "Editorial luxury retail storefront engineered for high Average Order Value and instant checkout.",
+            "cta": "Shop Collection",
+            "items": [
+                ("Chronograph No. 04", "Sapphire crystal & Italian calfskin.", 340, PHOTOS["watch"]),
+                ("Milano Weekender Tote", "Full-grain vegetable-tanned leather.", 290, PHOTOS["leather"]),
+                ("Studio Reference ANC", "Acoustic aluminum, 45h battery.", 420, PHOTOS["audio"]),
+            ]
         },
         "tr": {
-            "brand": "VÉLOURA ATELIER", "tag": "Lüks E-Ticaret Mağazası",
+            "brand": "VÉLOURA ATELIER", "tag": "Lüks E-Ticaret Mağazası", "price": "24.900 TL",
             "title": "Modern Yaşam İçin Zamansız Tasarımlar.",
-            "sub": "Yüksek sepet ortalaması, hızlı mobil ödeme (iyzico/PayTR/Stripe) ve canlı stok yönetimi için tasarlanmış mağaza vitrini.",
-            "cta": "Koleksiyonu İncele", "price": "24.900 TL",
-            "stats": [("4.9★", "Müşteri Puanı"), ("24 Saat", "Aynı Gün Kargo"), ("%100", "iyzico & PayTR Uyumlu")],
-            "cards": [
-                ("Kronograf Seri 04 — 8.900 TL", "Safir cam, 316L paslanmaz çelik kasa ve el işçiliği deri kayış.", PHOTOS["watch"]),
-                ("Milano Deri Çanta — 7.400 TL", "Birinci sınıf hakiki dana derisi ve özel pirinç aksesuarlar.", PHOTOS["leather"]),
-                ("Studio Referans Kulaklık — 11.200 TL", "Aktif gürültü engelleme ve 45 saat kesintisiz stüdyo kalitesi.", PHOTOS["audio"]),
-            ],
-            "calc_title": "Mağaza Ciro Potansiyeli Hesaplayıcı", "calc_label": "Aylık Ziyaretçi Sayısı (Bin)", "calc_unit": "BİN", "calc_mult": 14500, "calc_suffix": " TL Tahmini Aylık Ciro"
+            "sub": "Yüksek sepet ortalaması, hızlı mobil ödeme ve canlı stok yönetimi için tasarlanmış mağaza vitrini.",
+            "cta": "Koleksiyonu İncele",
+            "items": [
+                ("Kronograf Seri 04", "Safir cam & el işçiliği deri kayış.", 8900, PHOTOS["watch"]),
+                ("Milano Deri Çanta", "Birinci sınıf hakiki dana derisi.", 7400, PHOTOS["leather"]),
+                ("Studio Referans Kulaklık", "Aktif gürültü engelleme, 45 saat.", 11200, PHOTOS["audio"]),
+            ]
         }
     },
     {
-        "slug": "admin-dashboard.html",
-        "cat": "ecommerce",
-        "photo": PHOTOS["saas"],
-        "bg": "#090d16", "surface": "#131c2e", "text": "#f1f5f9", "muted": "#94a3b8", "accent": "#6366f1", "btn_text": "#ffffff",
-        "font_head": "Inter",
+        "slug": "admin-dashboard.html", "arch": "bento", "cat": "ecommerce",
+        "photo": PHOTOS["saas"], "bg": "#090d16", "surface": "#131c2e", "text": "#f1f5f9", "muted": "#94a3b8", "accent": "#6366f1", "btn_text": "#ffffff",
         "en": {
-            "brand": "NEXUSOPS ERP", "tag": "SaaS & Enterprise Admin Panel",
+            "brand": "NEXUSOPS ERP", "tag": "SaaS & Enterprise Admin Panel", "price": "$2,490",
             "title": "Real-Time Command Center for Growing Teams.",
-            "sub": "Unify orders, CRM pipelines, live revenue telemetry, and automated role permissions in one ultra-fast dashboard.",
-            "cta": "Request Custom Panel", "price": "$2,490",
-            "stats": [("$148K", "Monthly Net Volume"), ("99.98%", "API Uptime SLA"), ("1,482", "Active Workspaces")],
-            "cards": [
-                ("Live Revenue Telemetry", "Interactive timeframe analytics with automated anomaly & churn alerts.", PHOTOS["saas"]),
-                ("Multi-Warehouse Inventory", "Real-time SKU tracking, barcode sync, and automated supplier reorder.", PHOTOS["factory"]),
-                ("Role-Based Access & API", "Enterprise SSO, audit logs, and REST/Webhook automation endpoints.", PHOTOS["corp"]),
-            ],
-            "calc_title": "Team Automation ROI Calculator", "calc_label": "Manual Hours Saved / Week", "calc_unit": " hrs/wk", "calc_mult": 2600, "calc_suffix": " Annual Payroll Saved ($)"
+            "sub": "Unify live orders, revenue telemetry, and role permissions in one ultra-fast dashboard.",
+            "cta": "Request Custom Panel",
+            "items": [
+                ("#NX-8492", "Nordic Logistics AB", "$2,490", "Paid"),
+                ("#NX-8491", "Vanguard Retail UK", "$1,290", "Processing"),
+                ("#NX-8490", "Helios Energy GmbH", "$890", "Shipped"),
+            ]
         },
         "tr": {
-            "brand": "NEXUSOPS ERP", "tag": "SaaS & Kurumsal Yönetim Paneli",
+            "brand": "NEXUSOPS ERP", "tag": "SaaS & Kurumsal Yönetim Paneli", "price": "39.000 TL",
             "title": "İşletmeniz İçin Tek Merkezden Tam Kontrol.",
-            "sub": "Sipariş takibi, cari hesap, stok yönetimi, canlı ciro grafikleri ve personel yetkilendirmeyi tek panelde birleştirin.",
-            "cta": "Özel Panel Talep Et", "price": "39.000 TL",
-            "stats": [("7/24", "Anlık Veri Senkronu"), ("%99.98", "Kesintisiz Çalışma"), ("10x", "Daha Hızlı Raporlama")],
-            "cards": [
-                ("Canlı Ciro & Karlılık Analizi", "Günlük, haftalık ve aylık net karlılık ile tahsilat takibi.", PHOTOS["saas"]),
-                ("Depo & Stok Otomasyonu", "Barkod entegrasyonu, kritik stok uyarıları ve otomatik sipariş.", PHOTOS["factory"]),
-                ("Yetkilendirme & API Altyapısı", "Muhasebe, e-ticaret ve kargo firmalarıyla tam entegre çalışma.", PHOTOS["corp"]),
-            ],
-            "calc_title": "Otomasyon Zaman Tasarrufu Hesaplayıcı", "calc_label": "Haftalık Kazanılan Manuel İş Saati", "calc_unit": " Saat/Hafta", "calc_mult": 48000, "calc_suffix": " TL Yıllık İşgücü Tasarrufu"
+            "sub": "Sipariş takibi, cari hesap, stok yönetimi ve canlı ciro grafiklerini tek panelde yönetin.",
+            "cta": "Özel Panel Talep Et",
+            "items": [
+                ("#NX-8492", "Anadolu Lojistik A.Ş.", "39.000 TL", "Ödendi"),
+                ("#NX-8491", "Vanguard Perakende", "24.900 TL", "Hazırlanıyor"),
+                ("#NX-8490", "Helios Enerji Ltd.", "15.900 TL", "Kargoda"),
+            ]
         }
     },
     {
-        "slug": "medical-clinic.html",
-        "cat": "lifestyle",
-        "photo": PHOTOS["medical"],
-        "bg": "#f8fafc", "surface": "#ffffff", "text": "#0f172a", "muted": "#475569", "accent": "#0d9488", "btn_text": "#ffffff",
-        "font_head": "Playfair Display",
+        "slug": "medical-clinic.html", "arch": "architectural", "cat": "lifestyle",
+        "photo": PHOTOS["medical"], "bg": "#f8fafc", "surface": "#ffffff", "text": "#0f172a", "muted": "#475569", "accent": "#0d9488", "btn_text": "#ffffff",
         "en": {
-            "brand": "AURADENT & CLINIC", "tag": "Medical & Dental Aesthetics",
+            "brand": "AURADENT CLINIC", "tag": "Medical & Dental Aesthetics", "price": "$590",
             "title": "Precision Care Meets Modern Comfort.",
-            "sub": "Designed for dental clinics, aesthetic surgeons, and private medical practices to convert international health-tourism patients.",
-            "cta": "Book Consultation", "price": "$590",
-            "stats": [("12,000+", "Smiles Restored"), ("4.95★", "Google Verified"), ("15 Min", "3D Digital Scan")],
-            "cards": [
-                ("Digital Smile Design", "3D intraoral scanning and natural porcelain veneers tailored to facial harmony.", PHOTOS["medical"]),
-                ("Implantology Center", "Swiss-grade titanium implants with painless guided surgical protocols.", PHOTOS["medical2"]),
-                ("VIP Health Tourism", "Airport transfer, 5-star hotel coordination, and multilingual patient desk.", PHOTOS["hotel"]),
-            ],
-            "calc_title": "Instant Treatment Estimate", "calc_label": "Number of Veneers / Implants", "calc_unit": " Units", "calc_mult": 320, "calc_suffix": " Estimated Package ($)"
+            "sub": "Built for dental & aesthetic clinics to convert local and international health-tourism patients.",
+            "cta": "Book Consultation",
+            "items": [
+                ("Digital Smile Design", "3D intraoral scanning & natural porcelain veneers.", "15 Min Scan", PHOTOS["medical"]),
+                ("Guided Implantology", "Swiss titanium implants with painless protocols.", "Lifetime Warranty", PHOTOS["medical2"]),
+                ("VIP Health Tourism", "Airport transfer & 5-star hotel coordination.", "24/7 Concierge", PHOTOS["hotel"]),
+            ]
         },
         "tr": {
-            "brand": "AURADENT KLİNİK", "tag": "Diş & Estetik Sağlık Kliniği",
+            "brand": "AURADENT KLİNİK", "tag": "Diş & Estetik Sağlık Kliniği", "price": "14.900 TL",
             "title": "Sağlığınız ve Gülüşünüz İçin Modern Dokunuş.",
-            "sub": "Diş poliklinikleri, estetik merkezleri ve özel doktor muayenehaneleri için online randevulu, güven veren web tasarımı.",
-            "cta": "Online Randevu Al", "price": "14.900 TL",
-            "stats": [("12.000+", "Mutlu Hasta"), ("4.95★", "Google Yorumu"), ("3D", "Dijital Tarama")],
-            "cards": [
-                ("Dijital Gülüş Tasarımı", "3 boyutlu ağız içi tarama ile yüz hatlarınıza özel zirkonyum ve lamina.", PHOTOS["medical"]),
-                ("İmplant & Cerrahi", "Ağrısız dijital kılavuzlu implant ve uzman hekim kadrosu.", PHOTOS["medical2"]),
-                ("Sağlık Turizmi Altyapısı", "Çok dilli (EN/DE/AR) hasta karşılama ve WhatsApp ön muayene hattı.", PHOTOS["hotel"]),
-            ],
-            "calc_title": "Tahmini Tedavi Planlayıcı", "calc_label": "Planlanan İşlem / Diş Sayısı", "calc_unit": " Adet", "calc_mult": 6500, "calc_suffix": " TL Tahmini Başlangıç"
+            "sub": "Diş poliklinikleri ve estetik merkezleri için online randevulu, güven veren kurumsal web tasarımı.",
+            "cta": "Online Randevu Al",
+            "items": [
+                ("Dijital Gülüş Tasarımı", "3 boyutlu tarama ile doğal zirkonyum ve lamina.", "15 Dk Tarama", PHOTOS["medical"]),
+                ("İmplant & Cerrahi", "Ağrısız dijital kılavuzlu implant uygulamaları.", "Uzman Hekim", PHOTOS["medical2"]),
+                ("Sağlık Turizmi", "Çok dilli hasta karşılama ve VIP transfer.", "7/24 Destek", PHOTOS["hotel"]),
+            ]
         }
     },
     {
-        "slug": "real-estate.html",
-        "cat": "business",
-        "photo": PHOTOS["estate"],
-        "bg": "#111315", "surface": "#1a1d21", "text": "#f5f2eb", "muted": "#a19c94", "accent": "#c8a97e", "btn_text": "#111315",
-        "font_head": "Cormorant Garamond",
+        "slug": "real-estate.html", "arch": "architectural", "cat": "business",
+        "photo": PHOTOS["estate"], "bg": "#111315", "surface": "#1a1d21", "text": "#f5f2eb", "muted": "#a19c94", "accent": "#c8a97e", "btn_text": "#111315",
         "en": {
-            "brand": "VANGUARD ESTATES", "tag": "Luxury Real Estate & Architecture",
+            "brand": "VANGUARD ESTATES", "tag": "Luxury Real Estate & Architecture", "price": "$690",
             "title": "Architectural Residences & Private Villas.",
-            "sub": "Showcase high-ticket developments, interactive floor plans, and investment yields for discerning global buyers.",
-            "cta": "Schedule Private Viewing", "price": "$690",
-            "stats": [("$420M", "Portfolio Listed"), ("8.4%", "Avg. Rental Yield"), ("28", "Exclusive Penthouses")],
-            "cards": [
-                ("The Horizon Villa — $2.8M", "5 Bed • Infinity Saltwater Pool • Smart Home Automation.", PHOTOS["estate"]),
-                ("Skyline Penthouse — $1.9M", "Panoramic city views, private elevator, and concierge terrace.", PHOTOS["estate2"]),
-                ("Nordic Loft Residence — $940K", "Minimalist oak interiors with floor-to-ceiling thermal glass.", PHOTOS["estate3"]),
-            ],
-            "calc_title": "Investment & Mortgage Estimator", "calc_label": "Property Value ($100K steps)", "calc_unit": "00K $", "calc_mult": 520, "calc_suffix": " Est. Monthly Payment ($)"
+            "sub": "Showcase high-ticket developments, interactive floor specs, and rental yields.",
+            "cta": "Schedule Viewing",
+            "items": [
+                ("The Horizon Villa", "5 Bed • Infinity Saltwater Pool • Smart Home", "$2,800,000", PHOTOS["estate"]),
+                ("Skyline Penthouse", "Panoramic city views & private elevator terrace", "$1,900,000", PHOTOS["estate2"]),
+                ("Nordic Loft Residence", "Minimalist oak interiors & thermal glass", "$940,000", PHOTOS["estate3"]),
+            ]
         },
         "tr": {
-            "brand": "VANGUARD GAYRİMENKUL", "tag": "Lüks Emlak & İnşaat Projeleri",
+            "brand": "VANGUARD GAYRİMENKUL", "tag": "Lüks Emlak & İnşaat Projeleri", "price": "16.500 TL",
             "title": "Seçkin Yaşam Alanları ve Yüksek Yatırım Değeri.",
-            "sub": "İnşaat firmaları, konut projeleri ve lüks gayrimenkul ofisleri için portföy filtrelemeli kurumsal vitrin.",
-            "cta": "Özel Sunum Talep Et", "price": "16.500 TL",
-            "stats": [("420M+ TL", "Aktif Portföy"), ("%8.4", "Yıllık Kira Getirisi"), ("28", "Özel Villa & Rezidans")],
-            "cards": [
-                ("Horizon Deniz Manzaralı Villa", "5+1 • Müstakil Sonsuzluk Havuzu • Akıllı Ev Otomasyonu.", PHOTOS["estate"]),
-                ("Skyline Rezidans Katı", "Panoramik şehir manzarası, özel asansör ve 7/24 güvenlik.", PHOTOS["estate2"]),
-                ("Minimalist Bahçe Dubleks", "Doğal ahşap mimari, yerden ısıtma ve yüksek tavanlı salon.", PHOTOS["estate3"]),
-            ],
-            "calc_title": "Kredi & Yatırım Geri Dönüş Hesaplayıcı", "calc_label": "Yatırım Tutarı (Milyon TL)", "calc_unit": " Milyon TL", "calc_mult": 7500, "calc_suffix": " TL Tahmini Aylık Kira Getirisi"
+            "sub": "İnşaat firmaları, konut projeleri ve lüks gayrimenkul ofisleri için portföy vitrini.",
+            "cta": "Özel Sunum Talep Et",
+            "items": [
+                ("Horizon Deniz Villası", "5+1 • Müstakil Sonsuzluk Havuzu • Akıllı Ev", "48.000.000 TL", PHOTOS["estate"]),
+                ("Skyline Rezidans Katı", "Panoramik şehir manzarası & özel asansör", "32.500.000 TL", PHOTOS["estate2"]),
+                ("Minimalist Bahçe Dubleks", "Doğal ahşap mimari & yerden ısıtma", "19.800.000 TL", PHOTOS["estate3"]),
+            ]
         }
     },
     {
-        "slug": "restaurant-bistro.html",
-        "cat": "lifestyle",
-        "photo": PHOTOS["food"],
-        "bg": "#180d10", "surface": "#251418", "text": "#fbf7f0", "muted": "#cbbcb6", "accent": "#e0a96d", "btn_text": "#180d10",
-        "font_head": "Playfair Display",
+        "slug": "restaurant-bistro.html", "arch": "editorial", "cat": "lifestyle",
+        "photo": PHOTOS["food"], "bg": "#160c0f", "surface": "#231418", "text": "#fbf7f0", "muted": "#cbbcb6", "accent": "#e0a96d", "btn_text": "#160c0f",
         "en": {
-            "brand": "L'OSTERIA AURELIA", "tag": "Fine Dining & Boutique Cafe",
+            "brand": "L'OSTERIA AURELIA", "tag": "Fine Dining & Boutique Cafe", "price": "$490",
             "title": "Fire, Heritage & Seasonal Gastronomy.",
-            "sub": "Captivate guests with mouth-watering dish photography, instant QR digital menus, and frictionless table reservations.",
-            "cta": "Reserve a Table", "price": "$490",
-            "stats": [("4.9★", "Michelin Guide Listed"), ("18:00", "Wood-Fire Service"), ("65", "Intimate Seats")],
-            "cards": [
-                ("Dry-Aged Ribeye — $54", "45-day aged prime cut finished over olive wood embers & truffle jus.", PHOTOS["food2"]),
-                ("Chef's Tasting Menu — $110", "Seven seasonal courses paired with rare Mediterranean vintages.", PHOTOS["food"]),
-                ("Artisanal Espresso Bar", "Single-origin roasts and warm sourdough pastries every morning.", PHOTOS["food3"]),
-            ],
-            "calc_title": "Private Dining & Event Estimator", "calc_label": "Number of Guests", "calc_unit": " Guests", "calc_mult": 95, "calc_suffix": " Estimated Event Menu ($)"
+            "sub": "Interactive tasting menu, curated cellar pairings, and instant table reservations.",
+            "cta": "Reserve a Table",
+            "items": [
+                ("45-Day Dry-Aged Ribeye", "Mains", "$54", "Olive wood embers & black truffle jus"),
+                ("Burrata & Heirloom Fig", "Starters", "$24", "Aged Modena balsamic & toasted sourdough"),
+                ("Artisanal Espresso & Tart", "Cafe", "$16", "Single-origin roast & warm hazelnut praline"),
+            ]
         },
         "tr": {
-            "brand": "AURELIA RESTORAN", "tag": "Restoran, Kafe & QR Menü",
+            "brand": "AURELIA RESTORAN", "tag": "Restoran, Kafe & QR Menü", "price": "12.900 TL",
             "title": "Odun Ateşinde Lezzet ve Modern Gastronomi.",
-            "sub": "Restoran, kafe ve pastaneler için iştah açıcı görseller, mobil QR menü ve anında WhatsApp masa rezervasyonu.",
-            "cta": "Masa Rezervasyonu Yap", "price": "12.900 TL",
-            "stats": [("4.9★", "Misafir Puanı"), ("QR Menü", "Anlık Fiyat Güncelleme"), ("VIP", "Özel Davet Alanı")],
-            "cards": [
-                ("45 Gün Dinlendirilmiş Antrikot", "Meşe odunu közünde mühürlenmiş özel soslu imza tabak.", PHOTOS["food2"]),
-                ("Şefin Tadım Menüsü", "Mevsimlik taze ürünlerle hazırlanan 5 aşamalı akşam deneyimi.", PHOTOS["food"]),
-                ("Artizan Kahve & Kahvaltı", "Üçüncü nesil nitelikli kahve çekirdekleri ve günlük kruvasanlar.", PHOTOS["food3"]),
-            ],
-            "calc_title": "Grup & Özel Davet Bütçe Hesaplayıcı", "calc_label": "Misafir Sayısı", "calc_unit": " Kişi", "calc_mult": 1150, "calc_suffix": " TL Tahmini Davet Tutarı"
+            "sub": "Etkileşimli dijital QR menü, şefin imza tabakları ve anında masa rezervasyonu.",
+            "cta": "Masa Rezervasyonu",
+            "items": [
+                ("45 Gün Dinlendirilmiş Antrikot", "Ana Yemek", "1.450 TL", "Meşe odunu közünde & trüf soslu"),
+                ("Trüflü Burrata & İncir", "Başlangıç", "620 TL", "Özel zeytinyağı ve ekşi maya kıtırları"),
+                ("Artizan Kahve & Tart", "Kafe", "340 TL", "Üçüncü nesil nitelikli çekirdek ve pralin"),
+            ]
         }
     },
     {
-        "slug": "law-firm.html",
-        "cat": "business",
-        "photo": PHOTOS["law"],
-        "bg": "#0c1118", "surface": "#151d29", "text": "#f8fafc", "muted": "#94a3b8", "accent": "#c9a24d", "btn_text": "#0c1118",
-        "font_head": "Playfair Display",
+        "slug": "law-firm.html", "arch": "architectural", "cat": "business",
+        "photo": PHOTOS["law"], "bg": "#0c1118", "surface": "#151d29", "text": "#f8fafc", "muted": "#94a3b8", "accent": "#c9a24d", "btn_text": "#0c1118",
         "en": {
-            "brand": "STERLING & VANCE LLP", "tag": "Law Firm & Legal Advisory",
+            "brand": "STERLING & VANCE LLP", "tag": "Law Firm & Legal Advisory", "price": "$540",
             "title": "Decisive Counsel for Complex Litigation.",
-            "sub": "Authoritative digital presence for law firms, corporate attorneys, and tax advisors to earn immediate client trust.",
-            "cta": "Request Case Review", "price": "$540",
-            "stats": [("94%", "Favorable Outcomes"), ("25+ Yrs", "Trial Experience"), ("$680M", "Claims Protected")],
-            "cards": [
-                ("Corporate & Commercial Law", "Cross-border contracts, shareholder disputes, and IP protection.", PHOTOS["law"]),
-                ("Real Estate & Arbitration", "Commercial lease structuring, zoning, and international arbitration.", PHOTOS["corp"]),
-                ("Private Wealth & Tax", "Asset protection structures and executive compliance advisory.", PHOTOS["estate2"]),
-            ],
-            "calc_title": "Retainer & Advisory Scope Estimator", "calc_label": "Monthly Advisory Hours Needed", "calc_unit": " hrs/mo", "calc_mult": 280, "calc_suffix": " Est. Monthly Retainer ($)"
+            "sub": "Authoritative digital presence for law firms and corporate attorneys to earn instant trust.",
+            "cta": "Request Case Review",
+            "items": [
+                ("Corporate & Commercial", "Cross-border contracts, M&A, and IP defense.", "94% Success", PHOTOS["law"]),
+                ("Real Estate Arbitration", "Commercial leases, zoning, and disputes.", "$680M Protected", PHOTOS["corp"]),
+                ("Private Wealth & Tax", "Asset protection & executive compliance.", "25+ Yrs Exp.", PHOTOS["estate2"]),
+            ]
         },
         "tr": {
-            "brand": "KAYA & DEMİR HUKUK", "tag": "Hukuk Bürosu & Avukatlık",
+            "brand": "KAYA & DEMİR HUKUK", "tag": "Hukuk Bürosu & Avukatlık", "price": "13.900 TL",
             "title": "Karmaşık Davalarda Kararlı ve Güvenilir Temsil.",
-            "sub": "Avukatlık büroları ve hukuk danışmanları için prestijli, KVKK uyumlu ve doğrudan müvekkil randevusu alan web tasarımı.",
-            "cta": "Ön Görüşme Talep Et", "price": "13.900 TL",
-            "stats": [("%94", "Başarılı Çözüm"), ("20+ Yıl", "Dava Tecrübesi"), ("7/24", "Kurumsal Müvekkil Desteği")],
-            "cards": [
-                ("Ticaret ve Şirketler Hukuku", "Sözleşme hazırlığı, şirket birleşmeleri ve ticari alacak takibi.", PHOTOS["law"]),
-                ("Gayrimenkul & İnşaat Hukuku", "Kat karşılığı inşaat sözleşmeleri, tapu ve kira davaları.", PHOTOS["corp"]),
-                ("İş ve Sosyal Güvenlik Hukuku", "Şirket içi KVKK uyumu, iş sözleşmeleri ve arabuluculuk.", PHOTOS["estate2"]),
-            ],
-            "calc_title": "Kurumsal Danışmanlık Kapsam Hesaplayıcı", "calc_label": "Aylık Hukuki Danışmanlık Saati", "calc_unit": " Saat/Ay", "calc_mult": 3500, "calc_suffix": " TL Tahmini Aylık Danışmanlık"
+            "sub": "Avukatlık büroları ve hukuk danışmanları için prestijli, KVKK uyumlu randevu sistemi.",
+            "cta": "Ön Görüşme Talep Et",
+            "items": [
+                ("Ticaret & Şirketler Hukuku", "Sözleşmeler, birleşme ve ticari alacak takibi.", "%94 Başarı", PHOTOS["law"]),
+                ("Gayrimenkul & İnşaat", "Kat karşılığı sözleşmeler ve tapu davaları.", "20+ Yıl Tecrübe", PHOTOS["corp"]),
+                ("İş & KVKK Danışmanlığı", "Kurumsal uyum ve arabuluculuk süreçleri.", "7/24 Destek", PHOTOS["estate2"]),
+            ]
         }
     },
     {
-        "slug": "boutique-hotel.html",
-        "cat": "lifestyle",
-        "photo": PHOTOS["hotel"],
-        "bg": "#faf6f0", "surface": "#ffffff", "text": "#0c2340", "muted": "#5b6d82", "accent": "#0284c7", "btn_text": "#ffffff",
-        "font_head": "Cormorant Garamond",
+        "slug": "boutique-hotel.html", "arch": "editorial", "cat": "lifestyle",
+        "photo": PHOTOS["hotel"], "bg": "#faf6f0", "surface": "#ffffff", "text": "#0c2340", "muted": "#5b6d82", "accent": "#0284c7", "btn_text": "#ffffff",
         "en": {
-            "brand": "AZUREA COVE RESORT", "tag": "Boutique Hotel & Hospitality",
+            "brand": "AZUREA COVE RESORT", "tag": "Boutique Hotel & Hospitality", "price": "$790",
             "title": "Sanctuary Above the Mediterranean.",
-            "sub": "Commission-free direct booking engine that turns OTA browsers into high-margin direct hotel reservations.",
-            "cta": "Check Availability", "price": "$790",
-            "stats": [("0%", "OTA Commission"), ("4.96★", "Guest Satisfaction"), ("32", "Private Pool Suites")],
-            "cards": [
-                ("Cliffside Infinity Suite — $420/nt", "Private heated plunge pool, sea-facing terrace, and butler service.", PHOTOS["hotel"]),
-                ("Aegean Wellness Spa", "Hammam rituals, organic botanical massages, and sunset yoga deck.", PHOTOS["beauty"]),
-                ("Sunset Fine Dining", "Fresh catch-of-the-day paired with panoramic coastal views.", PHOTOS["food"]),
-            ],
-            "calc_title": "Direct Stay & Suite Calculator", "calc_label": "Number of Nights", "calc_unit": " Nights", "calc_mult": 420, "calc_suffix": " Direct Booking Total ($)"
+            "sub": "Commission-free direct booking engine turning visitors into direct suite reservations.",
+            "cta": "Reserve Suite",
+            "items": [
+                ("Cliffside Infinity Suite", "Suites", "$420/nt", "Private heated plunge pool & butler service"),
+                ("Aegean Wellness Hammam", "Spa", "$140", "90-min organic botanical ritual & steam"),
+                ("Private Yacht Charter", "Experiences", "$890", "Full-day sunset cruise with onboard chef"),
+            ]
         },
         "tr": {
-            "brand": "AZUREA BUTİK OTEL", "tag": "Otel, Villa & Turizm Tesisi",
+            "brand": "AZUREA BUTİK OTEL", "tag": "Otel, Villa & Turizm Tesisi", "price": "17.900 TL",
             "title": "Ege Kıyılarında Huzurlu ve Seçkin Bir Kaçış.",
-            "sub": "Aracı sitelere %20 komisyon ödemeden doğrudan WhatsApp ve web üzerinden sıfır komisyonlu rezervasyon alın.",
-            "cta": "Müsaitlik Sorgula", "price": "17.900 TL",
-            "stats": [("%0", "Aracı Komisyonu"), ("4.96★", "Misafir Memnuniyeti"), ("32", "Özel Havuzlu Süit")],
-            "cards": [
-                ("Deniz Manzaralı Süit — 8.500 TL/Gece", "Özel ısıtmalı havuz, geniş teras ve serpme kahvaltı dahil.", PHOTOS["hotel"]),
-                ("Spa & Wellness Merkezi", "Geleneksel hamam, aromaterapi ve gün batımı yoga alanı.", PHOTOS["beauty"]),
-                ("Sahil Restoranı", "Günlük taze deniz ürünleri ve yöresel Ege lezzetleri.", PHOTOS["food"]),
-            ],
-            "calc_title": "Komisyonsuz Konaklama Hesaplayıcı", "calc_label": "Konaklama Süresi (Gece)", "calc_unit": " Gece", "calc_mult": 8500, "calc_suffix": " TL Doğrudan Rezervasyon"
+            "sub": "Aracı sitelere %20 komisyon ödemeden doğrudan sıfır komisyonlu rezervasyon alın.",
+            "cta": "Rezervasyon Yap",
+            "items": [
+                ("Deniz Manzaralı Süit", "Odalar", "8.500 TL/Gece", "Özel ısıtmalı havuz & serpme kahvaltı dahil"),
+                ("Ege Spa & Hamam", "Spa", "3.200 TL", "90 dk aromaterapi ve geleneksel kese köpük"),
+                ("Özel Tekne Turu", "Deneyim", "18.500 TL", "Gün batımı koy turu ve akşam yemeği"),
+            ]
         }
     },
     {
-        "slug": "fitness-wellness.html",
-        "cat": "lifestyle",
-        "photo": PHOTOS["fitness"],
-        "bg": "#09090b", "surface": "#141418", "text": "#fafafa", "muted": "#a1a1aa", "accent": "#a3e635", "btn_text": "#09090b",
-        "font_head": "Inter",
+        "slug": "fitness-wellness.html", "arch": "bento", "cat": "lifestyle",
+        "photo": PHOTOS["fitness"], "bg": "#09090b", "surface": "#141418", "text": "#fafafa", "muted": "#a1a1aa", "accent": "#a3e635", "btn_text": "#09090b",
         "en": {
-            "brand": "KINETIX LAB", "tag": "Fitness Studio & Athletic Club",
+            "brand": "KINETIX LAB", "tag": "Fitness Studio & Athletic Club", "price": "$490",
             "title": "Train Smarter. Perform Beyond Limits.",
-            "sub": "High-energy membership platform for gyms, CrossFit boxes, and pilates studios with live class schedules.",
-            "cta": "Claim Free Trial Pass", "price": "$490",
-            "stats": [("1,800+", "Active Members"), ("42", "Weekly Studio Classes"), ("1-on-1", "Biometric Coaching")],
-            "cards": [
-                ("Strength & Conditioning", "Olympic lifting platforms, turf sprint tracks, and metabolic circuits.", PHOTOS["fitness"]),
-                ("Reformer Pilates & Mobility", "Small-group posture alignment and core recovery sessions.", PHOTOS["beauty"]),
-                ("Recovery & Cold Plunge", "Infrared sauna and contrast hydrotherapy for peak regeneration.", PHOTOS["hotel"]),
-            ],
-            "calc_title": "Annual Membership Savings", "calc_label": "Months Committed", "calc_unit": " Months", "calc_mult": 79, "calc_suffix": " Total Plan Value ($)"
+            "sub": "High-energy membership platform with live class schedules and trial pass booking.",
+            "cta": "Claim Trial Pass",
+            "items": [
+                ("07:00 AM", "Metabolic HIIT Circuit", "Coach Alex", "4 Spots Left"),
+                ("12:30 PM", "Reformer Pilates Core", "Coach Elena", "Open"),
+                ("06:30 PM", "Olympic Strength Lab", "Coach Marcus", "2 Spots Left"),
+            ]
         },
         "tr": {
-            "brand": "KINETIX FITNESS LAB", "tag": "Spor Salonu & Pilates Stüdyosu",
+            "brand": "KINETIX FITNESS LAB", "tag": "Spor Salonu & Pilates Stüdyosu", "price": "12.900 TL",
             "title": "Sınırlarını Zorla. Gücünü Yeniden Keşfet.",
-            "sub": "Spor salonları, reformer pilates stüdyoları ve personal trainer'lar için deneme dersi toplayan dinamik site.",
-            "cta": "Ücretsiz Deneme Dersi Al", "price": "12.900 TL",
-            "stats": [("1.800+", "Aktif Üye"), ("42", "Haftalık Grup Dersi"), ("Birebir", "PT Koçluk")],
-            "cards": [
-                ("Fonksiyonel Antrenman", "Olimpik halter alanları, HIIT parkurları ve performans takibi.", PHOTOS["fitness"]),
-                ("Reformer Pilates", "Küçük gruplarla duruş bozukluğu giderme ve esneklik seansları.", PHOTOS["beauty"]),
-                ("Vücut Analizi & Beslenme", "Aylık InBody ölçümü ve kişiye özel makro programı.", PHOTOS["medical2"]),
-            ],
-            "calc_title": "Üyelik Paketi Hesaplayıcı", "calc_label": "Üyelik Süresi (Ay)", "calc_unit": " Ay", "calc_mult": 2400, "calc_suffix": " TL Toplam Üyelik Tutarı"
+            "sub": "Spor salonları ve reformer pilates stüdyoları için canlı ders programlı üye kazanım sitesi.",
+            "cta": "Ücretsiz Deneme Al",
+            "items": [
+                ("07:30", "Fonksiyonel HIIT Parkur", "Antrenör Mert", "4 Kontenjan"),
+                ("12:30", "Reformer Pilates Duruş", "Eğitmen Selin", "Müsait"),
+                ("19:00", "Olimpik Güç & Kondisyon", "Antrenör Can", "2 Kontenjan"),
+            ]
         }
     },
     {
-        "slug": "automotive-luxury.html",
-        "cat": "business",
-        "photo": PHOTOS["auto"],
-        "bg": "#0b0c0e", "surface": "#15171c", "text": "#f8fafc", "muted": "#9ca3af", "accent": "#ef4444", "btn_text": "#ffffff",
-        "font_head": "Inter",
+        "slug": "automotive-luxury.html", "arch": "commerce", "cat": "business",
+        "photo": PHOTOS["auto"], "bg": "#0b0c0e", "surface": "#15171c", "text": "#f8fafc", "muted": "#9ca3af", "accent": "#ef4444", "btn_text": "#ffffff",
         "en": {
-            "brand": "APEX MOTORS & DETAIL", "tag": "Automotive Showroom & Detailing",
+            "brand": "APEX MOTORS & DETAIL", "tag": "Automotive Showroom & Detailing", "price": "$590",
             "title": "Curated Performance & Ceramic Protection.",
-            "sub": "Built for luxury car dealerships, PPF detailing studios, and performance garages to showcase inventory and book bays.",
-            "cta": "Explore Inventory", "price": "$590",
-            "stats": [("9H", "Ceramic Shield"), ("100%", "Certified History"), ("48h", "PPF Turnaround")],
-            "cards": [
-                ("Exotic & Luxury Showroom", "Verified low-mileage vehicles with full 140-point inspection reports.", PHOTOS["auto"]),
-                ("Self-Healing PPF & Ceramic", "Laser-cut paint protection film with 10-year gloss warranty.", PHOTOS["factory"]),
-                ("Performance Tuning", "ECU calibration, forged wheels, and titanium exhaust upgrades.", PHOTOS["saas"]),
-            ],
-            "calc_title": "Detailing & PPF Package Estimator", "calc_label": "Protection Tier (1=Basic, 5=Full PPF)", "calc_unit": " Tier", "calc_mult": 650, "calc_suffix": " Estimated Service ($)"
+            "sub": "Built for luxury car dealerships and PPF studios to showcase inventory and book bays.",
+            "cta": "Book Service",
+            "items": [
+                ("Full Body Self-Healing PPF", "10-year warranty laser-cut TPU film.", 3200, PHOTOS["auto"]),
+                ("9H Ceramic Shield Package", "3-stage paint correction + hydrophobic coat.", 1150, PHOTOS["factory"]),
+                ("Interior Leather & Ozone", "Deep matte conditioning & cabin sterilize.", 450, PHOTOS["leather"]),
+            ]
         },
         "tr": {
-            "brand": "APEX OTO GALERİ & DETAIL", "tag": "Oto Galeri, PPF & Seramik Kaplama",
+            "brand": "APEX OTO GALERİ & DETAIL", "tag": "Oto Galeri, PPF & Seramik Kaplama", "price": "15.900 TL",
             "title": "Kusursuz Performans ve Yüzey Koruma Sanatı.",
-            "sub": "Lüks oto galeriler, PPF kaplama ve detailing stüdyoları için araç portföyü ve online randevu sistemi.",
-            "cta": "Stoktaki Araçları Gör", "price": "15.900 TL",
-            "stats": [("10 Yıl", "PPF Garantisi"), ("%100", "Ekspertiz Raporlu"), ("VIP", "Seramik Kaplama")],
-            "cards": [
-                ("Seçkin Araç Portföyü", "Düşük kilometreli, yetkili servis bakımlı ve garantili araçlar.", PHOTOS["auto"]),
-                ("TPU PPF & Seramik Kaplama", "Kendini yenileyen şeffaf koruma filmi ve hidrofobik parlaklık.", PHOTOS["factory"]),
-                ("İç Detay & Ozon Sterilizasyon", "Deri bakım, motor koruma ve antibakteriyel kabin temizliği.", PHOTOS["saas"]),
-            ],
-            "calc_title": "PPF & Seramik Paket Hesaplayıcı", "calc_label": "Koruma Paketi Seviyesi (1-5)", "calc_unit": ". Seviye", "calc_mult": 9500, "calc_suffix": " TL Tahmini Uygulama"
+            "sub": "Lüks oto galeriler, PPF kaplama ve detailing stüdyoları için paket seçimli randevu sistemi.",
+            "cta": "Randevu Oluştur",
+            "items": [
+                ("Komple TPU PPF Kaplama", "10 yıl garantili kendini yenileyen film.", 54000, PHOTOS["auto"]),
+                ("9H Seramik Koruma Paketi", "3 aşamalı pasta cila & hidrofobik kaplama.", 18500, PHOTOS["factory"]),
+                ("İç Deri Bakım & Ozon", "Mat deri koruma ve antibakteriyel kabin.", 6500, PHOTOS["leather"]),
+            ]
         }
     },
     {
-        "slug": "industrial-factory.html",
-        "cat": "business",
-        "photo": PHOTOS["factory"],
-        "bg": "#0f172a", "surface": "#1e293b", "text": "#f8fafc", "muted": "#94a3b8", "accent": "#f59e0b", "btn_text": "#0f172a",
-        "font_head": "Inter",
+        "slug": "industrial-factory.html", "arch": "bento", "cat": "business",
+        "photo": PHOTOS["factory"], "bg": "#0f172a", "surface": "#1e293b", "text": "#f8fafc", "muted": "#94a3b8", "accent": "#f59e0b", "btn_text": "#0f172a",
         "en": {
-            "brand": "TITANTECH INDUSTRIAL", "tag": "Manufacturing, Automation & Energy",
+            "brand": "TITANTECH INDUSTRIAL", "tag": "Manufacturing, Automation & Energy", "price": "$590",
             "title": "Heavy Engineering & Smart Factory Systems.",
-            "sub": "Designed for OEM manufacturers, electrical automation firms, and exporters to capture high-value B2B RFQs.",
-            "cta": "Request Technical RFQ", "price": "$590",
-            "stats": [("ISO 9001", "Certified Plant"), ("±0.01mm", "CNC Tolerance"), ("34", "Export Countries")],
-            "cards": [
-                ("PLC & SCADA Automation", "Turnkey factory control panels, HMI interfaces, and predictive maintenance.", PHOTOS["factory"]),
-                ("Precision CNC Fabrication", "5-axis aerospace and automotive component mass production.", PHOTOS["saas"]),
-                ("Industrial Solar & Power", "High-voltage switchgear, busbar distribution, and energy monitoring.", PHOTOS["corp"]),
-            ],
-            "calc_title": "Batch Production Quote Estimator", "calc_label": "Production Batch Size (x100 Units)", "calc_unit": "00 Units", "calc_mult": 1400, "calc_suffix": " Estimated Batch Cost ($)"
+            "sub": "Designed for OEM manufacturers and automation firms to capture high-value B2B RFQs.",
+            "cta": "Request RFQ",
+            "items": [
+                ("LINE-01", "Siemens S7-1500 SCADA", "99.4% OEE", "Active"),
+                ("LINE-02", "5-Axis CNC Cell #4", "±0.01mm", "Running"),
+                ("COLD-08", "Ammonia Cascade Chillers", "-22.4°C", "Optimal"),
+            ]
         },
         "tr": {
-            "brand": "TITANTECH ENDÜSTRİ", "tag": "Fabrika, Otomasyon & Makine İmalatı",
+            "brand": "TITANTECH ENDÜSTRİ", "tag": "Fabrika, Otomasyon & Makine İmalatı", "price": "15.900 TL",
             "title": "Akıllı Fabrika Sistemleri ve Ağır Mühendislik.",
-            "sub": "Makine imalatçıları, elektrik pano ve otomasyon firmaları için teknik kataloglu ve doğrudan B2B teklif toplayan site.",
-            "cta": "Teknik Teklif İste", "price": "15.900 TL",
-            "stats": [("ISO 9001", "Kalite Standartı"), ("±0.01mm", "Hassas İmalat"), ("34 Ülke", "İhracat Ağı")],
-            "cards": [
-                ("PLC & SCADA Otomasyon", "Anahtar teslim elektrik panoları, HMI yazılımı ve hat modernizasyonu.", PHOTOS["factory"]),
-                ("Hassas CNC & Metal İşleme", "Seri üretim fason imalat ve kalite kontrol raporlaması.", PHOTOS["saas"]),
-                ("Enerji & Kompanzasyon", "Fabrika güç dağıtımı, GES entegrasyonu ve enerji izleme.", PHOTOS["corp"]),
-            ],
-            "calc_title": "Seri İmalat & Proje Maliyet Tahmini", "calc_label": "Üretim Adedi (x100 Adet)", "calc_unit": "00 Adet", "calc_mult": 22000, "calc_suffix": " TL Tahmini Proje Bedeli"
+            "sub": "Makine imalatçıları, elektrik pano ve otomasyon firmaları için canlı B2B teklif altyapısı.",
+            "cta": "Teknik Teklif İste",
+            "items": [
+                ("HAT-01", "Siemens S7-1500 SCADA", "%99.4 OEE", "Aktif"),
+                ("HAT-02", "5 Eksen CNC Hücresi", "±0.01mm", "Çalışıyor"),
+                ("SOĞUK-08", "Soğuk Hava Kaskad Pano", "-22.4°C", "Stabil"),
+            ]
         }
     },
     {
-        "slug": "beauty-skincare.html",
-        "cat": "lifestyle",
-        "photo": PHOTOS["beauty"],
-        "bg": "#fdf8f6", "surface": "#ffffff", "text": "#292524", "muted": "#78716c", "accent": "#be7c6b", "btn_text": "#ffffff",
-        "font_head": "Cormorant Garamond",
+        "slug": "beauty-skincare.html", "arch": "editorial", "cat": "lifestyle",
+        "photo": PHOTOS["beauty"], "bg": "#f9f4f1", "surface": "#ffffff", "text": "#231f1e", "muted": "#756b67", "accent": "#b06d5c", "btn_text": "#ffffff",
         "en": {
-            "brand": "LUMIÈRE BOTANICALS", "tag": "Beauty Salon & Skincare Brand",
+            "brand": "LUMIÈRE ATELIER", "tag": "Beauty Salon & Skincare Studio", "price": "$490",
             "title": "Radiant Rituals Rooted in Pure Science.",
-            "sub": "Soft editorial aesthetic for beauty studios, laser clinics, and D2C skincare brands to drive bookings and sales.",
-            "cta": "Book Your Ritual", "price": "$490",
-            "stats": [("100%", "Clean Botanicals"), ("4.9★", "Client Reviews"), ("30 Min", "Express Glow")],
-            "cards": [
-                ("HydraFacial & Glass Skin", "Deep enzymatic exfoliation and peptide infusion with zero downtime.", PHOTOS["beauty"]),
-                ("Botanical Serum Line", "Vitamin C + Niacinamide cold-pressed formulas for daily radiance.", PHOTOS["beauty2"]),
-                ("Bridal & Event Styling", "Bespoke skincare prep and luminous editorial makeup artistry.", PHOTOS["hotel"]),
-            ],
-            "calc_title": "Custom Spa Package Builder", "calc_label": "Number of Treatments Selected", "calc_unit": " Sessions", "calc_mult": 125, "calc_suffix": " Package Total ($)"
+            "sub": "Bespoke editorial salon experience with interactive treatment menu & instant appointment booking.",
+            "cta": "Book Your Ritual",
+            "items": [
+                ("Glass Skin HydraFacial", "Facial", "$160", "60 min • Deep enzymatic glow & peptide infusion"),
+                ("Sculpting Buccal Massage", "Wellness", "$195", "75 min • Lymphatic lift & tension release"),
+                ("Bridal Luminosity Prep", "Bridal", "$320", "120 min • Custom prep + editorial styling"),
+            ]
         },
         "tr": {
-            "brand": "LUMIÈRE GÜZELLİK", "tag": "Güzellik Merkezi & Cilt Bakımı",
+            "brand": "LUMIÈRE GÜZELLİK", "tag": "Güzellik Merkezi & Cilt Bakımı", "price": "12.900 TL",
             "title": "Bilim ve Doğanın Işıltılı Buluşması.",
-            "sub": "Güzellik merkezleri, cilt bakım stüdyoları ve kozmetik markaları için zarif, randevu odaklı dijital vitrin.",
-            "cta": "Seans Randevusu Al", "price": "12.900 TL",
-            "stats": [("%100", "Onaylı Cihazlar"), ("4.9★", "Danışan Memnuniyeti"), ("VIP", "Kişisel Bakım")],
-            "cards": [
-                ("Medikal Cilt Bakımı & Hydra", "Gözenek temizliği, leke protokolü ve kolajen yenileme bakımı.", PHOTOS["beauty"]),
-                ("Botanik Serum Koleksiyonu", "C Vitamini ve Peptit içerikli günlük bakım ürünleri satışı.", PHOTOS["beauty2"]),
-                ("Gelin & Özel Gün Hazırlığı", "Cilt hazırlığı ve profesyonel stüdyo makyaj uygulamaları.", PHOTOS["hotel"]),
-            ],
-            "calc_title": "Kişisel Bakım Paketi Hesaplayıcı", "calc_label": "Seçilen Seans Sayısı", "calc_unit": " Seans", "calc_mult": 1850, "calc_suffix": " TL Paket Tutarı"
+            "sub": "Güzellik merkezleri ve cilt bakım klinikleri için interaktif işlem menülü, zarif randevu deneyimi.",
+            "cta": "Randevu Oluştur",
+            "items": [
+                ("Medikal HydraFacial Bakım", "Cilt Bakımı", "2.400 TL", "60 dk • Derin gözenek temizliği & peptit serum"),
+                ("Lenfatik Yüz Heykeltıraş", "Wellness", "2.900 TL", "75 dk • Ödem atıcı lifting masajı"),
+                ("Gelin Işıltı Protokolü", "Gelin", "5.800 TL", "120 dk • Özel cilt hazırlığı & profesyonel makyaj"),
+            ]
         }
     }
 ]
 
-def render_demo(ind, lang):
+
+def demo_topbar(ind, lang):
     d = ind[lang]
     is_tr = (lang == "tr")
-    back_txt = "← Tüm Web Demolarına Dön" if is_tr else "← Back to Web Studio (12 Demos)"
-    live_badge = "CANLI İNTERAKTİF DEMO" if is_tr else "LIVE INTERACTIVE DEMO"
-    order_txt = f"Benzerini Yaptır ({d['price']})" if is_tr else f"Order Similar Site ({d['price']})"
-    wa_msg = f"Merhaba! {d['brand']} ({d['tag']}) web demosunu inceledim, işletmem için benzer bir site yaptırmak istiyorum." if is_tr else f"Hello! I tested the {d['brand']} ({d['tag']}) live demo and want a similar custom website."
-    wa_url = f"https://wa.me/905377029954?text={wa_msg.replace(' ', '%20')}"
+    back = "← Tüm Demolar (12)" if is_tr else "← All 12 Demos"
+    wa_msg = f"Merhaba! {d['brand']} ({d['tag']}) demosunu inceledim, benzer bir site yaptırmak istiyorum." if is_tr else f"Hello! I reviewed the {d['brand']} ({d['tag']}) demo and want a similar custom website."
+    wa = f"https://wa.me/905377029954?text={wa_msg.replace(' ', '%20')}"
+    order = f"Benzerini Yaptır ({d['price']})" if is_tr else f"Order Similar ({d['price']})"
+    return f"""
+  <div style="background:#070a12; color:#f8fafc; padding:10px 24px; display:flex; justify-content:space-between; align-items:center; font-size:12.5px; border-bottom:1px solid rgba(255,255,255,0.12); position:sticky; top:0; z-index:1000; gap:10px; flex-wrap:wrap;">
+    <a href="../index.html" style="color:#38bdf8; text-decoration:none; font-weight:700;">{back}</a>
+    <span style="color:#94a3b8;">{'MİMARİ' if is_tr else 'LAYOUT'}: <strong style="color:#fff;">{ind['arch'].upper()} • {d['tag']}</strong></span>
+    <a href="{wa}" target="_blank" style="background:{ind['accent']}; color:{ind['btn_text']}; padding:6px 14px; border-radius:8px; text-decoration:none; font-weight:700;">{order}</a>
+  </div>"""
 
-    cards_html = ""
-    for title, desc, photo in d["cards"]:
-        cards_html += f"""
-        <div class="feature-card">
-          <div class="card-img-wrap">
-            <img src="{photo}" alt="{title}" loading="lazy" />
-          </div>
-          <div class="card-body">
-            <h3>{title}</h3>
-            <p>{desc}</p>
-          </div>
-        </div>"""
 
-    stats_html = "".join([
-        f'<div class="stat-item"><div class="stat-val">{val}</div><div class="stat-lbl">{lbl}</div></div>'
-        for val, lbl in d["stats"]
-    ])
-
-    return f"""<!DOCTYPE html>
-<html lang="{lang}" class="scroll-smooth">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{d['brand']} | {d['tag']} Demo</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
-  <style>
-    :root {{
-      --bg: {ind['bg']};
-      --surface: {ind['surface']};
-      --text: {ind['text']};
-      --muted: {ind['muted']};
-      --accent: {ind['accent']};
-      --btn-text: {ind['btn_text']};
-    }}
-    * {{ box-sizing: border-box; margin: 0; padding: 0; }}
-    body {{
-      font-family: 'Inter', -apple-system, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      overflow-x: hidden;
-    }}
-    .demo-bar {{
-      background: #090d16;
-      color: #f8fafc;
-      border-bottom: 1px solid rgba(255,255,255,0.12);
-      padding: 10px 24px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 13px;
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      gap: 12px;
-      flex-wrap: wrap;
-    }}
-    .demo-bar a {{ color: #38bdf8; text-decoration: none; font-weight: 600; }}
-    .demo-order {{
-      background: var(--accent);
-      color: var(--btn-text) !important;
-      padding: 7px 16px;
-      border-radius: 8px;
-      font-weight: 700;
-    }}
-    .container {{ max-width: 1220px; margin: 0 auto; padding: 0 24px; }}
-    header {{
-      padding: 22px 0;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }}
-    .brand {{
-      font-family: '{ind['font_head']}', serif;
-      font-size: 22px;
-      font-weight: 700;
-      letter-spacing: 0.5px;
-    }}
-    .btn {{
-      background: var(--accent);
-      color: var(--btn-text);
-      padding: 12px 24px;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 14px;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      border: none;
-      cursor: pointer;
-      transition: transform 0.2s, opacity 0.2s;
-    }}
-    .btn:hover {{ transform: translateY(-2px); opacity: 0.94; }}
-    .hero {{
-      display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 48px;
-      align-items: center;
-      padding: 40px 0 72px;
-    }}
-    .pill {{
-      display: inline-block;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(128,128,128,0.12);
-      border: 1px solid rgba(128,128,128,0.22);
-      color: var(--accent);
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      margin-bottom: 20px;
-    }}
-    h1 {{
-      font-family: '{ind['font_head']}', serif;
-      font-size: clamp(34px, 4.6vw, 56px);
-      line-height: 1.1;
-      margin-bottom: 20px;
-    }}
-    .hero p {{ color: var(--muted); font-size: 17px; margin-bottom: 30px; max-width: 540px; }}
-    .hero-img-box {{
-      border-radius: 22px;
-      overflow: hidden;
-      height: 440px;
-      box-shadow: 0 28px 60px rgba(0,0,0,0.28);
-      border: 1px solid rgba(128,128,128,0.18);
-      position: relative;
-    }}
-    .hero-img-box img {{
-      width: 100%; height: 100%; object-fit: cover; display: block;
-    }}
-    .stats-row {{
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-      margin-top: 36px;
-      padding-top: 28px;
-      border-top: 1px solid rgba(128,128,128,0.2);
-    }}
-    .stat-val {{ font-size: 26px; font-weight: 800; color: var(--accent); }}
-    .stat-lbl {{ font-size: 12.5px; color: var(--muted); }}
-    .section {{ padding: 64px 0; }}
-    .cards-grid {{
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 26px;
-    }}
-    .feature-card {{
-      background: var(--surface);
-      border: 1px solid rgba(128,128,128,0.16);
-      border-radius: 18px;
-      overflow: hidden;
-      box-shadow: 0 12px 30px rgba(0,0,0,0.06);
-      transition: transform 0.25s;
-    }}
-    .feature-card:hover {{ transform: translateY(-5px); }}
-    .card-img-wrap {{ height: 220px; overflow: hidden; }}
-    .card-img-wrap img {{ width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }}
-    .feature-card:hover .card-img-wrap img {{ transform: scale(1.06); }}
-    .card-body {{ padding: 24px; }}
-    .card-body h3 {{ font-size: 19px; margin-bottom: 8px; }}
-    .card-body p {{ color: var(--muted); font-size: 14px; }}
-    .calc-panel {{
-      background: var(--surface);
-      border: 1px solid rgba(128,128,128,0.2);
-      border-radius: 24px;
-      padding: 44px;
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 40px;
-      align-items: center;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.08);
-    }}
-    input[type=range] {{ width: 100%; accent-color: var(--accent); cursor: pointer; margin: 16px 0; }}
-    .calc-output {{
-      background: rgba(128,128,128,0.08);
-      border-radius: 16px;
-      padding: 28px;
-      text-align: center;
-    }}
-    .calc-num {{ font-size: 40px; font-weight: 800; color: var(--accent); margin: 8px 0; }}
-    footer {{
-      border-top: 1px solid rgba(128,128,128,0.16);
-      padding: 32px 0;
-      text-align: center;
-      color: var(--muted);
-      font-size: 13px;
-    }}
-    @media (max-width: 860px) {{
-      .hero, .calc-panel {{ grid-template-columns: 1fr; }}
-      .hero-img-box {{ height: 300px; }}
-    }}
-  </style>
-</head>
-<body>
-  <div class="demo-bar">
-    <a href="../index.html">{back_txt}</a>
-    <span>{live_badge}: <strong>{d['tag']}</strong></span>
-    <a href="{wa_url}" target="_blank" class="demo-order">{order_txt}</a>
+def render_editorial(ind, lang):
+    """Architecture A: Full-bleed Luxury Editorial + Interactive Service/Menu Filter + Instant Booking Drawer"""
+    d = ind[lang]
+    is_tr = (lang == "tr")
+    cats = sorted(list({it[1] for it in d["items"]}))
+    cat_btns = "".join([f'<button class="m-tab" onclick="filterMenu(\'{c}\', this)">{c}</button>' for c in cats])
+    items_json = str([{"name": it[0], "cat": it[1], "price": it[2], "desc": it[3]} for it in d["items"]]).replace("'", '"')
+    return f"""<!DOCTYPE html><html lang="{lang}"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>{d['brand']} | {d['tag']}</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+  *{{box-sizing:border-box;margin:0;padding:0;}} body{{font-family:'Inter',sans-serif;background:{ind['bg']};color:{ind['text']};line-height:1.6;}}
+  .hero-full{{position:relative;min-height:74vh;display:flex;align-items:flex-end;padding:60px 24px;background:linear-gradient(180deg,rgba(0,0,0,0.25),rgba(0,0,0,0.78)),url('{ind['photo']}') center/cover;color:#fff;}}
+  .wrap{{max-width:1180px;margin:0 auto;width:100%;}}
+  h1{{font-family:'Cormorant Garamond',serif;font-size:clamp(42px,6vw,74px);line-height:1.02;margin-bottom:16px;}}
+  .pill{{display:inline-block;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,0.16);backdrop-filter:blur(8px);font-size:11.5px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:18px;}}
+  .grid-2{{display:grid;grid-template-columns:1.1fr 0.9fr;gap:48px;padding:72px 24px;max-width:1180px;margin:0 auto;align-items:start;}}
+  .m-tabs{{display:flex;gap:8px;margin-bottom:24px;flex-wrap:wrap;}}
+  .m-tab{{background:{ind['surface']};color:{ind['text']};border:1px solid rgba(128,128,128,0.25);padding:8px 18px;border-radius:999px;font-weight:600;font-size:13px;cursor:pointer;}}
+  .m-tab.active{{background:{ind['accent']};color:{ind['btn_text']};border-color:{ind['accent']};}}
+  .menu-row{{background:{ind['surface']};border:1px solid rgba(128,128,128,0.16);border-radius:16px;padding:22px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:16px;cursor:pointer;transition:transform 0.2s;}}
+  .menu-row:hover{{transform:translateX(4px);border-color:{ind['accent']};}}
+  .book-card{{background:{ind['surface']};border:1px solid rgba(128,128,128,0.2);border-radius:22px;padding:34px;box-shadow:0 24px 50px rgba(0,0,0,0.09);position:sticky;top:72px;}}
+  input,select{{width:100%;padding:12px 14px;border-radius:10px;border:1px solid rgba(128,128,128,0.25);background:transparent;color:{ind['text']};margin:8px 0 16px;font-size:14px;}}
+  .btn{{width:100%;background:{ind['accent']};color:{ind['btn_text']};border:none;padding:14px;border-radius:10px;font-weight:700;font-size:14px;cursor:pointer;}}
+  @media(max-width:840px){{.grid-2{{grid-template-columns:1fr;}}}}
+</style></head><body>
+{demo_topbar(ind, lang)}
+<section class="hero-full"><div class="wrap">
+  <span class="pill">{d['brand']} • {d['tag']}</span>
+  <h1>{d['title']}</h1>
+  <p style="max-width:560px;font-size:17px;opacity:0.9;margin-bottom:24px;">{d['sub']}</p>
+  <a href="#booking" style="background:{ind['accent']};color:{ind['btn_text']};padding:14px 28px;border-radius:10px;text-decoration:none;font-weight:700;display:inline-block;">{d['cta']} ↓</a>
+</div></section>
+<section class="grid-2" id="booking">
+  <div>
+    <h2 style="font-family:'Cormorant Garamond',serif;font-size:38px;margin-bottom:10px;">{'Hizmet & Menü Seçimi' if is_tr else 'Curated Menu & Experiences'}</h2>
+    <p style="color:{ind['muted']};margin-bottom:22px;font-size:14px;">{'Seçtiğiniz öğeye tıklayarak sağdaki rezervasyon formuna otomatik aktarın.' if is_tr else 'Click any item below to pre-select it in the reservation panel.'}</p>
+    <div class="m-tabs"><button class="m-tab active" onclick="filterMenu('all', this)">{'Tümü' if is_tr else 'All'}</button>{cat_btns}</div>
+    <div id="menuList"></div>
   </div>
-
-  <div class="container">
-    <header>
-      <div class="brand">{d['brand']}</div>
-      <a href="{wa_url}" target="_blank" class="btn">{d['cta']}</a>
-    </header>
-
-    <section class="hero">
-      <div>
-        <span class="pill">{d['tag']}</span>
-        <h1>{d['title']}</h1>
-        <p>{d['sub']}</p>
-        <a href="#calculator" class="btn">{d['cta']} →</a>
-        <div class="stats-row">{stats_html}</div>
-      </div>
-      <div class="hero-img-box">
-        <img src="{d['photo'] if 'photo' in d else ind['photo']}" alt="{d['brand']}" />
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="cards-grid">{cards_html}</div>
-    </section>
-
-    <section class="section" id="calculator">
-      <div class="calc-panel">
-        <div>
-          <span class="pill">Interactive Tool</span>
-          <h2 style="font-family:'{ind['font_head']}',serif; font-size:32px; margin-bottom:10px;">{d['calc_title']}</h2>
-          <p style="color:var(--muted); font-size:15px;">{d['calc_label']}: <strong id="sliderVal" style="color:var(--accent);">5 {d['calc_unit']}</strong></p>
-          <input type="range" id="demoRange" min="1" max="25" value="5" oninput="updateCalc()" />
-        </div>
-        <div class="calc-output">
-          <div style="font-size:12px; text-transform:uppercase; letter-spacing:1px; color:var(--muted);">{d['calc_suffix']}</div>
-          <div class="calc-num" id="calcResult">{'$' if not is_tr else ''}{(5 * d['calc_mult']):,}{' TL' if is_tr else ''}</div>
-          <a href="{wa_url}" target="_blank" class="btn" style="width:100%; justify-content:center; margin-top:14px;">{order_txt}</a>
-        </div>
-      </div>
-    </section>
-
-    <footer>
-      © 2026 {d['brand']} • {'GKM Mühendislik & Web Studio' if is_tr else 'Wildlight Web Studio'}
-    </footer>
+  <div class="book-card">
+    <h3 style="font-family:'Cormorant Garamond',serif;font-size:28px;margin-bottom:6px;">{d['cta']}</h3>
+    <p style="color:{ind['muted']};font-size:13px;margin-bottom:16px;">{'Anında onaylı online randevu / rezervasyon.' if is_tr else 'Instant confirmation with zero booking fees.'}</p>
+    <label style="font-size:12px;font-weight:700;">{'Seçili Hizmet / Paket' if is_tr else 'Selected Experience'}</label>
+    <input id="selItem" value="{d['items'][0][0]} ({d['items'][0][2]})" readonly />
+    <label style="font-size:12px;font-weight:700;">{'Tarih' if is_tr else 'Preferred Date'}</label>
+    <input type="date" id="bDate" />
+    <label style="font-size:12px;font-weight:700;">{'Adınız Soyadınız' if is_tr else 'Your Full Name'}</label>
+    <input id="bName" placeholder="{'Adınız' if is_tr else 'Full Name'}" />
+    <button class="btn" onclick="bookNow()">{d['cta']} →</button>
   </div>
+</section>
+<script>
+const mItems={items_json}; let mCat='all';
+function renderM(){{
+  const list=mCat==='all'?mItems:mItems.filter(x=>x.cat===mCat);
+  document.getElementById('menuList').innerHTML=list.map(x=>`<div class="menu-row" onclick="document.getElementById('selItem').value='${{x.name}} (${{x.price}})'"><div><span style="font-size:11px;text-transform:uppercase;color:{ind['accent']};font-weight:700;">${{x.cat}}</span><h4 style="font-size:17px;margin:2px 0;">${{x.name}}</h4><p style="font-size:13px;color:{ind['muted']};">${{x.desc}}</p></div><strong style="font-size:17px;color:{ind['accent']};white-space:nowrap;">${{x.price}}</strong></div>`).join('');
+}}
+function filterMenu(c,b){{mCat=c;document.querySelectorAll('.m-tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');renderM();}}
+function bookNow(){{const n=document.getElementById('bName').value||'Guest';const s=document.getElementById('selItem').value;alert((n)+' — '+s+' {'Rezervasyon talebiniz alındı!' if is_tr else 'Reservation confirmed in demo!'}');}}
+renderM();
+</script></body></html>"""
 
-  <script>
-    function updateCalc() {{
-      const v = parseInt(document.getElementById('demoRange').value);
-      document.getElementById('sliderVal').textContent = v + ' {d['calc_unit']}';
-      const total = v * {d['calc_mult']};
-      document.getElementById('calcResult').textContent = ("{'$' if not is_tr else ''}") + total.toLocaleString() + ("{' TL' if is_tr else ''}");
-    }}
-  </script>
-</body>
-</html>"""
+
+def render_bento(ind, lang):
+    """Architecture B: Dark SaaS Bento Grid + Live Animated Chart + Searchable Operational Table"""
+    d = ind[lang]
+    is_tr = (lang == "tr")
+    rows_json = str([{"c1": it[0], "c2": it[1], "c3": it[2], "c4": it[3]} for it in d["items"]]).replace("'", '"')
+    return f"""<!DOCTYPE html><html lang="{lang}"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>{d['brand']} | {d['tag']}</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+  *{{box-sizing:border-box;margin:0;padding:0;}} body{{font-family:'Inter',sans-serif;background:{ind['bg']};color:{ind['text']};line-height:1.5;}}
+  .shell{{display:grid;grid-template-columns:230px 1fr;min-height:calc(100vh - 46px);}}
+  aside{{background:{ind['surface']};border-right:1px solid rgba(255,255,255,0.08);padding:24px 16px;}}
+  main{{padding:32px;max-width:1200px;}}
+  .bento{{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:24px;}}
+  .b-card{{background:{ind['surface']};border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:22px;}}
+  .b-big{{grid-column:span 2;}}
+  .bars{{display:flex;align-items:flex-end;gap:12px;height:140px;margin-top:16px;}}
+  .bar{{flex:1;background:linear-gradient(180deg,{ind['accent']},rgba(99,102,241,0.3));border-radius:6px 6px 0 0;transition:height 0.4s;}}
+  table{{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:14px;}}
+  th{{text-align:left;color:{ind['muted']};font-size:11.5px;text-transform:uppercase;padding:10px;border-bottom:1px solid rgba(255,255,255,0.08);}}
+  td{{padding:14px 10px;border-bottom:1px solid rgba(255,255,255,0.06);}}
+  .pill{{padding:4px 10px;border-radius:999px;font-size:11px;font-weight:700;background:rgba(16,185,129,0.16);color:#34d399;}}
+  @media(max-width:860px){{.shell,.bento{{grid-template-columns:1fr;}}.b-big{{grid-column:span 1;}}aside{{display:none;}}}}
+</style></head><body>
+{demo_topbar(ind, lang)}
+<div class="shell">
+  <aside>
+    <div style="font-weight:800;font-size:17px;margin-bottom:28px;color:{ind['accent']};">{d['brand']}</div>
+    <div style="font-size:13px;color:{ind['text']};padding:10px;background:rgba(255,255,255,0.06);border-radius:8px;margin-bottom:8px;">📊 {'Canlı Operasyon' if is_tr else 'Live Telemetry'}</div>
+    <div style="font-size:13px;color:{ind['muted']};padding:10px;">⚡ {'Otomasyon Kuralları' if is_tr else 'Automation Rules'}</div>
+    <div style="font-size:13px;color:{ind['muted']};padding:10px;">🛡️ {'Erişim & API' if is_tr else 'Security & API'}</div>
+    <img src="{ind['photo']}" style="width:100%;height:120px;object-fit:cover;border-radius:12px;margin-top:24px;opacity:0.85;" alt="{d['brand']}"/>
+  </aside>
+  <main>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;flex-wrap:wrap;gap:12px;">
+      <div><h1 style="font-size:26px;">{d['title']}</h1><p style="color:{ind['muted']};font-size:14px;">{d['sub']}</p></div>
+      <div style="display:flex;gap:6px;">
+        <button onclick="setTf([40,55,70,64,88,94])" style="background:{ind['surface']};color:#fff;border:1px solid rgba(255,255,255,0.14);padding:7px 14px;border-radius:8px;cursor:pointer;">7G</button>
+        <button onclick="setTf([58,72,65,82,91,98])" style="background:{ind['accent']};color:{ind['btn_text']};border:none;padding:7px 14px;border-radius:8px;font-weight:700;cursor:pointer;">30G</button>
+      </div>
+    </div>
+    <div class="bento">
+      <div class="b-card b-big">
+        <div style="font-size:12px;color:{ind['muted']};font-weight:700;">{'CANLI PERFORMANS & VERİM GRAFİĞİ' if is_tr else 'REAL-TIME VELOCITY TELEMETRY'}</div>
+        <div class="bars" id="bars"></div>
+      </div>
+      <div class="b-card" style="display:flex;flex-direction:column;justify-content:space-between;">
+        <div><div style="font-size:12px;color:{ind['muted']};">{'AKTİF SİSTEM SAĞLIĞI' if is_tr else 'SYSTEM UPTIME'}</div><div style="font-size:38px;font-weight:800;color:{ind['accent']};margin:8px 0;">99.98%</div></div>
+        <img src="{ind['photo']}" style="width:100%;height:110px;object-fit:cover;border-radius:10px;" alt="{d['brand']}"/>
+      </div>
+    </div>
+    <div class="b-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <h3>{'Canlı Kayıt & İşlem Kuyruğu' if is_tr else 'Live Operations Queue'}</h3>
+        <input id="qSearch" oninput="renderT()" placeholder="{'Ara...' if is_tr else 'Filter records...'}" style="background:{ind['bg']};border:1px solid rgba(255,255,255,0.14);color:#fff;padding:8px 12px;border-radius:8px;"/>
+      </div>
+      <table><tbody id="tBody"></tbody></table>
+    </div>
+  </main>
+</div>
+<script>
+const rows={rows_json};
+function setTf(arr){{document.getElementById('bars').innerHTML=arr.map(h=>`<div class="bar" style="height:${{h}}%"></div>`).join('');}}
+function renderT(){{const q=document.getElementById('qSearch').value.toLowerCase();document.getElementById('tBody').innerHTML=rows.filter(r=>r.c1.toLowerCase().includes(q)||r.c2.toLowerCase().includes(q)).map(r=>`<tr><td style="color:{ind['accent']};font-weight:700;">${{r.c1}}</td><td>${{r.c2}}</td><td><strong>${{r.c3}}</strong></td><td><span class="pill">${{r.c4}}</span></td></tr>`).join('');}}
+setTf([58,72,65,82,91,98]);renderT();
+</script></body></html>"""
+
+
+def render_commerce(ind, lang):
+    """Architecture C: Luxury Lookbook Storefront + Live Slide-Out Bag / Configurator Drawer"""
+    d = ind[lang]
+    is_tr = (lang == "tr")
+    curr = " TL" if is_tr else ""
+    pre = "" if is_tr else "$"
+    items_json = str([{"id": i+1, "name": it[0], "desc": it[1], "price": it[2], "img": it[3]} for i, it in enumerate(d["items"])]).replace("'", '"')
+    return f"""<!DOCTYPE html><html lang="{lang}"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>{d['brand']} | {d['tag']}</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet"/>
+<style>
+  *{{box-sizing:border-box;margin:0;padding:0;}} body{{font-family:'Inter',sans-serif;background:{ind['bg']};color:{ind['text']};}}
+  .nav{{max-width:1240px;margin:0 auto;padding:20px 24px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(128,128,128,0.18);}}
+  .hero-split{{max-width:1240px;margin:32px auto;padding:0 24px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;}}
+  .hero-split img{{width:100%;height:420px;object-fit:cover;border-radius:20px;}}
+  .grid{{max-width:1240px;margin:48px auto;padding:0 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:26px;}}
+  .card{{background:{ind['surface']};border:1px solid rgba(128,128,128,0.18);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;}}
+  .card img{{width:100%;height:240px;object-fit:cover;}}
+  .btn{{background:{ind['accent']};color:{ind['btn_text']};border:none;padding:12px 20px;border-radius:10px;font-weight:700;cursor:pointer;}}
+  .drawer-bg{{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:2000;justify-content:flex-end;}}
+  .drawer-bg.open{{display:flex;}}
+  .drawer{{width:100%;max-width:400px;background:{ind['surface']};color:{ind['text']};height:100%;padding:24px;display:flex;flex-direction:column;}}
+  @media(max-width:820px){{.hero-split{{grid-template-columns:1fr;}}}}
+</style></head><body>
+{demo_topbar(ind, lang)}
+<div class="nav"><strong style="font-family:'Cormorant Garamond',serif;font-size:26px;letter-spacing:1.5px;">{d['brand']}</strong>
+<button class="btn" onclick="openD(true)">{'Sepet / Liste' if is_tr else 'Bag'} (<span id="cnt">0</span>)</button></div>
+<section class="hero-split">
+  <div><span style="font-size:12px;font-weight:700;color:{ind['accent']};text-transform:uppercase;">{d['tag']}</span>
+  <h1 style="font-family:'Cormorant Garamond',serif;font-size:52px;line-height:1.08;margin:14px 0;">{d['title']}</h1>
+  <p style="color:{ind['muted']};margin-bottom:24px;">{d['sub']}</p>
+  <a href="#grid" class="btn" style="text-decoration:none;display:inline-block;">{d['cta']} ↓</a></div>
+  <img src="{ind['photo']}" alt="{d['brand']}"/>
+</section>
+<section class="grid" id="grid"></section>
+<div class="drawer-bg" id="drawer" onclick="if(event.target===this)openD(false)">
+  <div class="drawer">
+    <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid rgba(128,128,128,0.2);">
+      <h3>{'Seçilenler' if is_tr else 'Your Bag'}</h3><button onclick="openD(false)" style="border:none;background:none;color:inherit;font-size:20px;cursor:pointer;">✕</button>
+    </div>
+    <div id="cList" style="flex:1;overflow-y:auto;padding:12px 0;"></div>
+    <div style="border-top:1px solid rgba(128,128,128,0.2);padding-top:16px;">
+      <div style="display:flex;justify-content:space-between;font-weight:700;font-size:18px;margin-bottom:12px;"><span>{'Toplam' if is_tr else 'Subtotal'}</span><span id="tot">{pre}0{curr}</span></div>
+      <button class="btn" style="width:100%;" onclick="alert('{'Ödeme / Randevu adımı demo olarak tamamlandı!' if is_tr else 'Checkout demo verified!'}')">{'Güvenli Devam Et →' if is_tr else 'Proceed to Checkout →'}</button>
+    </div>
+  </div>
+</div>
+<script>
+const prods={items_json}; let cart=[];
+document.getElementById('grid').innerHTML=prods.map(p=>`<div class="card"><img src="${{p.img}}" alt="${{p.name}}"/><div style="padding:20px;flex:1;display:flex;flex-direction:column;"><h3>${{p.name}}</h3><p style="font-size:13px;color:{ind['muted']};margin:6px 0 14px;">${{p.desc}}</p><strong style="font-size:18px;color:{ind['accent']};margin-bottom:14px;">{pre}${{p.price.toLocaleString()}}{curr}</strong><button class="btn" style="margin-top:auto;" onclick="addC(${{p.id}})">{'Sepete Ekle' if is_tr else 'Add to Bag'}</button></div></div>`).join('');
+function addC(id){{const p=prods.find(x=>x.id===id);const e=cart.find(x=>x.id===id);if(e)e.q++;else cart.push({{...p,q:1}});upd();openD(true);}}
+function upd(){{document.getElementById('cnt').textContent=cart.reduce((s,i)=>s+i.q,0);document.getElementById('tot').textContent='{pre}'+cart.reduce((s,i)=>s+i.q*i.price,0).toLocaleString()+'{curr}';document.getElementById('cList').innerHTML=cart.map(i=>`<div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(128,128,128,0.15);"><span>${{i.q}}x ${{i.name}}</span><strong>{pre}${{(i.q*i.price).toLocaleString()}}{curr}</strong></div>`).join('');}}
+function openD(o){{document.getElementById('drawer').classList.toggle('open',o);}}
+</script></body></html>"""
+
+
+def render_architectural(ind, lang):
+    """Architecture D: Swiss Executive Grid + Filterable Case Showcase + Sticky Inquiry Panel"""
+    d = ind[lang]
+    is_tr = (lang == "tr")
+    cards = "".join([f"""
+      <div style="background:{ind['surface']};border:1px solid rgba(128,128,128,0.18);border-radius:18px;overflow:hidden;">
+        <img src="{it[3]}" style="width:100%;height:220px;object-fit:cover;" alt="{it[0]}"/>
+        <div style="padding:22px;">
+          <span style="font-size:11.5px;font-weight:700;color:{ind['accent']};text-transform:uppercase;">{it[2]}</span>
+          <h3 style="font-size:19px;margin:6px 0 8px;">{it[0]}</h3>
+          <p style="font-size:13.5px;color:{ind['muted']};">{it[1]}</p>
+        </div>
+      </div>""" for it in d["items"]])
+    return f"""<!DOCTYPE html><html lang="{lang}"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>{d['brand']} | {d['tag']}</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet"/>
+<style>
+  *{{box-sizing:border-box;margin:0;padding:0;}} body{{font-family:'Inter',sans-serif;background:{ind['bg']};color:{ind['text']};line-height:1.6;}}
+  .wrap{{max-width:1220px;margin:0 auto;padding:0 24px;}}
+  .hero{{padding:56px 0;display:grid;grid-template-columns:1.15fr 0.85fr;gap:48px;align-items:center;border-bottom:1px solid rgba(128,128,128,0.16);}}
+  h1{{font-family:'Playfair Display',serif;font-size:clamp(36px,4.8vw,56px);line-height:1.08;margin:14px 0 18px;}}
+  .grid-3{{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:26px;padding:64px 0;}}
+  .cta-band{{background:{ind['surface']};border:1px solid rgba(128,128,128,0.2);border-radius:22px;padding:42px;margin-bottom:72px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;}}
+  .btn{{background:{ind['accent']};color:{ind['btn_text']};padding:14px 28px;border-radius:10px;text-decoration:none;font-weight:700;display:inline-block;}}
+  @media(max-width:860px){{.hero{{grid-template-columns:1fr;}}}}
+</style></head><body>
+{demo_topbar(ind, lang)}
+<div class="wrap">
+  <section class="hero">
+    <div><span style="font-size:12px;font-weight:700;letter-spacing:1.2px;color:{ind['accent']};text-transform:uppercase;">{d['brand']} • {d['tag']}</span>
+    <h1>{d['title']}</h1>
+    <p style="color:{ind['muted']};font-size:17px;margin-bottom:28px;">{d['sub']}</p>
+    <a href="#consult" class="btn">{d['cta']} →</a></div>
+    <img src="{ind['photo']}" style="width:100%;height:420px;object-fit:cover;border-radius:20px;box-shadow:0 24px 50px rgba(0,0,0,0.14);" alt="{d['brand']}"/>
+  </section>
+  <section class="grid-3">{cards}</section>
+  <section class="cta-band" id="consult">
+    <div><h2 style="font-family:'Playfair Display',serif;font-size:30px;margin-bottom:6px;">{'Projeniz İçin Hızlı Değerlendirme' if is_tr else 'Request Executive Consultation'}</h2>
+    <p style="color:{ind['muted']};font-size:14px;">{'2 saat içinde uzman ekibimizden dönüş alın.' if is_tr else 'Direct partner review within 2 business hours.'}</p></div>
+    <a href="https://wa.me/905377029954" target="_blank" class="btn">{d['cta']} →</a>
+  </section>
+</div></body></html>"""
+
+
+def render_demo(ind, lang):
+    arch = ind["arch"]
+    if arch == "editorial":
+        return render_editorial(ind, lang)
+    elif arch == "bento":
+        return render_bento(ind, lang)
+    elif arch == "commerce":
+        return render_commerce(ind, lang)
+    return render_architectural(ind, lang)
 
 
 def render_hub(lang):
     is_tr = (lang == "tr")
     title = "GKM AI Otomasyon & Web Stüdyosu | 12 Sektöre Özel Canlı Sistem" if is_tr else "Wildlight AI Automation & Web Studio | 12 Live Industry Systems"
     h1 = "İşletmeler İçin <span>AI Otomasyon</span>, E-Ticaret &amp; Yüksek Dönüşümlü Web Sistemleri." if is_tr else "AI Workflow Automation, <span>E-Commerce</span> &amp; High-Converting Web Systems."
-    sub = "Sadece tasarım değil; sipariş, randevu, teklif ve müşteri takibini otomatikleştiren 12 sektörel canlı sistemi bizzat test edin." if is_tr else "Don't just buy a static site—deploy automated lead capture, e-commerce checkouts, and custom SaaS/ERP panels. Test 12 live prototypes below."
-    
-    cards = ""
-    for ind in INDUSTRIES:
-        d = ind[lang]
-        cards += f"""
+    sub = "Her sektöre özel farklı mimari, gerçek fotoğraf ve etkileşimli modüllerle hazırlanmış 12 canlı sistemi test edin." if is_tr else "12 bespoke industry systems built across 4 distinct UI architectures—test interactive menus, live carts, and SaaS telemetry."
+    cards = "".join([f"""
         <div class="demo-card" data-cat="{ind['cat']}">
-          <div class="thumb-wrap">
-            <img src="{ind['photo']}" alt="{d['brand']}" loading="lazy" />
-            <span class="thumb-tag" style="background:{ind['accent']}; color:{ind['btn_text']};">{d['tag']}</span>
-          </div>
+          <div class="thumb-wrap"><img src="{ind['photo']}" alt="{ind[lang]['brand']}" loading="lazy" />
+          <span class="thumb-tag" style="background:{ind['accent']}; color:{ind['btn_text']};">{ind[lang]['tag']}</span></div>
           <div class="card-content">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-              <h3>{d['brand']}</h3>
-              <span class="price-pill">{d['price']}</span>
+              <h3>{ind[lang]['brand']}</h3><span class="price-pill">{ind[lang]['price']}</span>
             </div>
-            <p>{d['sub']}</p>
+            <p>{ind[lang]['sub']}</p>
             <a href="demos/{ind['slug']}" class="launch-btn">{'Canlı Demoyu Aç →' if is_tr else 'Launch Live Demo →'}</a>
           </div>
-        </div>"""
-
-    return f"""<!DOCTYPE html>
-<html lang="{lang}" class="scroll-smooth">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{title}</title>
-  <meta name="description" content="{sub}" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
-  <style>
-    :root {{ --bg:#050811; --surface:#0c1222; --border:rgba(255,255,255,0.09); --text:#f8fafc; --muted:#94a3b8; --accent:#38bdf8; }}
-    * {{ box-sizing:border-box; margin:0; padding:0; }}
-    body {{ font-family:'Inter',sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }}
-    .container {{ max-width:1260px; margin:0 auto; padding:0 24px; }}
-    header {{ padding:22px 0; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); flex-wrap:wrap; gap:12px; }}
-    .logo {{ font-weight:800; font-size:19px; color:#fff; text-decoration:none; display:flex; align-items:center; gap:10px; }}
-    .logo-badge {{ background:linear-gradient(135deg,#38bdf8,#6366f1); padding:4px 10px; border-radius:8px; font-size:13px; }}
-    .hero {{ text-align:center; padding:68px 0 42px; max-width:860px; margin:0 auto; }}
-    h1 {{ font-family:'Playfair Display',serif; font-size:clamp(34px,5vw,58px); line-height:1.1; margin-bottom:18px; }}
-    h1 span {{ background:linear-gradient(135deg,#38bdf8,#a5b4fc,#fbbf24); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }}
-    .hero p {{ color:var(--muted); font-size:17px; margin-bottom:28px; }}
-    .filters {{ display:flex; justify-content:center; gap:10px; margin-bottom:36px; flex-wrap:wrap; }}
-    .f-btn {{ background:var(--surface); color:var(--muted); border:1px solid var(--border); padding:9px 20px; border-radius:999px; font-weight:600; font-size:13px; cursor:pointer; }}
-    .f-btn.active {{ background:var(--accent); color:#050811; border-color:var(--accent); }}
-    .grid {{ display:grid; grid-template-columns:repeat(auto-fill, minmax(330px, 1fr)); gap:26px; padding-bottom:80px; }}
-    .demo-card {{ background:var(--surface); border:1px solid var(--border); border-radius:18px; overflow:hidden; display:flex; flex-direction:column; transition:transform 0.25s, border-color 0.25s; }}
-    .demo-card:hover {{ transform:translateY(-5px); border-color:rgba(56,189,248,0.5); }}
-    .thumb-wrap {{ height:210px; position:relative; overflow:hidden; }}
-    .thumb-wrap img {{ width:100%; height:100%; object-fit:cover; transition:transform 0.4s; }}
-    .demo-card:hover .thumb-wrap img {{ transform:scale(1.06); }}
-    .thumb-tag {{ position:absolute; bottom:12px; left:12px; font-size:11px; font-weight:700; padding:5px 10px; border-radius:6px; text-transform:uppercase; }}
-    .card-content {{ padding:22px; flex:1; display:flex; flex-direction:column; }}
-    .card-content h3 {{ font-size:18px; font-weight:700; }}
-    .price-pill {{ font-size:12px; font-weight:700; color:#34d399; background:rgba(16,185,129,0.12); padding:3px 9px; border-radius:6px; }}
-    .card-content p {{ color:var(--muted); font-size:13.5px; margin:8px 0 20px; flex:1; }}
-    .launch-btn {{ display:block; text-align:center; background:linear-gradient(135deg,#38bdf8,#6366f1); color:#fff; text-decoration:none; padding:12px; border-radius:10px; font-weight:700; font-size:14px; }}
-    .wa-btn {{ background:#10b981; color:#fff; padding:10px 20px; border-radius:10px; text-decoration:none; font-weight:700; font-size:13.5px; }}
-    footer {{ border-top:1px solid var(--border); padding:32px 0; text-align:center; color:var(--muted); font-size:13px; }}
-  </style>
-</head>
-<body>
-  <div class="container">
-    <header>
-      <a href="index.html" class="logo"><span class="logo-badge">W</span> {'GKM Web & Yazılım Stüdyosu' if is_tr else 'Wildlight Web Studio'}</a>
-      <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
-        <a href="https://gokmen07.gumroad.com/l/krvuxu" target="_blank" rel="noopener" style="background:rgba(56,189,248,0.14); border:1px solid rgba(56,189,248,0.4); color:#38bdf8; padding:10px 16px; border-radius:10px; text-decoration:none; font-weight:700; font-size:13px;">{'Ücretsiz Şablon İndir ($0+)' if is_tr else 'Free B2B Template ($0+)'}</a>
-        <a href="https://gokmen07.gumroad.com/l/feugbt" target="_blank" rel="noopener" style="background:linear-gradient(135deg,#f59e0b,#d97706); color:#050811; padding:10px 18px; border-radius:10px; text-decoration:none; font-weight:800; font-size:13px;">{'12 Şablon Kaynak Kodu Al ($49)' if is_tr else 'Buy All 12 Templates ($49)'}</a>
-        <a href="https://wa.me/905377029954" target="_blank" class="wa-btn">{'WhatsApp Teklif Hattı' if is_tr else 'WhatsApp Direct Desk'}</a>
-      </div>
-    </header>
-
-    <section class="hero">
-      <h1>{h1}</h1>
-      <p>{sub}</p>
-      <div class="filters">
-        <button class="f-btn active" onclick="filterDemos('all', this)">{'Tümü (12 Sektör)' if is_tr else 'All Industries (12)'}</button>
-        <button class="f-btn" onclick="filterDemos('business', this)">{'Kurumsal & B2B' if is_tr else 'Corporate & B2B'}</button>
-        <button class="f-btn" onclick="filterDemos('ecommerce', this)">{'E-Ticaret & Admin' if is_tr else 'E-Commerce & SaaS'}</button>
-        <button class="f-btn" onclick="filterDemos('lifestyle', this)">{'Sağlık, Turizm & Yaşam' if is_tr else 'Medical & Lifestyle'}</button>
-      </div>
-    </section>
-
-    <div class="grid" id="demoGrid">{cards}</div>
-
-    <footer>
-      © 2026 {'GKM Mühendislik & Web Stüdyosu' if is_tr else 'Wildlight Web & Software Studio'} • gomoto253@gmail.com • +90 537 702 99 54
-    </footer>
-  </div>
-
-  <script>
-    function filterDemos(cat, btn) {{
-      document.querySelectorAll('.f-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      document.querySelectorAll('.demo-card').forEach(c => {{
-        c.style.display = (cat === 'all' || c.dataset.cat === cat) ? 'flex' : 'none';
-      }});
-    }}
-  </script>
-</body>
-</html>"""
+        </div>""" for ind in INDUSTRIES])
+    return f"""<!DOCTYPE html><html lang="{lang}"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>{title}</title><meta name="description" content="{sub}"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet"/>
+<style>
+  :root{{--bg:#050811;--surface:#0c1222;--border:rgba(255,255,255,0.09);--text:#f8fafc;--muted:#94a3b8;--accent:#38bdf8;}}
+  *{{box-sizing:border-box;margin:0;padding:0;}} body{{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;}}
+  .container{{max-width:1260px;margin:0 auto;padding:0 24px;}} header{{padding:22px 0;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);flex-wrap:wrap;gap:12px;}}
+  .logo{{font-weight:800;font-size:19px;color:#fff;text-decoration:none;display:flex;align-items:center;gap:10px;}} .logo-badge{{background:linear-gradient(135deg,#38bdf8,#6366f1);padding:4px 10px;border-radius:8px;font-size:13px;}}
+  .hero{{text-align:center;padding:64px 0 38px;max-width:860px;margin:0 auto;}} h1{{font-family:'Playfair Display',serif;font-size:clamp(34px,5vw,56px);line-height:1.1;margin-bottom:16px;}}
+  h1 span{{background:linear-gradient(135deg,#38bdf8,#a5b4fc,#fbbf24);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}}
+  .filters{{display:flex;justify-content:center;gap:10px;margin-bottom:36px;flex-wrap:wrap;}} .f-btn{{background:var(--surface);color:var(--muted);border:1px solid var(--border);padding:9px 20px;border-radius:999px;font-weight:600;font-size:13px;cursor:pointer;}}
+  .f-btn.active{{background:var(--accent);color:#050811;border-color:var(--accent);}} .grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:26px;padding-bottom:80px;}}
+  .demo-card{{background:var(--surface);border:1px solid var(--border);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform 0.25s;}} .demo-card:hover{{transform:translateY(-5px);border-color:rgba(56,189,248,0.5);}}
+  .thumb-wrap{{height:210px;position:relative;overflow:hidden;}} .thumb-wrap img{{width:100%;height:100%;object-fit:cover;}}
+  .thumb-tag{{position:absolute;bottom:12px;left:12px;font-size:11px;font-weight:700;padding:5px 10px;border-radius:6px;text-transform:uppercase;}}
+  .card-content{{padding:22px;flex:1;display:flex;flex-direction:column;}} .price-pill{{font-size:12px;font-weight:700;color:#34d399;background:rgba(16,185,129,0.12);padding:3px 9px;border-radius:6px;}}
+  .card-content p{{color:var(--muted);font-size:13.5px;margin:8px 0 20px;flex:1;}} .launch-btn{{display:block;text-align:center;background:linear-gradient(135deg,#38bdf8,#6366f1);color:#fff;text-decoration:none;padding:12px;border-radius:10px;font-weight:700;font-size:14px;}}
+</style></head><body><div class="container">
+<header><a href="index.html" class="logo"><span class="logo-badge">W</span> {'GKM Web & AI Stüdyosu' if is_tr else 'Wildlight Web Studio'}</a>
+<div style="display:flex;gap:10px;flex-wrap:wrap;">
+  <a href="https://gokmen07.gumroad.com/l/krvuxu" target="_blank" style="background:rgba(56,189,248,0.14);border:1px solid rgba(56,189,248,0.4);color:#38bdf8;padding:9px 15px;border-radius:10px;text-decoration:none;font-weight:700;font-size:13px;">{'Ücretsiz Şablon ($0+)' if is_tr else 'Free Template ($0+)'}</a>
+  <a href="https://gokmen07.gumroad.com/l/feugbt" target="_blank" style="background:linear-gradient(135deg,#f59e0b,#d97706);color:#050811;padding:9px 16px;border-radius:10px;text-decoration:none;font-weight:800;font-size:13px;">{'12 Şablon Al ($49)' if is_tr else 'Buy All 12 ($49)'}</a>
+</div></header>
+<section class="hero"><h1>{h1}</h1><p style="color:var(--muted);margin-bottom:28px;">{sub}</p>
+<div class="filters">
+  <button class="f-btn active" onclick="filterDemos('all',this)">{'Tümü (12)' if is_tr else 'All (12)'}</button>
+  <button class="f-btn" onclick="filterDemos('business',this)">{'Kurumsal & B2B' if is_tr else 'Corporate & B2B'}</button>
+  <button class="f-btn" onclick="filterDemos('ecommerce',this)">{'E-Ticaret & SaaS' if is_tr else 'E-Commerce & SaaS'}</button>
+  <button class="f-btn" onclick="filterDemos('lifestyle',this)">{'Sağlık, Turizm & Yaşam' if is_tr else 'Medical & Lifestyle'}</button>
+</div></section>
+<div class="grid">{cards}</div></div>
+<script>function filterDemos(c,b){{document.querySelectorAll('.f-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('.demo-card').forEach(x=>x.style.display=(c==='all'||x.dataset.cat===c)?'flex':'none');}}</script></body></html>"""
 
 
 def render_outreach(lang):
@@ -817,59 +668,18 @@ def render_outreach(lang):
     options = "".join([f'<option value="{ind["slug"]}" data-tag="{ind[lang]["tag"]}">{ind[lang]["tag"]} — {ind[lang]["brand"]}</option>' for ind in INDUSTRIES])
     default_biz = '"İşletmeniz"' if is_tr else '"your team"'
     msg_expr = (
-        '`Merhaba ${biz} ekibi,\\n\\nWeb sitenizi mobilde incelerken müşteri dönüşümünü ve hızını etkileyen birkaç kritik detay fark ettim. Sizin sektörünüze (${tag}) özel çalışan, otomatik teklif/randevu toplayan canlı bir önizleme hazırladım:\\n\\n👉 Canlı Demo: ${link}\\n\\nİsterseniz mevcut siteniz için 60 saniyelik ücretsiz iyileştirme özetini de paylaşabilirim.`'
+        '`Merhaba ${biz} ekibi,\\n\\nSizin sektörünüze (${tag}) özel çalışan canlı bir önizleme hazırladım:\\n\\n👉 Canlı Demo: ${link}`'
         if is_tr else
-        '`Hi ${biz} team,\\n\\nI noticed a couple of mobile speed and conversion gaps on your current website while browsing. I put together a live interactive prototype tailored for ${tag} with built-in lead/booking automation:\\n\\n👉 Live Interactive Demo: ${link}\\n\\nHappy to send over a quick 60-second audit showing how this can lift your inbound inquiries—want me to share it?`'
+        '`Hi ${biz} team,\\n\\nI put together a live interactive prototype tailored for ${tag}:\\n\\n👉 Live Demo: ${link}`'
     )
-    return f"""<!DOCTYPE html>
-<html lang="{lang}">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{'Müşteri Teklif & Outreach Üretici' if is_tr else 'Client Pitch & Outreach Generator'}</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
-  <style>
-    body {{ font-family:'Inter',sans-serif; background:#050811; color:#f8fafc; margin:0; padding:32px 20px; }}
-    .wrap {{ max-width:760px; margin:0 auto; background:#0c1222; border:1px solid rgba(255,255,255,0.1); border-radius:20px; padding:32px; }}
-    h1 {{ font-size:24px; margin-bottom:8px; }}
-    p {{ color:#94a3b8; font-size:14px; margin-bottom:24px; }}
-    label {{ display:block; font-size:13px; font-weight:600; margin:14px 0 6px; color:#cbd5e1; }}
-    select, input, textarea {{ width:100%; padding:12px; border-radius:10px; background:#050811; border:1px solid rgba(255,255,255,0.14); color:#fff; font-size:14px; }}
-    .btn {{ background:linear-gradient(135deg,#38bdf8,#6366f1); color:#fff; border:none; padding:12px 20px; border-radius:10px; font-weight:700; cursor:pointer; margin-top:16px; }}
-    a.back {{ color:#38bdf8; text-decoration:none; font-size:13px; font-weight:600; }}
-  </style>
-</head>
-<body>
-  <div class="wrap">
-    <a href="index.html" class="back">← {'Demolara Dön' if is_tr else 'Back to Demos'}</a>
-    <h1 style="margin-top:14px;">{'🎯 2 Adımlı Müşteri Teklif & Demo Gönderici' if is_tr else '🎯 2-Step Client Outreach Pitch Generator'}</h1>
-    <p>{'Web sitesi eski veya mobil uyumsuz bir işletme bulduğunuzda, sektörünü seçip anında canlı demo linkli ilk mesajı kopyalayın.' if is_tr else 'Find a business with an outdated or slow website, pick their industry, and generate a high-converting 3-line audit message with a live demo.'}</p>
-    <label>{'Hedef İşletme Adı' if is_tr else 'Prospect Company Name'}</label>
-    <input id="biz" placeholder="{'Örn: Yıldız Diş Kliniği' if is_tr else 'e.g. Apex Dental Clinic'}" oninput="gen()" />
-    <label>{'Sektör & Canlı Demo Seç' if is_tr else 'Select Industry Live Demo'}</label>
-    <select id="ind" onchange="gen()">{options}</select>
-    <label>{'Hazır Mesaj (Kopyala & WhatsApp / E-posta / LinkedIn ile Gönder)' if is_tr else 'Ready-to-Send Pitch (Copy & Send via Email / LinkedIn / WhatsApp)'}</label>
-    <textarea id="out" rows="8"></textarea>
-    <button class="btn" onclick="copyOut()">{'Mesajı Kopyala' if is_tr else 'Copy Message'}</button>
-  </div>
-  <script>
-    function gen() {{
-      const biz = document.getElementById('biz').value.trim() || {default_biz};
-      const sel = document.getElementById('ind');
-      const slug = sel.value;
-      const tag = sel.options[sel.selectedIndex].dataset.tag;
-      const link = "{base_url}" + slug;
-      const msg = {msg_expr};
-      document.getElementById('out').value = msg;
-    }}
-    function copyOut() {{
-      navigator.clipboard.writeText(document.getElementById('out').value);
-      alert('{'Kopyalandı!' if is_tr else 'Copied!'}');
-    }}
-    gen();
-  </script>
-</body>
-</html>"""
+    return f"""<!DOCTYPE html><html lang="{lang}"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>{'Teklif Üretici' if is_tr else 'Outreach Generator'}</title></head>
+<body style="font-family:Inter,sans-serif;background:#050811;color:#fff;padding:32px;"><div style="max-width:700px;margin:0 auto;background:#0c1222;padding:28px;border-radius:16px;">
+<a href="index.html" style="color:#38bdf8;text-decoration:none;">← {'Geri' if is_tr else 'Back'}</a><h2>{'Müşteri Mesaj Üretici' if is_tr else 'Outreach Generator'}</h2>
+<input id="biz" placeholder="{'İşletme Adı' if is_tr else 'Company'}" oninput="gen()" style="width:100%;padding:10px;margin:12px 0;background:#050811;color:#fff;border:1px solid #334155;border-radius:8px;"/>
+<select id="ind" onchange="gen()" style="width:100%;padding:10px;margin-bottom:12px;background:#050811;color:#fff;border:1px solid #334155;border-radius:8px;">{options}</select>
+<textarea id="out" rows="6" style="width:100%;padding:10px;background:#050811;color:#fff;border:1px solid #334155;border-radius:8px;"></textarea>
+</div><script>function gen(){{const biz=document.getElementById('biz').value||{default_biz};const s=document.getElementById('ind');const link="{base_url}"+s.value;const tag=s.options[s.selectedIndex].dataset.tag;document.getElementById('out').value={msg_expr};}}gen();</script></body></html>"""
 
 
 def build_edition(target_dir, lang):
@@ -882,7 +692,7 @@ def build_edition(target_dir, lang):
     for ind in INDUSTRIES:
         with open(os.path.join(demos_dir, ind["slug"]), "w", encoding="utf-8") as f:
             f.write(render_demo(ind, lang))
-    print(f"[+] Built 12 {lang.upper()} demos + hub + outreach in {target_dir}")
+    print(f"[+] Built 12 bespoke {lang.upper()} demos across 4 architectures in {target_dir}")
 
 
 if __name__ == "__main__":
