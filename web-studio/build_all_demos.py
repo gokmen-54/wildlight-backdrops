@@ -352,6 +352,26 @@ INDUSTRIES = [
 ]
 
 
+def seo_meta_tags(title, desc, kw, url, img):
+    return f"""<title>{title}</title>
+<meta name="description" content="{desc}"/>
+<meta name="keywords" content="{kw}"/>
+<link rel="canonical" href="{url}"/>
+<meta property="og:title" content="{title}"/>
+<meta property="og:description" content="{desc}"/>
+<meta property="og:url" content="{url}"/>
+<meta property="og:image" content="{img}"/>
+<meta property="og:type" content="website"/>"""
+
+
+def demo_seo(ind, lang):
+    d = ind[lang]
+    is_tr = (lang == "tr")
+    base = "https://muhendislik.gkmelektrik.com/web-tasarim/demos/" if is_tr else "https://gokmen-54.github.io/wildlight-backdrops/web-studio/demos/"
+    kw = f"{d['tag']}, {d['brand']}, sakarya web tasarım, kurumsal web sitesi, e-ticaret, ai otomasyon" if is_tr else f"{d['tag']}, {d['brand']}, custom website template, ai workflow automation, e-commerce ui, saas dashboard"
+    return seo_meta_tags(f"{d['brand']} | {d['tag']}", d["sub"], kw, base + ind["slug"], ind["photo"])
+
+
 def demo_topbar(ind, lang):
     d = ind[lang]
     is_tr = (lang == "tr")
@@ -375,7 +395,7 @@ def render_editorial(ind, lang):
     cat_btns = "".join([f'<button class="m-tab" onclick="filterMenu(\'{c}\', this)">{c}</button>' for c in cats])
     items_json = str([{"name": it[0], "cat": it[1], "price": it[2], "desc": it[3]} for it in d["items"]]).replace("'", '"')
     return f"""<!DOCTYPE html><html lang="{lang}"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>{d['brand']} | {d['tag']}</title>
+{demo_seo(ind, lang)}
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
 <style>
   *{{box-sizing:border-box;margin:0;padding:0;}} body{{font-family:'Inter',sans-serif;background:{ind['bg']};color:{ind['text']};line-height:1.6;}}
@@ -438,7 +458,7 @@ def render_bento(ind, lang):
     is_tr = (lang == "tr")
     rows_json = str([{"c1": it[0], "c2": it[1], "c3": it[2], "c4": it[3]} for it in d["items"]]).replace("'", '"')
     return f"""<!DOCTYPE html><html lang="{lang}"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>{d['brand']} | {d['tag']}</title>
+{demo_seo(ind, lang)}
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
 <style>
   *{{box-sizing:border-box;margin:0;padding:0;}} body{{font-family:'Inter',sans-serif;background:{ind['bg']};color:{ind['text']};line-height:1.5;}}
@@ -508,7 +528,7 @@ def render_commerce(ind, lang):
     pre = "" if is_tr else "$"
     items_json = str([{"id": i+1, "name": it[0], "desc": it[1], "price": it[2], "img": it[3]} for i, it in enumerate(d["items"])]).replace("'", '"')
     return f"""<!DOCTYPE html><html lang="{lang}"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>{d['brand']} | {d['tag']}</title>
+{demo_seo(ind, lang)}
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet"/>
 <style>
   *{{box-sizing:border-box;margin:0;padding:0;}} body{{font-family:'Inter',sans-serif;background:{ind['bg']};color:{ind['text']};}}
@@ -570,7 +590,7 @@ def render_architectural(ind, lang):
         </div>
       </div>""" for it in d["items"]])
     return f"""<!DOCTYPE html><html lang="{lang}"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>{d['brand']} | {d['tag']}</title>
+{demo_seo(ind, lang)}
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet"/>
 <style>
   *{{box-sizing:border-box;margin:0;padding:0;}} body{{font-family:'Inter',sans-serif;background:{ind['bg']};color:{ind['text']};line-height:1.6;}}
@@ -628,8 +648,10 @@ def render_hub(lang):
             <a href="demos/{ind['slug']}" class="launch-btn">{'Canlı Demoyu Aç →' if is_tr else 'Launch Live Demo →'}</a>
           </div>
         </div>""" for ind in INDUSTRIES])
+    hub_url = "https://muhendislik.gkmelektrik.com/web-tasarim/" if is_tr else "https://gokmen-54.github.io/wildlight-backdrops/web-studio/"
+    hub_kw = "sakarya web tasarım, adapazarı web sitesi, işletme yazılımları, e-ticaret sitesi, ai otomasyon, admin paneli" if is_tr else "ai workflow automation, custom website templates, luxury ecommerce design, saas dashboard ui, wildlight web studio"
     return f"""<!DOCTYPE html><html lang="{lang}"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>{title}</title><meta name="description" content="{sub}"/>
+{seo_meta_tags(title, sub, hub_kw, hub_url, PHOTOS["corp"])}
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet"/>
 <style>
   :root{{--bg:#050811;--surface:#0c1222;--border:rgba(255,255,255,0.09);--text:#f8fafc;--muted:#94a3b8;--accent:#38bdf8;}}
@@ -672,8 +694,9 @@ def render_outreach(lang):
         if is_tr else
         '`Hi ${biz} team,\\n\\nI put together a live interactive prototype tailored for ${tag}:\\n\\n👉 Live Demo: ${link}`'
     )
+    out_url = "https://muhendislik.gkmelektrik.com/web-tasarim/outreach.html" if is_tr else "https://gokmen-54.github.io/wildlight-backdrops/web-studio/outreach.html"
     return f"""<!DOCTYPE html><html lang="{lang}"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>{'Teklif Üretici' if is_tr else 'Outreach Generator'}</title></head>
+{seo_meta_tags('Müşteri Teklif Üretici | GKM Web Tasarım' if is_tr else 'Client Outreach Generator | Wildlight Web Studio', '2 adımlı müşteri teklif ve canlı demo gönderici.', 'web tasarım teklif, müşteri bulma, gkm, wildlight', out_url, PHOTOS['corp'])}</head>
 <body style="font-family:Inter,sans-serif;background:#050811;color:#fff;padding:32px;"><div style="max-width:700px;margin:0 auto;background:#0c1222;padding:28px;border-radius:16px;">
 <a href="index.html" style="color:#38bdf8;text-decoration:none;">← {'Geri' if is_tr else 'Back'}</a><h2>{'Müşteri Mesaj Üretici' if is_tr else 'Outreach Generator'}</h2>
 <input id="biz" placeholder="{'İşletme Adı' if is_tr else 'Company'}" oninput="gen()" style="width:100%;padding:10px;margin:12px 0;background:#050811;color:#fff;border:1px solid #334155;border-radius:8px;"/>
