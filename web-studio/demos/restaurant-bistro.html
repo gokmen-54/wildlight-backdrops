@@ -8,23 +8,48 @@
 <meta property="og:url" content="https://gokmen-54.github.io/wildlight-backdrops/web-studio/demos/restaurant-bistro.html"/>
 <meta property="og:image" content="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80"/>
 <meta property="og:type" content="website"/>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
 <style>
-  *{box-sizing:border-box;margin:0;padding:0;} body{font-family:'Inter',sans-serif;background:#160c0f;color:#fbf7f0;line-height:1.6;}
-  .hero-full{position:relative;min-height:74vh;display:flex;align-items:flex-end;padding:60px 24px;background:linear-gradient(180deg,rgba(0,0,0,0.25),rgba(0,0,0,0.78)),url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80') center/cover;color:#fff;}
-  .wrap{max-width:1180px;margin:0 auto;width:100%;}
-  h1{font-family:'Cormorant Garamond',serif;font-size:clamp(42px,6vw,74px);line-height:1.02;margin-bottom:16px;}
-  .pill{display:inline-block;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,0.16);backdrop-filter:blur(8px);font-size:11.5px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:18px;}
-  .grid-2{display:grid;grid-template-columns:1.1fr 0.9fr;gap:48px;padding:72px 24px;max-width:1180px;margin:0 auto;align-items:start;}
+  *{box-sizing:border-box;margin:0;padding:0;} html{scroll-behavior:smooth;}
+  body{font-family:'Inter',sans-serif;background:#160c0f;color:#fbf7f0;line-height:1.65;}
+  .brand-nav{background:#231418;border-bottom:1px solid rgba(128,128,128,0.14);padding:16px 24px;position:sticky;top:43px;z-index:900;backdrop-filter:blur(10px);}
+  .brand-nav-in{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:20px;}
+  .brand-logo{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:700;letter-spacing:1.6px;color:#fbf7f0;text-decoration:none;}
+  .nav-links{display:flex;gap:24px;align-items:center;}
+  .nav-links a{color:#cbbcb6;text-decoration:none;font-size:13.5px;font-weight:600;transition:color .2s;}
+  .nav-links a:hover{color:#e0a96d;}
+  .hero-full{position:relative;min-height:80vh;display:flex;align-items:center;padding:72px 24px;background:linear-gradient(90deg,rgba(15,12,11,0.82) 0%,rgba(15,12,11,0.52) 55%,rgba(15,12,11,0.22) 100%),url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80') center/cover;color:#fff;}
+  .wrap{max-width:1200px;margin:0 auto;width:100%;}
+  .hero-grid{display:grid;grid-template-columns:1.25fr 0.75fr;gap:40px;align-items:end;}
+  h1{font-family:'Cormorant Garamond',serif;font-size:clamp(44px,6vw,78px);line-height:1.02;margin-bottom:18px;font-weight:600;}
+  .pill{display:inline-block;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.24);backdrop-filter:blur(8px);font-size:11.5px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;margin-bottom:20px;}
+  .hero-badge{background:rgba(255,255,255,0.12);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,0.22);border-radius:20px;padding:26px;color:#fff;}
+  .metrics-strip{background:#231418;border-bottom:1px solid rgba(128,128,128,0.12);padding:28px 24px;}
+  .metrics-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;text-align:center;}
+  .metric-val{font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:700;color:#e0a96d;line-height:1.1;}
+  .story-sec{max-width:1200px;margin:0 auto;padding:84px 24px;display:grid;grid-template-columns:0.95fr 1.05fr;gap:56px;align-items:center;}
+  .story-img{width:100%;height:480px;object-fit:cover;border-radius:24px;box-shadow:0 28px 60px rgba(0,0,0,0.12);}
+  .grid-2{display:grid;grid-template-columns:1.15fr 0.85fr;gap:48px;padding:72px 24px;max-width:1200px;margin:0 auto;align-items:start;}
   .m-tabs{display:flex;gap:8px;margin-bottom:24px;flex-wrap:wrap;}
-  .m-tab{background:#231418;color:#fbf7f0;border:1px solid rgba(128,128,128,0.25);padding:8px 18px;border-radius:999px;font-weight:600;font-size:13px;cursor:pointer;}
+  .m-tab{background:#231418;color:#fbf7f0;border:1px solid rgba(128,128,128,0.25);padding:9px 20px;border-radius:999px;font-weight:600;font-size:13px;cursor:pointer;transition:all .2s;}
   .m-tab.active{background:#e0a96d;color:#160c0f;border-color:#e0a96d;}
-  .menu-row{background:#231418;border:1px solid rgba(128,128,128,0.16);border-radius:16px;padding:22px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:16px;cursor:pointer;transition:transform 0.2s;}
-  .menu-row:hover{transform:translateX(4px);border-color:#e0a96d;}
-  .book-card{background:#231418;border:1px solid rgba(128,128,128,0.2);border-radius:22px;padding:34px;box-shadow:0 24px 50px rgba(0,0,0,0.09);position:sticky;top:72px;}
-  input,select{width:100%;padding:12px 14px;border-radius:10px;border:1px solid rgba(128,128,128,0.25);background:transparent;color:#fbf7f0;margin:8px 0 16px;font-size:14px;}
-  .btn{width:100%;background:#e0a96d;color:#160c0f;border:none;padding:14px;border-radius:10px;font-weight:700;font-size:14px;cursor:pointer;}
-  @media(max-width:840px){.grid-2{grid-template-columns:1fr;}}
+  .menu-row{background:#231418;border:1px solid rgba(128,128,128,0.16);border-radius:16px;padding:22px 24px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:16px;cursor:pointer;transition:all 0.2s;}
+  .menu-row:hover,.menu-row.selected{transform:translateX(5px);border-color:#e0a96d;box-shadow:0 12px 28px rgba(0,0,0,0.06);}
+  .book-card{background:#231418;border:1px solid rgba(128,128,128,0.2);border-radius:24px;padding:34px;box-shadow:0 24px 55px rgba(0,0,0,0.09);position:sticky;top:116px;}
+  input,select{width:100%;padding:12px 14px;border-radius:10px;border:1px solid rgba(128,128,128,0.28);background:transparent;color:#fbf7f0;margin:6px 0 16px;font-size:14px;}
+  .btn{width:100%;background:#e0a96d;color:#160c0f;border:none;padding:15px;border-radius:10px;font-weight:700;font-size:14.5px;cursor:pointer;transition:opacity .2s;}
+  .btn:hover{opacity:0.92;}
+  .toast-ok{display:none;margin-top:14px;padding:14px;border-radius:12px;background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.35);color:#065f46;font-size:13.5px;font-weight:600;}
+  .reviews-sec{max-width:1200px;margin:0 auto;padding:64px 24px;}
+  .rev-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;margin-top:32px;}
+  .rev-card{background:#231418;border:1px solid rgba(128,128,128,0.15);border-radius:20px;padding:28px;box-shadow:0 12px 30px rgba(0,0,0,0.04);}
+  .faq-sec{max-width:860px;margin:0 auto;padding:48px 24px 24px;}
+  .faq-item{background:#231418;border:1px solid rgba(128,128,128,0.16);border-radius:14px;padding:18px 22px;margin-bottom:12px;}
+  .faq-item summary{font-weight:700;font-size:15px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;}
+  .faq-item summary::after{content:'+';font-size:20px;color:#e0a96d;}
+  .faq-item[open] summary::after{content:'−';}
+  .faq-item p{margin-top:12px;font-size:14px;color:#cbbcb6;}
+  @media(max-width:860px){.hero-grid,.story-sec,.grid-2{grid-template-columns:1fr;}.metrics-grid{grid-template-columns:repeat(2,1fr);}.nav-links{display:none;}.story-img{height:320px;}}
 </style></head><body>
 
   <div style="background:#070a12; color:#f8fafc; padding:10px 24px; display:flex; justify-content:space-between; align-items:center; font-size:12.5px; border-bottom:1px solid rgba(255,255,255,0.12); position:sticky; top:0; z-index:1000; gap:10px; flex-wrap:wrap;">
@@ -32,38 +57,155 @@
     <span style="color:#94a3b8;">LAYOUT: <strong style="color:#fff;">EDITORIAL • Fine Dining & Boutique Cafe</strong></span>
     <a href="https://wa.me/905377029954?text=Hello!%20I%20reviewed%20the%20L'OSTERIA%20AURELIA%20(Fine%20Dining%20&%20Boutique%20Cafe)%20demo%20and%20want%20a%20similar%20custom%20website." target="_blank" style="background:#e0a96d; color:#160c0f; padding:6px 14px; border-radius:8px; text-decoration:none; font-weight:700;">Order Similar ($490)</a>
   </div>
-<section class="hero-full"><div class="wrap">
-  <span class="pill">L'OSTERIA AURELIA • Fine Dining & Boutique Cafe</span>
-  <h1>Fire, Heritage & Seasonal Gastronomy.</h1>
-  <p style="max-width:560px;font-size:17px;opacity:0.9;margin-bottom:24px;">Interactive tasting menu, curated cellar pairings, and instant table reservations.</p>
-  <a href="#booking" style="background:#e0a96d;color:#160c0f;padding:14px 28px;border-radius:10px;text-decoration:none;font-weight:700;display:inline-block;">Reserve a Table ↓</a>
+<nav class="brand-nav"><div class="brand-nav-in">
+  <a href="#" class="brand-logo">L'OSTERIA AURELIA</a>
+  <div class="nav-links">
+    <a href="#philosophy">Philosophy</a>
+    <a href="#booking">Treatments</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#faq">FAQ</a>
+    <a href="#booking" style="background:#e0a96d;color:#160c0f;padding:9px 18px;border-radius:8px;font-weight:700;">Reserve a Table</a>
+  </div>
+</div></nav>
+<section class="hero-full"><div class="wrap"><div class="hero-grid">
+  <div>
+    <span class="pill">L'OSTERIA AURELIA • Fine Dining & Boutique Cafe</span>
+    <h1>Fire, Heritage & Seasonal Gastronomy.</h1>
+    <p style="max-width:560px;font-size:17.5px;opacity:0.92;margin-bottom:28px;">Interactive tasting menu, curated cellar pairings, and instant table reservations.</p>
+    <div style="display:flex;gap:14px;flex-wrap:wrap;">
+      <a href="#booking" style="background:#e0a96d;color:#160c0f;padding:15px 30px;border-radius:10px;text-decoration:none;font-weight:700;display:inline-block;">Reserve a Table ↓</a>
+      <a href="#philosophy" style="background:rgba(255,255,255,0.14);color:#fff;border:1px solid rgba(255,255,255,0.3);padding:15px 26px;border-radius:10px;text-decoration:none;font-weight:600;">Explore Protocols</a>
+    </div>
+  </div>
+  <div class="hero-badge">
+    <div style="font-size:13px;color:#fde68a;font-weight:700;margin-bottom:6px;">★★★★★ 4.9 / 5.0 (480+ Verified Reviews)</div>
+    <p style="font-size:14px;opacity:0.9;margin-bottom:14px;">Personalized dermal diagnostics paired with medical-grade protocols for immediate radiance.</p>
+    <div style="font-size:12px;opacity:0.78;">3 private suite slots available today</div>
+  </div>
+</div></div></section>
+<section class="metrics-strip"><div class="metrics-grid">
+  <div><div class="metric-val">12+</div><div style="font-size:13px;color:#cbbcb6;">Years Clinical Heritage</div></div>
+  <div><div class="metric-val">8,400+</div><div style="font-size:13px;color:#cbbcb6;">Completed Rituals</div></div>
+  <div><div class="metric-val">100%</div><div style="font-size:13px;color:#cbbcb6;">Medical-Grade Hygiene</div></div>
+  <div><div class="metric-val">4.9★</div><div style="font-size:13px;color:#cbbcb6;">Client Satisfaction</div></div>
 </div></section>
+<section class="story-sec" id="philosophy">
+  <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80" class="story-img" alt="L'OSTERIA AURELIA"/>
+  <div>
+    <span style="font-size:12px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:#e0a96d;">OUR CLINICAL APPROACH</span>
+    <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(32px,4vw,46px);line-height:1.1;margin:12px 0 18px;">Every Skin Deserves a Bespoke Protocol.</h2>
+    <p style="color:#cbbcb6;margin-bottom:22px;font-size:15.5px;">Instead of one-size-fits-all menus, we scan hydration and barrier health first, then blend clinical peptides and sculpting techniques tailored to your exact skin state.</p>
+    <div style="display:grid;gap:12px;font-size:14.5px;font-weight:600;">
+      <div>✓ Dermatologist-tested actives & single-use sterile tips</div>
+      <div>✓ Complimentary 15-min digital skin diagnostic</div>
+      <div>✓ Private quiet suites with zero waiting room delays</div>
+    </div>
+  </div>
+</section>
 <section class="grid-2" id="booking">
   <div>
-    <h2 style="font-family:'Cormorant Garamond',serif;font-size:38px;margin-bottom:10px;">Curated Menu & Experiences</h2>
-    <p style="color:#cbbcb6;margin-bottom:22px;font-size:14px;">Click any item below to pre-select it in the reservation panel.</p>
+    <h2 style="font-family:'Cormorant Garamond',serif;font-size:40px;margin-bottom:8px;">Curated Menu & Experiences</h2>
+    <p style="color:#cbbcb6;margin-bottom:22px;font-size:14.5px;">Click any treatment below to pre-fill the reservation panel.</p>
     <div class="m-tabs"><button class="m-tab active" onclick="filterMenu('all', this)">All</button><button class="m-tab" onclick="filterMenu('Cafe', this)">Cafe</button><button class="m-tab" onclick="filterMenu('Mains', this)">Mains</button><button class="m-tab" onclick="filterMenu('Starters', this)">Starters</button></div>
     <div id="menuList"></div>
   </div>
   <div class="book-card">
-    <h3 style="font-family:'Cormorant Garamond',serif;font-size:28px;margin-bottom:6px;">Reserve a Table</h3>
-    <p style="color:#cbbcb6;font-size:13px;margin-bottom:16px;">Instant confirmation with zero booking fees.</p>
+    <h3 style="font-family:'Cormorant Garamond',serif;font-size:30px;margin-bottom:6px;">Reserve a Table</h3>
+    <p style="color:#cbbcb6;font-size:13.5px;margin-bottom:18px;">Instant confirmation • No upfront deposit required.</p>
     <label style="font-size:12px;font-weight:700;">Selected Experience</label>
     <input id="selItem" value="45-Day Dry-Aged Ribeye ($54)" readonly />
-    <label style="font-size:12px;font-weight:700;">Preferred Date</label>
-    <input type="date" id="bDate" />
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+      <div><label style="font-size:12px;font-weight:700;">Preferred Date</label><input type="date" id="bDate" /></div>
+      <div><label style="font-size:12px;font-weight:700;">Time Slot</label><select id="bTime"><option>10:30</option><option>13:00</option><option>15:30</option><option>17:45</option></select></div>
+    </div>
+    <label style="font-size:12px;font-weight:700;">Specialist</label>
+    <select id="bSpec"><option>Any Available Lead Specialist</option><option>Elena Vance (Lead Esthetician)</option><option>Maya Lin (Holistic Sculptor)</option></select>
     <label style="font-size:12px;font-weight:700;">Your Full Name</label>
     <input id="bName" placeholder="Full Name" />
     <button class="btn" onclick="bookNow()">Reserve a Table →</button>
+    <div class="toast-ok" id="bToast"></div>
   </div>
 </section>
+<section class="reviews-sec" id="reviews">
+  <div style="text-align:center;max-width:620px;margin:0 auto;">
+    <span style="font-size:12px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:#e0a96d;">CLIENT STORIES</span>
+    <h2 style="font-family:'Cormorant Garamond',serif;font-size:38px;margin-top:8px;">Loved by Our Regulars</h2>
+  </div>
+  <div class="rev-grid">
+      <div class="rev-card">
+        <div style="color:#e0a96d;font-size:14px;letter-spacing:2px;margin-bottom:10px;">★★★★★</div>
+        <p style="font-size:14.5px;color:#fbf7f0;margin-bottom:16px;font-style:italic;">"After one session my skin looked luminous for weeks. Seamless booking and five-star clinical care."</p>
+        <div style="font-weight:700;font-size:13.5px;">Selin Y.</div>
+        <div style="font-size:12px;color:#cbbcb6;">Medikal HydraFacial</div>
+      </div>
+      <div class="rev-card">
+        <div style="color:#e0a96d;font-size:14px;letter-spacing:2px;margin-bottom:10px;">★★★★★</div>
+        <p style="font-size:14.5px;color:#fbf7f0;margin-bottom:16px;font-style:italic;">"The sculpting massage completely transformed my jawline contour. Calm, editorial atmosphere from start to finish."</p>
+        <div style="font-weight:700;font-size:13.5px;">Merve K.</div>
+        <div style="font-size:12px;color:#cbbcb6;">Lenfatik Yüz Heykeltıraş</div>
+      </div>
+      <div class="rev-card">
+        <div style="color:#e0a96d;font-size:14px;letter-spacing:2px;margin-bottom:10px;">★★★★★</div>
+        <p style="font-size:14.5px;color:#fbf7f0;margin-bottom:16px;font-style:italic;">"Booked the 3-step bridal protocol and my skin photographed like glass all night long."</p>
+        <div style="font-weight:700;font-size:13.5px;">Ece T.</div>
+        <div style="font-size:12px;color:#cbbcb6;">Gelin Işıltı Protokolü</div>
+      </div></div>
+</section>
+<section class="faq-sec" id="faq">
+  <h2 style="font-family:'Cormorant Garamond',serif;font-size:36px;text-align:center;margin-bottom:28px;">Frequently Asked Questions</h2>
+  
+      <details class="faq-item">
+        <summary>How long does each session take and is there any downtime?</summary>
+        <p>Most signature rituals take 45–75 minutes with zero downtime, leaving an immediate post-facial glow.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Do you perform a skin diagnostic before treatment?</summary>
+        <p>Yes, every first visit begins with a complimentary 15-minute digital barrier and hydration scan.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Can I reschedule my appointment online?</summary>
+        <p>You can reschedule up to 24 hours prior to your ritual with zero cancellation fees.</p>
+      </details>
+</section>
+
+  <footer style="background:#070a12;color:#cbd5e1;border-top:1px solid rgba(255,255,255,0.1);padding:56px 24px 32px;margin-top:64px;">
+    <div style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:36px;">
+      <div>
+        <div style="font-size:18px;font-weight:800;color:#fff;letter-spacing:0.6px;margin-bottom:10px;">L'OSTERIA AURELIA</div>
+        <p style="font-size:13.5px;color:#94a3b8;line-height:1.65;">Interactive tasting menu, curated cellar pairings, and instant table reservations.</p>
+      </div>
+      <div>
+        <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#e0a96d;margin-bottom:12px;">Hours & Location</div>
+        <p style="font-size:13.5px;line-height:1.8;color:#94a3b8;">Mon – Sat: 09:00 AM – 08:00 PM<br/>Sunday: By Private Appointment<br/>450 Mercer St, Suite 4B, New York</p>
+      </div>
+      <div>
+        <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#e0a96d;margin-bottom:12px;">Direct Concierge</div>
+        <p style="font-size:13.5px;line-height:1.8;color:#94a3b8;">+90 537 702 99 54<br/>concierge@gkmelektrik.com</p>
+        <a href="https://wa.me/905377029954?text=Hello!%20I%20reviewed%20the%20L'OSTERIA%20AURELIA%20(Fine%20Dining%20&%20Boutique%20Cafe)%20demo%20and%20want%20a%20similar%20custom%20website." target="_blank" style="display:inline-block;margin-top:10px;background:#e0a96d;color:#160c0f;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:700;font-size:13px;">Order This Site via WhatsApp →</a>
+      </div>
+    </div>
+    <div style="max-width:1200px;margin:36px auto 0;padding-top:20px;border-top:1px solid rgba(255,255,255,0.08);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:12px;color:#64748b;">
+      <span>© 2026 L'OSTERIA AURELIA — Interactive Showcase Prototype</span>
+      <a href="../index.html" style="color:#38bdf8;text-decoration:none;">← Back to All 12 Demos</a>
+    </div>
+  </footer>
 <script>
-const mItems=[{"name": "45-Day Dry-Aged Ribeye", "cat": "Mains", "price": "$54", "desc": "Olive wood embers & black truffle jus"}, {"name": "Burrata & Heirloom Fig", "cat": "Starters", "price": "$24", "desc": "Aged Modena balsamic & toasted sourdough"}, {"name": "Artisanal Espresso & Tart", "cat": "Cafe", "price": "$16", "desc": "Single-origin roast & warm hazelnut praline"}]; let mCat='all';
+const mItems=[{"name": "45-Day Dry-Aged Ribeye", "cat": "Mains", "price": "$54", "desc": "Olive wood embers & black truffle jus"}, {"name": "Burrata & Heirloom Fig", "cat": "Starters", "price": "$24", "desc": "Aged Modena balsamic & toasted sourdough"}, {"name": "Artisanal Espresso & Tart", "cat": "Cafe", "price": "$16", "desc": "Single-origin roast & warm hazelnut praline"}]; let mCat='all'; let selName=mItems[0].name;
+document.getElementById('bDate').valueAsDate = new Date(Date.now()+86400000);
 function renderM(){
   const list=mCat==='all'?mItems:mItems.filter(x=>x.cat===mCat);
-  document.getElementById('menuList').innerHTML=list.map(x=>`<div class="menu-row" onclick="document.getElementById('selItem').value='${x.name} (${x.price})'"><div><span style="font-size:11px;text-transform:uppercase;color:#e0a96d;font-weight:700;">${x.cat}</span><h4 style="font-size:17px;margin:2px 0;">${x.name}</h4><p style="font-size:13px;color:#cbbcb6;">${x.desc}</p></div><strong style="font-size:17px;color:#e0a96d;white-space:nowrap;">${x.price}</strong></div>`).join('');
+  document.getElementById('menuList').innerHTML=list.map(x=>`<div class="menu-row ${x.name===selName?'selected':''}" onclick="pickM('${x.name}','${x.price}')"><div><span style="font-size:11px;text-transform:uppercase;color:#e0a96d;font-weight:700;letter-spacing:0.8px;">${x.cat}</span><h4 style="font-size:17.5px;margin:3px 0;">${x.name}</h4><p style="font-size:13.5px;color:#cbbcb6;">${x.desc}</p></div><strong style="font-size:18px;color:#e0a96d;white-space:nowrap;">${x.price}</strong></div>`).join('');
 }
+function pickM(n,p){selName=n;document.getElementById('selItem').value=n+' ('+p+')';renderM();}
 function filterMenu(c,b){mCat=c;document.querySelectorAll('.m-tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');renderM();}
-function bookNow(){const n=document.getElementById('bName').value||'Guest';const s=document.getElementById('selItem').value;alert((n)+' — '+s+' Reservation confirmed in demo!');}
+function bookNow(){
+  const n=document.getElementById('bName').value.trim()||('Guest');
+  const s=document.getElementById('selItem').value;
+  const dt=document.getElementById('bDate').value;
+  const tm=document.getElementById('bTime').value;
+  const t=document.getElementById('bToast');
+  t.style.display='block';
+  t.innerHTML='✓ '+n+' — <strong>'+s+'</strong> ('+dt+' • '+tm+') confirmed in live demo!';
+}
 renderM();
 </script></body></html>

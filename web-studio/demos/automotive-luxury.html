@@ -47,10 +47,33 @@
     <div id="cList" style="flex:1;overflow-y:auto;padding:12px 0;"></div>
     <div style="border-top:1px solid rgba(128,128,128,0.2);padding-top:16px;">
       <div style="display:flex;justify-content:space-between;font-weight:700;font-size:18px;margin-bottom:12px;"><span>Subtotal</span><span id="tot">$0</span></div>
-      <button class="btn" style="width:100%;" onclick="alert('Checkout demo verified!')">Proceed to Checkout →</button>
+      <button class="btn" style="width:100%;" onclick="document.getElementById('cOk').style.display='block'">Proceed to Checkout →</button>
+      <div id="cOk" style="display:none;margin-top:12px;padding:10px;border-radius:8px;background:rgba(16,185,129,0.14);color:#10b981;font-size:13px;font-weight:600;">✓ Checkout summary verified in live demo!</div>
     </div>
   </div>
 </div>
+
+  <footer style="background:#070a12;color:#cbd5e1;border-top:1px solid rgba(255,255,255,0.1);padding:56px 24px 32px;margin-top:64px;">
+    <div style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:36px;">
+      <div>
+        <div style="font-size:18px;font-weight:800;color:#fff;letter-spacing:0.6px;margin-bottom:10px;">APEX MOTORS & DETAIL</div>
+        <p style="font-size:13.5px;color:#94a3b8;line-height:1.65;">Built for luxury car dealerships and PPF studios to showcase inventory and book bays.</p>
+      </div>
+      <div>
+        <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#ef4444;margin-bottom:12px;">Hours & Location</div>
+        <p style="font-size:13.5px;line-height:1.8;color:#94a3b8;">Mon – Sat: 09:00 AM – 08:00 PM<br/>Sunday: By Private Appointment<br/>450 Mercer St, Suite 4B, New York</p>
+      </div>
+      <div>
+        <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#ef4444;margin-bottom:12px;">Direct Concierge</div>
+        <p style="font-size:13.5px;line-height:1.8;color:#94a3b8;">+90 537 702 99 54<br/>concierge@gkmelektrik.com</p>
+        <a href="https://wa.me/905377029954?text=Hello!%20I%20reviewed%20the%20APEX%20MOTORS%20&%20DETAIL%20(Automotive%20Showroom%20&%20Detailing)%20demo%20and%20want%20a%20similar%20custom%20website." target="_blank" style="display:inline-block;margin-top:10px;background:#ef4444;color:#ffffff;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:700;font-size:13px;">Order This Site via WhatsApp →</a>
+      </div>
+    </div>
+    <div style="max-width:1200px;margin:36px auto 0;padding-top:20px;border-top:1px solid rgba(255,255,255,0.08);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:12px;color:#64748b;">
+      <span>© 2026 APEX MOTORS & DETAIL — Interactive Showcase Prototype</span>
+      <a href="../index.html" style="color:#38bdf8;text-decoration:none;">← Back to All 12 Demos</a>
+    </div>
+  </footer>
 <script>
 const prods=[{"id": 1, "name": "Full Body Self-Healing PPF", "desc": "10-year warranty laser-cut TPU film.", "price": 3200, "img": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80"}, {"id": 2, "name": "9H Ceramic Shield Package", "desc": "3-stage paint correction + hydrophobic coat.", "price": 1150, "img": "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1200&q=80"}, {"id": 3, "name": "Interior Leather & Ozone", "desc": "Deep matte conditioning & cabin sterilize.", "price": 450, "img": "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=900&q=80"}]; let cart=[];
 document.getElementById('grid').innerHTML=prods.map(p=>`<div class="card"><img src="${p.img}" alt="${p.name}"/><div style="padding:20px;flex:1;display:flex;flex-direction:column;"><h3>${p.name}</h3><p style="font-size:13px;color:#9ca3af;margin:6px 0 14px;">${p.desc}</p><strong style="font-size:18px;color:#ef4444;margin-bottom:14px;">$${p.price.toLocaleString()}</strong><button class="btn" style="margin-top:auto;" onclick="addC(${p.id})">Add to Bag</button></div></div>`).join('');
