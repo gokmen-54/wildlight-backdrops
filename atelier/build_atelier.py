@@ -8,7 +8,7 @@ ETSY_SHOP = "https://wildlightbackdrops.etsy.com"
 LOGO_SVG = """<svg width="30" height="30" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:middle;margin-right:8px;">
   <rect x="2" y="2" width="28" height="28" rx="8" fill="#ff6000"/>
   <path d="M9 10L16 23L23 10" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="16" cy="9" r="2" fill="#fde047"/>
+  <circle cx="16" cy="9.5" r="2" fill="#fde047"/>
 </svg>"""
 
 PRODUCTS = [
@@ -17,120 +17,160 @@ PRODUCTS = [
         "name": "Bauhaus Horizon Heavyweight Hoodie (420gsm Organic Cotton)",
         "cat": "apparel-hoodies", "cat_label": "Hoodies & Sweatshirts",
         "price": 54.00, "old_price": 83.00, "rating": 4.9, "reviews": 142, "sold": "680+ sold",
-        "badge": "BESTSELLER", "img": "assets/design_hoodie_minimalist.jpg",
+        "badge": "BESTSELLER", "img": "assets/minimalist-bauhaus-heavyweight-hoodie.jpg",
         "variants": ["S / Warm Sand", "M / Warm Sand", "L / Warm Sand", "XL / Charcoal"],
         "desc": "420gsm brushed organic cotton fleece with tonal architectural embroidery and double-lined hood.",
-        "kw": "minimalist bauhaus heavyweight hoodie, organic cotton streetwear hoodie", "etsy": ETSY_SHOP,
+        "kw": "minimalist bauhaus heavyweight hoodie, organic cotton streetwear hoodie, aesthetic hoodie", "etsy": ETSY_SHOP,
     },
     {
-        "id": 2, "slug": "booktok-cozy-reader-washed-tee",
+        "id": 2, "slug": "minimalist-oversized-olive-hoodie",
+        "name": "Washed Olive Architectural Oversized Streetwear Hoodie",
+        "cat": "apparel-hoodies", "cat_label": "Hoodies & Sweatshirts",
+        "price": 56.00, "old_price": 86.00, "rating": 5.0, "reviews": 58, "sold": "210+ sold",
+        "badge": "NEW DROP", "img": "assets/minimalist-oversized-olive-hoodie.jpg",
+        "variants": ["S / Washed Olive", "M / Washed Olive", "L / Washed Olive", "XL / Washed Olive"],
+        "desc": "Heavyweight garment-washed olive fleece hoodie with tonal geometric chest stitch and dropped shoulders.",
+        "kw": "oversized olive streetwear hoodie, heavyweight washed hoodie, minimalist mens womens hoodie", "etsy": ETSY_SHOP,
+    },
+    {
+        "id": 3, "slug": "booktok-cozy-reader-washed-tee",
         "name": "Cozy Reader Botanical Oversized Washed Tee",
         "cat": "apparel-hoodies", "cat_label": "T-Shirts",
         "price": 32.00, "old_price": 49.00, "rating": 5.0, "reviews": 94, "sold": "420+ sold",
-        "badge": "TRENDING", "img": "assets/tee_booktok_cozy.jpg",
+        "badge": "TRENDING", "img": "assets/booktok-cozy-reader-washed-tee.jpg",
         "variants": ["S / Washed Charcoal", "M / Washed Charcoal", "L / Washed Charcoal", "XL / Cream"],
         "desc": "Garment-dyed 260gsm heavyweight tee featuring fine-line open book & botanical studio art.",
-        "kw": "booktok oversized t-shirt, cozy reader botanical tee", "etsy": "https://www.etsy.com/listing/4542040422/the-introvert-society-png-introvert",
+        "kw": "booktok oversized t-shirt, cozy reader botanical tee, introvert book lover shirt", "etsy": "https://www.etsy.com/listing/4542040422/the-introvert-society-png-introvert",
     },
     {
-        "id": 3, "slug": "automation-engineer-circuit-sweatshirt",
+        "id": 4, "slug": "automation-engineer-circuit-sweatshirt",
         "name": "Systems & Circuitry Engineer Heavyweight Crewneck",
         "cat": "apparel-hoodies", "cat_label": "Hoodies & Sweatshirts",
         "price": 48.00, "old_price": 74.00, "rating": 4.9, "reviews": 67, "sold": "310+ sold",
-        "badge": "TOP RATED", "img": "assets/tee_plc_engineer.jpg",
+        "badge": "TOP RATED", "img": "assets/automation-engineer-circuit-sweatshirt.jpg",
         "variants": ["M / Deep Navy", "L / Deep Navy", "XL / Black", "2XL / Black"],
         "desc": "380gsm heavyweight crewneck sweatshirt with minimalist geometric waveform emblem for engineers.",
-        "kw": "plc automation engineer sweatshirt, minimalist tech crewneck", "etsy": ETSY_SHOP,
+        "kw": "plc automation engineer sweatshirt, minimalist tech crewneck, electrical engineer gift", "etsy": ETSY_SHOP,
     },
     {
-        "id": 4, "slug": "architectural-sun-arch-gallery-canvas",
+        "id": 5, "slug": "booked-and-unbothered-booktok-tee",
+        "name": "Booked & Unbothered BookTok Cozy Reading Tee",
+        "cat": "apparel-hoodies", "cat_label": "T-Shirts",
+        "price": 29.00, "old_price": 44.00, "rating": 4.9, "reviews": 46, "sold": "190+ sold",
+        "badge": "35% OFF", "img": "https://i.etsystatic.com/21583097/r/il/37e8fc/8331235501/il_794xN.8331235501_6iue.jpg",
+        "variants": ["S / Cream", "M / Cream", "L / Sand", "Instant DTF PNG"],
+        "desc": "Aesthetic BookTok reading graphic t-shirt & ready-to-press 300 DPI sublimation transfer.",
+        "kw": "booked and unbothered shirt, booktok reading t-shirt, book lover gift tee", "etsy": "https://www.etsy.com/listing/4542011988/booked-and-unbothered-png-book-lover",
+    },
+    {
+        "id": 6, "slug": "japandi-architectural-sun-arch-canvas",
         "name": "Architectural Sun Arch Walnut-Framed Gallery Canvas",
         "cat": "wall-art-canvas", "cat_label": "Wall Art & Canvas",
         "price": 89.00, "old_price": 136.00, "rating": 5.0, "reviews": 118, "sold": "510+ sold",
-        "badge": "MUSEUM GRADE", "img": "assets/design_canvas_arch.jpg",
+        "badge": "MUSEUM GRADE", "img": "assets/japandi-architectural-sun-arch-canvas.jpg",
         "variants": ["16x20 in / Walnut Frame", "24x36 in / Walnut Frame", "24x36 in / Gallery Wrap"],
         "desc": "Archival matte cotton canvas stretched on kiln-dried pine with solid walnut float frame.",
-        "kw": "japandi architectural wall art canvas, minimalist terracotta arch print", "etsy": ETSY_SHOP,
+        "kw": "japandi architectural wall art canvas, minimalist terracotta arch print, framed living room canvas", "etsy": ETSY_SHOP,
     },
     {
-        "id": 5, "slug": "bauhaus-botanical-gold-framed-canvas",
+        "id": 7, "slug": "bauhaus-botanical-gold-framed-canvas",
         "name": "Bauhaus Botanical Gold Framed Living Room Canvas",
         "cat": "wall-art-canvas", "cat_label": "Wall Art & Canvas",
         "price": 94.00, "old_price": 145.00, "rating": 4.9, "reviews": 83, "sold": "290+ sold",
-        "badge": "NEW ARRIVAL", "img": "assets/canvas_botanical_gold.jpg",
+        "badge": "NEW ARRIVAL", "img": "assets/bauhaus-botanical-gold-framed-canvas.jpg",
         "variants": ["18x24 in / Walnut Frame", "24x36 in / Walnut Frame", "30x40 in / Oak Frame"],
         "desc": "Warm Scandinavian-inspired geometric & botanical archival print engineered for modern interiors.",
-        "kw": "modern bauhaus botanical canvas, scandinavian framed wall art", "etsy": ETSY_SHOP,
+        "kw": "modern bauhaus botanical canvas, scandinavian framed wall art, minimalist credenza decor", "etsy": ETSY_SHOP,
     },
     {
-        "id": 6, "slug": "topographic-contour-extended-desk-mat",
+        "id": 8, "slug": "boho-neutral-arch-gallery-wall-print",
+        "name": "Bohemian Neutral Arch & Textured Plaster Wall Art Print",
+        "cat": "wall-art-canvas", "cat_label": "Wall Art & Canvas",
+        "price": 79.00, "old_price": 122.00, "rating": 4.9, "reviews": 62, "sold": "180+ sold",
+        "badge": "HOME DECOR", "img": "../assets/backdrops/boho_studio.jpg",
+        "variants": ["16x20 in / Gallery Canvas", "24x36 in / Oak Frame"],
+        "desc": "Neutral warm plaster and pampas-toned architectural print designed for calm bedrooms and living spaces.",
+        "kw": "boho neutral wall art canvas, minimalist beige arch print, bedroom wall decor", "etsy": ETSY_SHOP,
+    },
+    {
+        "id": 9, "slug": "enchanted-woodland-nursery-canvas-art",
+        "name": "Enchanted Woodland Fine Art Nursery Gallery Canvas",
+        "cat": "wall-art-canvas", "cat_label": "Wall Art & Canvas",
+        "price": 84.00, "old_price": 129.00, "rating": 5.0, "reviews": 49, "sold": "150+ sold",
+        "badge": "NURSERY PICK", "img": "../assets/backdrops/enchanted_forest.jpg",
+        "variants": ["16x20 in / Gallery Wrap", "24x36 in / Walnut Frame"],
+        "desc": "Lush painterly woodland forest canvas print bringing serene storybook depth to nurseries and studios.",
+        "kw": "enchanted forest nursery canvas, woodland fine art wall print, kids room wall art", "etsy": "https://www.etsy.com/listing/4300659778/enchanted-forest-backdrops-for",
+    },
+    {
+        "id": 10, "slug": "topographic-contour-extended-desk-mat",
         "name": "Topographic Contour Extended Desk Mat (900x400mm)",
         "cat": "desk-mats-tech", "cat_label": "Desk Mats & Tech",
         "price": 38.00, "old_price": 58.00, "rating": 4.9, "reviews": 205, "sold": "1.1k+ sold",
-        "badge": "FLASH DEAL", "img": "assets/design_deskmat_topo.jpg",
+        "badge": "FLASH DEAL", "img": "assets/topographic-contour-extended-desk-mat.jpg",
         "variants": ["900x400mm / Matte Obsidian", "800x300mm / Matte Obsidian"],
         "desc": "Anti-fray stitched edges, 4mm high-density neoprene base, micro-weave surface for mechanical keyboards.",
-        "kw": "topographic extended desk mat, minimalist mechanical keyboard pad", "etsy": ETSY_SHOP,
+        "kw": "topographic extended desk mat, minimalist mechanical keyboard pad, dark workspace desk mat", "etsy": ETSY_SHOP,
     },
     {
-        "id": 7, "slug": "terracotta-stoneware-studio-mug",
+        "id": 11, "slug": "terracotta-stoneware-studio-mug",
         "name": "Atelier Speckled Stoneware Ceramic Mug (15oz)",
         "cat": "mugs-tote-bags", "cat_label": "Mugs & Drinkware",
         "price": 24.00, "old_price": 36.00, "rating": 4.8, "reviews": 156, "sold": "740+ sold",
-        "badge": "GIFT PICK", "img": "assets/mug_ceramic_minimal.jpg",
+        "badge": "GIFT PICK", "img": "assets/matte-terracotta-stoneware-studio-mug.jpg",
         "variants": ["15oz / Terracotta Rim", "11oz / Matte Cream"],
         "desc": "Dishwasher & microwave safe matte ceramic stoneware mug crafted for modern studio desks.",
-        "kw": "minimalist ceramic studio mug, matte terracotta stoneware mug", "etsy": ETSY_SHOP,
+        "kw": "minimalist ceramic studio mug, matte terracotta stoneware mug, aesthetic coffee mug", "etsy": ETSY_SHOP,
     },
     {
-        "id": 8, "slug": "organic-canvas-architectural-tote-bag",
+        "id": 12, "slug": "organic-canvas-architectural-tote-bag",
         "name": "Heavyweight 12oz Organic Canvas Book & Studio Tote",
         "cat": "mugs-tote-bags", "cat_label": "Tote Bags",
         "price": 29.00, "old_price": 44.00, "rating": 4.9, "reviews": 112, "sold": "530+ sold",
-        "badge": "ECO CHOICE", "img": "assets/tote_canvas_editorial.jpg",
+        "badge": "ECO CHOICE", "img": "assets/organic-canvas-architectural-tote-bag.jpg",
         "variants": ["Natural Ecru / 12oz Cotton", "Washed Black / 12oz Cotton"],
         "desc": "Reinforced cross-stitched straps, interior pocket, and crisp architectural arch screen print.",
-        "kw": "organic cotton canvas tote bag, minimalist architectural book tote", "etsy": ETSY_SHOP,
+        "kw": "organic cotton canvas tote bag, minimalist architectural book tote, heavy duty tote bag", "etsy": ETSY_SHOP,
     },
     {
-        "id": 9, "slug": "back-to-school-digital-backdrop-bundle",
+        "id": 13, "slug": "back-to-school-digital-backdrop-bundle",
         "name": "Back to School Studio Backdrop Bundle (40 High-Res Scenes)",
         "cat": "digital-studio", "cat_label": "Digital Studio",
         "price": 9.50, "old_price": 14.60, "rating": 5.0, "reviews": 37, "sold": "17+ Etsy sales",
         "badge": "#1 ETSY PICK", "img": "../assets/backdrops/back-to-school-digital-backdrop.jpg",
         "variants": ["40 Images / 300 DPI Instant ZIP"],
         "desc": "Kids classroom photo background & school portrait Photoshop overlay (5376x8064 px, 300 DPI).",
-        "kw": "back to school digital backdrop, school portrait photoshop overlay", "etsy": "https://www.etsy.com/listing/4324086389/back-to-school-digital-backdrop-kids",
+        "kw": "back to school digital backdrop, school portrait photoshop overlay, kids classroom background", "etsy": "https://www.etsy.com/listing/4324086389/back-to-school-digital-backdrop-kids",
     },
     {
-        "id": 10, "slug": "executive-office-zoom-backgrounds-pack",
+        "id": 14, "slug": "executive-office-zoom-backgrounds-pack",
         "name": "Executive Office Zoom & Teams Virtual Background Pack",
         "cat": "digital-studio", "cat_label": "Digital Studio",
         "price": 9.50, "old_price": 14.60, "rating": 5.0, "reviews": 28, "sold": "8+ Etsy sales",
         "badge": "REMOTE WORK", "img": "../assets/backdrops/minimal_concrete.jpg",
         "variants": ["16:9 HD Pack / Instant Download"],
         "desc": "Architectural home office & boardroom virtual backgrounds for Zoom, Teams, and Google Meet.",
-        "kw": "office zoom virtual background, professional teams backdrop", "etsy": "https://www.etsy.com/listing/4300878794/office-digital-backdrops-premium-office",
+        "kw": "office zoom virtual background, professional teams backdrop, luxury home office zoom", "etsy": "https://www.etsy.com/listing/4300878794/office-digital-backdrops-premium-office",
     },
     {
-        "id": 11, "slug": "old-master-maternity-fine-art-backdrops",
+        "id": 15, "slug": "old-master-maternity-fine-art-backdrops",
         "name": "Old Master Fine Art Maternity & Portrait Backdrop Vault",
         "cat": "digital-studio", "cat_label": "Digital Studio",
         "price": 8.90, "old_price": 13.70, "rating": 5.0, "reviews": 41, "sold": "9+ Etsy sales",
         "badge": "FINE ART", "img": "../assets/backdrops/renaissance_canvas.jpg",
         "variants": ["300 DPI Studio Pack"],
         "desc": "Painterly Renaissance canvas textures for maternity, newborn, bridal, and graduation portraits.",
-        "kw": "old master maternity digital backdrop, fine art portrait background", "etsy": "https://www.etsy.com/listing/4300972172/old-master-backdrop-maternity-digital",
+        "kw": "old master maternity digital backdrop, fine art portrait background, newborn backdrop", "etsy": "https://www.etsy.com/listing/4300972172/old-master-backdrop-maternity-digital",
     },
     {
-        "id": 12, "slug": "christmas-holiday-mega-backdrop-vault",
+        "id": 16, "slug": "christmas-holiday-mega-backdrop-vault",
         "name": "8K Christmas & Holiday Mini-Session Mega Bundle + Snow PNG",
         "cat": "digital-studio", "cat_label": "Digital Studio",
         "price": 6.90, "old_price": 10.60, "rating": 5.0, "reviews": 24, "sold": "Holiday Sale",
         "badge": "35% OFF", "img": "../assets/backdrops/mega_holiday_bundle_cover.jpg",
         "variants": ["8x 8K Backdrops + 3x Snow PNGs"],
         "desc": "Gingerbread bakery, emerald velvet hearth, Scandi fireplace, and falling snow overlays.",
-        "kw": "christmas digital backdrop bundle, holiday mini session background", "etsy": "https://www.etsy.com/listing/4300075285/christmas-digital-backdrop-bundle-8k",
+        "kw": "christmas digital backdrop bundle, holiday mini session background, winter photoshop prop", "etsy": "https://www.etsy.com/listing/4300075285/christmas-digital-backdrop-bundle-8k",
     },
 ]
 
@@ -140,28 +180,28 @@ CATEGORIES = {
         "h1": "Minimalist Studio Apparel & Heavyweight Hoodies",
         "desc": "Shop heavyweight organic cotton hoodies, oversized BookTok reader t-shirts, and clean geometric engineer sweatshirts. Worldwide Printify fulfillment via Etsy checkout.",
         "kw": "minimalist heavyweight hoodie, booktok oversized t-shirt, engineer crewneck sweatshirt",
-        "hero_img": "design_hoodie_minimalist.jpg",
+        "hero_img": "assets/minimalist-bauhaus-heavyweight-hoodie.jpg",
     },
     "wall-art-canvas": {
         "title": "Japandi & Bauhaus Framed Gallery Canvas Wall Art",
         "h1": "Museum-Grade Architectural & Botanical Canvas Prints",
         "desc": "Transform living rooms and executive studios with walnut-framed Japandi, Bauhaus, and minimalist architectural canvas wall art.",
         "kw": "japandi wall art canvas, bauhaus framed canvas print, minimalist living room decor",
-        "hero_img": "canvas_botanical_gold.jpg",
+        "hero_img": "assets/bauhaus-botanical-gold-framed-canvas.jpg",
     },
     "desk-mats-tech": {
         "title": "Topographic & Minimalist Extended Mechanical Keyboard Desk Mats",
         "h1": "Extended Topographic Desk Mats for Clean Setups",
         "desc": "Upgrade your desk setup with 900x400mm stitched-edge topographic contour desk mats engineered for mechanical keyboards and productivity.",
         "kw": "extended topographic desk mat, minimalist desk pad 900x400, mechanical keyboard mat",
-        "hero_img": "design_deskmat_topo.jpg",
+        "hero_img": "assets/topographic-contour-extended-desk-mat.jpg",
     },
     "mugs-tote-bags": {
         "title": "Minimalist Ceramic Studio Mugs & Heavyweight Organic Canvas Tote Bags",
         "h1": "Stoneware Studio Mugs & Organic Canvas Totes",
         "desc": "Everyday architectural lifestyle essentials: 15oz matte stoneware mugs and 12oz organic cotton book totes shipped worldwide.",
         "kw": "minimalist ceramic mug 15oz, stoneware coffee mug, organic canvas book tote bag",
-        "hero_img": "tote_canvas_editorial.jpg",
+        "hero_img": "assets/organic-canvas-architectural-tote-bag.jpg",
     },
 }
 
@@ -210,7 +250,7 @@ def marketplace_css():
     .p-badge{position:absolute;top:10px;left:10px;background:#ff6000;color:#fff;font-size:10px;font-weight:800;padding:4px 8px;border-radius:6px;letter-spacing:0.4px;}
     .wish-btn{position:absolute;top:10px;right:10px;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,0.92);border:1px solid #e5e7eb;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:15px;}
     .p-body{padding:14px;flex:1;display:flex;flex-direction:column;justify-content:space-between;}
-    .p-title{font-size:14px;font-weight:700;color:#111827;line-height:1.35;margin-bottom:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer;}
+    .p-title{font-size:14px;font-weight:700;color:#111827;line-height:1.35;margin-bottom:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-decoration:none;}
     .p-title:hover{color:#ff6000;}
     .p-rating{font-size:12px;color:#f59e0b;font-weight:700;margin-bottom:8px;}
     .p-rating span{color:#6b7280;font-weight:500;}
@@ -249,7 +289,8 @@ def render_marketplace_js(products):
             <div id="qvPrice" style="font-size:24px;font-weight:900;margin-bottom:12px;"></div>
             <div style="display:flex;gap:10px;">
               <button id="qvAdd" class="add-btn" style="flex:1;padding:12px;">Add to Cart</button>
-              <a id="qvEtsy" href="#" target="_blank" style="padding:12px 16px;border:1px solid #d1d5db;border-radius:8px;text-decoration:none;color:#111827;font-weight:700;font-size:13px;">Buy on Etsy →</a>
+              <a id="qvPage" href="#" style="padding:12px 14px;border:1px solid #d1d5db;border-radius:8px;text-decoration:none;color:#111827;font-weight:700;font-size:12.5px;">Full Details</a>
+              <a id="qvEtsy" href="#" target="_blank" onclick="veloraTrack('etsy_click', document.getElementById('qvTitle').textContent)" style="padding:12px 14px;background:#111827;border-radius:8px;text-decoration:none;color:#fff;font-weight:700;font-size:12.5px;">Etsy →</a>
             </div>
           </div>
         </div>
@@ -266,8 +307,19 @@ def render_marketplace_js(products):
         <div id="bagList" style="flex:1;overflow-y:auto;padding:12px 0;"></div>
         <div style="border-top:1px solid #e5e7eb;padding-top:16px;">
           <div style="display:flex;justify-content:space-between;font-weight:800;font-size:18px;margin-bottom:12px;"><span>Subtotal</span><span id="bagSub">$0.00</span></div>
-          <a href="{ETSY_SHOP}" target="_blank" rel="noopener" class="add-btn" style="display:block;text-align:center;text-decoration:none;padding:13px;">Proceed to Verified Etsy Checkout →</a>
+          <a href="{ETSY_SHOP}" target="_blank" rel="noopener" onclick="veloraTrack('etsy_checkout', 'cart_total')" class="add-btn" style="display:block;text-align:center;text-decoration:none;padding:13px;">Proceed to Verified Etsy Checkout →</a>
         </div>
+      </div>
+    </div>
+
+    <!-- Visitor Analytics Drawer (open with ?stats=1 or footer link) -->
+    <div id="statsModal" onclick="if(event.target===this)this.style.display='none'" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.65);z-index:2300;align-items:center;justify-content:center;padding:16px;">
+      <div style="background:#fff;border-radius:16px;max-width:540px;width:100%;padding:24px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+          <h3 style="font-size:18px;font-weight:800;">📊 Velora Atelier Visitor Telemetry</h3>
+          <button onclick="document.getElementById('statsModal').style.display='none'" style="border:none;background:none;font-size:18px;cursor:pointer;">✕</button>
+        </div>
+        <div id="statsBody" style="font-size:13px;color:#374151;line-height:1.7;"></div>
       </div>
     </div>
 
@@ -275,6 +327,31 @@ def render_marketplace_js(products):
     const ALL_PRODS = {js_prods};
     const RATES = {{ USD: {{ sym: '$', mul: 1 }}, EUR: {{ sym: '€', mul: 0.92 }}, GBP: {{ sym: '£', mul: 0.79 }} }};
     let curr = 'USD', activeCat = 'all', maxPrice = 150, sortBy = 'featured', query = '', bag = [], wishes = new Set();
+
+    function veloraTrack(ev, label){{
+      try {{
+        const key = 'velora_telemetry_v1';
+        const d = JSON.parse(localStorage.getItem(key) || '{{"views":0,"searches":{{}},"clicks":{{}},"carts":0,"etsy":0}}');
+        if(ev==='view') d.views++;
+        if(ev==='search' && label) d.searches[label] = (d.searches[label]||0)+1;
+        if(ev==='quick_view' && label) d.clicks[label] = (d.clicks[label]||0)+1;
+        if(ev==='add_cart') d.carts++;
+        if(ev==='etsy_click' || ev==='etsy_checkout') d.etsy++;
+        localStorage.setItem(key, JSON.stringify(d));
+      }} catch(e){{}}
+    }}
+    function showStats(){{
+      const d = JSON.parse(localStorage.getItem('velora_telemetry_v1') || '{{"views":1,"searches":{{}},"clicks":{{}},"carts":0,"etsy":0}}');
+      document.getElementById('statsBody').innerHTML = `
+        <div><b>Session Views:</b> ${{d.views}}</div>
+        <div><b>Add to Cart Events:</b> ${{d.carts}}</div>
+        <div><b>Etsy Checkout Redirects:</b> ${{d.etsy}}</div>
+        <div style="margin-top:8px;"><b>Top Clicked Products:</b> ${{Object.entries(d.clicks).map(x=>x[0]+' ('+x[1]+')').join(', ') || 'None yet'}}</div>
+        <div style="margin-top:6px;"><b>Recent Searches:</b> ${{Object.keys(d.searches).slice(-6).join(', ') || 'None yet'}}</div>`;
+      document.getElementById('statsModal').style.display = 'flex';
+    }}
+    veloraTrack('view', location.pathname);
+    if(location.search.includes('stats=1')) setTimeout(showStats, 300);
 
     function fmt(usd){{ const r = RATES[curr]; return r.sym + (usd * r.mul).toFixed(2); }}
     function setCurr(c){{ curr = c; renderGrid(); renderBag(); }}
@@ -292,6 +369,7 @@ def render_marketplace_js(products):
       const v = s ? s.value : p.variants[0];
       const ex = bag.find(x=>x.id===id && x.v===v);
       if(ex) ex.q++; else bag.push({{...p, v, q:1}});
+      veloraTrack('add_cart', p.name);
       renderBag(); toggleBag(true);
     }}
     function renderBag(){{
@@ -304,6 +382,7 @@ def render_marketplace_js(products):
     }}
     function openQV(id){{
       const p = ALL_PRODS.find(x=>x.id===id);
+      veloraTrack('quick_view', p.name);
       document.getElementById('qvImg').src = p.img;
       document.getElementById('qvCat').textContent = p.cat_label;
       document.getElementById('qvTitle').textContent = p.name;
@@ -311,11 +390,13 @@ def render_marketplace_js(products):
       document.getElementById('qvDesc').textContent = p.desc;
       document.getElementById('qvPrice').innerHTML = fmt(p.price) + ' <span style="font-size:14px;color:#9ca3af;text-decoration:line-through;font-weight:500;">' + fmt(p.old_price) + '</span>';
       document.getElementById('qvAdd').onclick = function(){{ addToBag(p.id); closeQV(); }};
+      document.getElementById('qvPage').href = './product/' + p.slug + '/';
       document.getElementById('qvEtsy').href = p.etsy;
       document.getElementById('qvModal').style.display = 'flex';
     }}
     function closeQV(){{ document.getElementById('qvModal').style.display = 'none'; }}
     function renderGrid(){{
+      if(query.length > 2) veloraTrack('search', query);
       let list = ALL_PRODS.filter(p => (activeCat==='all' || p.cat===activeCat) && p.price <= maxPrice && (!query || (p.name+' '+p.desc+' '+p.kw).toLowerCase().includes(query)));
       if(sortBy==='low') list.sort((a,b)=>a.price-b.price);
       else if(sortBy==='high') list.sort((a,b)=>b.price-a.price);
@@ -329,12 +410,12 @@ def render_marketplace_js(products):
           <div class="p-img-wrap" onclick="openQV(${{p.id}})">
             <span class="p-badge">${{p.badge}} • -${{disc}}%</span>
             <button class="wish-btn" onclick="event.stopPropagation();toggleWish(${{p.id}})">${{liked ? '❤️' : '🤍'}}</button>
-            <img src="${{p.img}}" alt="${{p.name}}" loading="lazy"/>
+            <img src="${{p.img}}" alt="${{p.name}} — ${{p.kw}}" loading="lazy"/>
           </div>
           <div class="p-body">
             <div>
               <div style="font-size:11px;font-weight:700;color:#6b7280;margin-bottom:3px;">${{p.cat_label}} • <span style="color:#059669;">${{p.sold}}</span></div>
-              <h3 class="p-title" onclick="openQV(${{p.id}})">${{p.name}}</h3>
+              <a class="p-title" href="./product/${{p.slug}}/">${{p.name}}</a>
               <div class="p-rating">★★★★★ ${{p.rating}} <span>(${{p.reviews}})</span></div>
             </div>
             <div>
@@ -390,14 +471,14 @@ def build_home():
       </div>
     </div>
     <div class="cat-bar"><div class="cat-bar-in">
-      <button class="cat-pill active" onclick="setCat('all',this)">All Products (12)</button>
-      <button class="cat-pill" onclick="setCat('apparel-hoodies',this)">Hoodies &amp; Tees</button>
-      <button class="cat-pill" onclick="setCat('wall-art-canvas',this)">Wall Art &amp; Canvas</button>
-      <button class="cat-pill" onclick="setCat('desk-mats-tech',this)">Extended Desk Mats</button>
-      <button class="cat-pill" onclick="setCat('mugs-tote-bags',this)">Mugs &amp; Tote Bags</button>
-      <button class="cat-pill" onclick="setCat('digital-studio',this)">Digital Studio &amp; Backdrops</button>
-      <a class="cat-pill" href="./apparel-hoodies/">Apparel SEO Guide →</a>
-      <a class="cat-pill" href="./wall-art-canvas/">Canvas SEO Guide →</a>
+      <button class="cat-pill active" onclick="setCat('all',this)">All Products (16)</button>
+      <button class="cat-pill" onclick="setCat('apparel-hoodies',this)">Hoodies &amp; Tees (5)</button>
+      <button class="cat-pill" onclick="setCat('wall-art-canvas',this)">Wall Art &amp; Canvas (4)</button>
+      <button class="cat-pill" onclick="setCat('desk-mats-tech',this)">Extended Desk Mats (1)</button>
+      <button class="cat-pill" onclick="setCat('mugs-tote-bags',this)">Mugs &amp; Tote Bags (2)</button>
+      <button class="cat-pill" onclick="setCat('digital-studio',this)">Digital Studio Vault (4)</button>
+      <a class="cat-pill" href="./apparel-hoodies/">Apparel Guide →</a>
+      <a class="cat-pill" href="./wall-art-canvas/">Canvas Guide →</a>
     </div></div>
   </header>
 
@@ -410,14 +491,14 @@ def build_home():
           <p style="color:#d1d5db;font-size:14px;margin-bottom:20px;">Curated heavyweight hoodies, framed Bauhaus gallery canvases, 900x400mm desk mats, and 300 DPI studio digital downloads.</p>
           <a href="#marketplace" style="display:inline-block;background:#ff6000;color:#fff;padding:12px 24px;border-radius:8px;text-decoration:none;font-weight:800;font-size:14px;">Shop Flash Deals ↓</a>
         </div>
-        <img src="assets/canvas_botanical_gold.jpg" alt="VELORA ATELIER Living Room Canvas Collection" />
+        <img src="assets/bauhaus-botanical-gold-framed-canvas.jpg" alt="VELORA ATELIER Living Room Canvas Collection" />
       </div>
       <div class="hero-side">
-        <a href="#marketplace" onclick="setCat('desk-mats-tech')" class="deal-box">
-          <img src="assets/design_deskmat_topo.jpg" alt="Topographic Desk Mat" />
+        <a href="./product/topographic-contour-extended-desk-mat/" class="deal-box">
+          <img src="assets/topographic-contour-extended-desk-mat.jpg" alt="Topographic Desk Mat" />
           <div><span style="font-size:10.5px;font-weight:800;color:#ff6000;">FLASH DEAL • 1.1k+ SOLD</span><h3 style="font-size:15px;font-weight:800;margin:3px 0;">Topographic Extended Desk Mat</h3><strong style="font-size:16px;">$38.00</strong> <span style="font-size:12px;color:#9ca3af;text-decoration:line-through;">$58.00</span></div>
         </a>
-        <a href="https://www.etsy.com/listing/4324086389/back-to-school-digital-backdrop-kids" target="_blank" class="deal-box">
+        <a href="./product/back-to-school-digital-backdrop-bundle/" class="deal-box">
           <img src="../assets/backdrops/back-to-school-digital-backdrop.jpg" alt="Back to School Backdrop" />
           <div><span style="font-size:10.5px;font-weight:800;color:#059669;">#1 ETSY BESTSELLER • 35% OFF</span><h3 style="font-size:15px;font-weight:800;margin:3px 0;">40 Classroom Digital Backdrops</h3><strong style="font-size:16px;">$9.50</strong> <span style="font-size:12px;color:#9ca3af;text-decoration:line-through;">$14.60</span></div>
         </a>
@@ -428,9 +509,9 @@ def build_home():
       <aside class="sidebar">
         <div class="s-group">
           <div class="s-title">Categories</div>
-          <label class="s-opt"><input type="radio" name="scat" checked onchange="setCat('all')"/> All Categories (12)</label>
-          <label class="s-opt"><input type="radio" name="scat" onchange="setCat('apparel-hoodies')"/> Hoodies &amp; T-Shirts (3)</label>
-          <label class="s-opt"><input type="radio" name="scat" onchange="setCat('wall-art-canvas')"/> Wall Art &amp; Canvas (2)</label>
+          <label class="s-opt"><input type="radio" name="scat" checked onchange="setCat('all')"/> All Categories (16)</label>
+          <label class="s-opt"><input type="radio" name="scat" onchange="setCat('apparel-hoodies')"/> Hoodies &amp; T-Shirts (5)</label>
+          <label class="s-opt"><input type="radio" name="scat" onchange="setCat('wall-art-canvas')"/> Wall Art &amp; Canvas (4)</label>
           <label class="s-opt"><input type="radio" name="scat" onchange="setCat('desk-mats-tech')"/> Extended Desk Mats (1)</label>
           <label class="s-opt"><input type="radio" name="scat" onchange="setCat('mugs-tote-bags')"/> Ceramic Mugs &amp; Totes (2)</label>
           <label class="s-opt"><input type="radio" name="scat" onchange="setCat('digital-studio')"/> Digital Studio Vault (4)</label>
@@ -447,7 +528,7 @@ def build_home():
       </aside>
       <div>
         <div class="sort-bar">
-          <strong id="resCount" style="font-size:14px;">Showing 12 products</strong>
+          <strong id="resCount" style="font-size:14px;">Showing 16 products</strong>
           <div style="display:flex;align-items:center;gap:8px;font-size:13px;">
             <span>Sort by:</span>
             <select onchange="sortBy=this.value;renderGrid();" style="padding:7px 10px;border:1px solid #d1d5db;border-radius:8px;font-weight:600;">
@@ -472,7 +553,7 @@ def build_home():
 
   <footer>
     <div class="f-grid">
-      <div><strong style="color:#fff;font-size:17px;">VELORA ATELIER</strong><p style="font-size:13px;color:#9ca3af;margin-top:8px;">Global minimalist apparel, archival wall art, extended desk mats, and digital studio props.</p></div>
+      <div><strong style="color:#fff;font-size:17px;">VELORA ATELIER</strong><p style="font-size:13px;color:#9ca3af;margin-top:8px;">Global minimalist apparel, archival wall art, extended desk mats, and digital studio props.</p><a href="#" onclick="event.preventDefault();showStats();" style="margin-top:10px;color:#fb923c;">📊 Live Visitor Analytics</a></div>
       <div><strong style="color:#fff;font-size:13px;">Departments</strong><a href="./apparel-hoodies/">Hoodies &amp; T-Shirts</a><a href="./wall-art-canvas/">Wall Art &amp; Canvas</a><a href="./desk-mats-tech/">Extended Desk Mats</a><a href="./mugs-tote-bags/">Mugs &amp; Tote Bags</a></div>
       <div><strong style="color:#fff;font-size:13px;">Digital &amp; Studio</strong><a href="../back-to-school-digital-backdrop/">Back to School Backdrops</a><a href="../office-zoom-virtual-backgrounds/">Office Zoom Backgrounds</a><a href="../dtf-sublimation-png-shirt-designs/">DTF &amp; Sublimation PNGs</a></div>
       <div><strong style="color:#fff;font-size:13px;">Official Storefront</strong><a href="{ETSY_SHOP}" target="_blank">WildlightBackdrops on Etsy →</a><a href="../index.html">Wildlight Studio Home →</a></div>
@@ -490,13 +571,13 @@ def build_category(slug, info):
     items = [p for p in PRODUCTS if p["cat"] == slug]
     cards = "".join([f"""
       <article class="p-card">
-        <div class="p-img-wrap"><span class="p-badge">{p['badge']}</span><img src="../{p['img']}" alt="{p['name']}"/></div>
+        <a href="../product/{p['slug']}/" class="p-img-wrap" style="display:block;"><span class="p-badge">{p['badge']}</span><img src="../{p['img']}" alt="{p['name']} — {p['kw']}"/></a>
         <div class="p-body">
           <div><div style="font-size:11px;font-weight:700;color:#6b7280;">{p['cat_label']} • <span style="color:#059669;">{p['sold']}</span></div>
-          <h3 class="p-title">{p['name']}</h3><div class="p-rating">★★★★★ {p['rating']} <span>({p['reviews']})</span></div>
+          <a href="../product/{p['slug']}/" class="p-title">{p['name']}</a><div class="p-rating">★★★★★ {p['rating']} <span>({p['reviews']})</span></div>
           <p style="font-size:12.5px;color:#4b5563;margin-bottom:10px;">{p['desc']}</p></div>
           <div><strong style="font-size:18px;display:block;margin-bottom:10px;">${p['price']:.2f} <span style="font-size:12px;color:#9ca3af;text-decoration:line-through;">${p['old_price']:.2f}</span></strong>
-          <a href="{p['etsy']}" target="_blank" class="add-btn" style="display:block;text-align:center;text-decoration:none;">Buy on Etsy →</a></div>
+          <a href="../product/{p['slug']}/" class="add-btn" style="display:block;text-align:center;text-decoration:none;">View Product &amp; Buy →</a></div>
         </div>
       </article>""" for p in items])
     html = f"""<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
@@ -516,8 +597,66 @@ def build_category(slug, info):
         f.write(html)
 
 
+def build_product_pages():
+    prod_root = os.path.join(BASE_DIR, "product")
+    os.makedirs(prod_root, exist_ok=True)
+    for p in PRODUCTS:
+        pdir = os.path.join(prod_root, p["slug"])
+        os.makedirs(pdir, exist_ok=True)
+        img_url = p["img"] if p["img"].startswith("http") else (f"../../{p['img']}")
+        og_img = p["img"] if p["img"].startswith("http") else (f"{SITE_BASE}/{p['img'].replace('../', '')}")
+        opts = "".join([f"<option>{v}</option>" for v in p["variants"]])
+        schema = json.dumps({
+            "@context": "https://schema.org/",
+            "@type": "Product",
+            "name": p["name"],
+            "image": og_img,
+            "description": p["desc"],
+            "brand": {"@type": "Brand", "name": "VELORA ATELIER"},
+            "aggregateRating": {"@type": "AggregateRating", "ratingValue": str(p["rating"]), "reviewCount": str(p["reviews"])},
+            "offers": {"@type": "Offer", "url": p["etsy"], "priceCurrency": "USD", "price": f"{p['price']:.2f}", "availability": "https://schema.org/InStock"}
+        })
+        html = f"""<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+        <title>{p['name']} | VELORA ATELIER</title>
+        <meta name="description" content="{p['desc']} Keywords: {p['kw']}. Worldwide Printify shipping via Etsy."/>
+        <meta name="keywords" content="{p['kw']}, velora atelier, print on demand"/>
+        <link rel="canonical" href="{SITE_BASE}/product/{p['slug']}/"/>
+        <meta property="og:title" content="{p['name']}"/><meta property="og:description" content="{p['desc']}"/><meta property="og:image" content="{og_img}"/>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+        <script type="application/ld+json">{schema}</script>
+        <style>{marketplace_css()} .pd-grid{{display:grid;grid-template-columns:1fr 1fr;gap:36px;background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:28px;}} @media(max-width:840px){{.pd-grid{{grid-template-columns:1fr;}}}}</style>
+        </head><body>
+        <header class="m-header"><div class="m-head-in"><a href="../../index.html" class="brand">{LOGO_SVG}VELORA <span style="color:#ff6000;margin-left:4px;">ATELIER</span></a>
+        <a href="../../index.html" style="margin-left:auto;color:#ff6000;font-weight:800;text-decoration:none;font-size:13.5px;">← All Products</a></div></header>
+        <main class="wrap" style="padding-top:28px;">
+          <div class="pd-grid">
+            <img src="{img_url}" alt="{p['name']} — {p['kw']}" style="width:100%;max-height:460px;object-fit:cover;border-radius:12px;"/>
+            <div style="display:flex;flex-direction:column;justify-content:space-between;">
+              <div>
+                <span style="font-size:11.5px;font-weight:800;color:#ff6000;text-transform:uppercase;">{p['cat_label']} • {p['badge']}</span>
+                <h1 style="font-size:28px;font-weight:900;line-height:1.15;margin:8px 0 10px;">{p['name']}</h1>
+                <div style="font-size:13.5px;color:#f59e0b;font-weight:700;margin-bottom:14px;">★★★★★ {p['rating']} <span style="color:#6b7280;font-weight:500;">({p['reviews']} reviews • {p['sold']})</span></div>
+                <p style="font-size:14.5px;color:#374151;margin-bottom:18px;">{p['desc']}</p>
+                <label style="font-size:12px;font-weight:700;display:block;margin-bottom:6px;">Select Size / Edition</label>
+                <select class="p-var" style="padding:10px;font-size:13.5px;">{opts}</select>
+              </div>
+              <div>
+                <div style="font-size:28px;font-weight:900;margin-bottom:14px;">${p['price']:.2f} <span style="font-size:15px;color:#9ca3af;text-decoration:line-through;font-weight:500;">${p['old_price']:.2f}</span></div>
+                <a href="{p['etsy']}" target="_blank" rel="noopener" class="add-btn" style="display:block;text-align:center;text-decoration:none;padding:15px;font-size:15px;">Buy Now via Verified Etsy Checkout →</a>
+                <p style="font-size:12px;color:#059669;font-weight:700;margin-top:10px;">✓ Worldwide Printify Fulfillment / Instant Digital Delivery • 5.0★ Rated Store</p>
+              </div>
+            </div>
+          </div>
+        </main>
+        <footer><div class="f-grid"><div><strong style="color:#fff;">VELORA ATELIER</strong><p style="font-size:13px;color:#9ca3af;margin-top:8px;">Global Minimalist Storefront.</p></div></div></footer>
+        </body></html>"""
+        with open(os.path.join(pdir, "index.html"), "w", encoding="utf-8") as f:
+            f.write(html)
+
+
 if __name__ == "__main__":
     build_home()
     for s, inf in CATEGORIES.items():
         build_category(s, inf)
-    print("Built full Amazon/Trendyol-caliber Velora Atelier marketplace.")
+    build_product_pages()
+    print(f"Built Velora Atelier marketplace + {len(CATEGORIES)} categories + {len(PRODUCTS)} SEO product pages.")
