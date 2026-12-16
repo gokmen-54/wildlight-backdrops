@@ -580,9 +580,39 @@ def build_category(slug, info):
           <a href="../product/{p['slug']}/" class="add-btn" style="display:block;text-align:center;text-decoration:none;">View Product &amp; Buy →</a></div>
         </div>
       </article>""" for p in items])
+    cat_schema = json.dumps({
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "VELORA ATELIER", "item": f"{SITE_BASE}/"},
+                    {"@type": "ListItem", "position": 2, "name": info["title"], "item": f"{SITE_BASE}/{slug}/"}
+                ]
+            },
+            {
+                "@type": "CollectionPage",
+                "name": f"{info['title']} | VELORA ATELIER",
+                "description": info["desc"],
+                "url": f"{SITE_BASE}/{slug}/",
+                "publisher": {
+                    "@type": "Organization",
+                    "name": "VELORA ATELIER",
+                    "url": f"{SITE_BASE}/",
+                    "sameAs": [
+                        "https://www.etsy.com/shop/WildlightBackdrops",
+                        "https://github.com/gokmen-54",
+                        "https://dev.to/mustafa_gkmen_d2f5ffd402",
+                        "https://medium.com/@mgokmen842"
+                    ]
+                }
+            }
+        ]
+    })
     html = f"""<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
     <title>{info['title']} | VELORA ATELIER</title><meta name="description" content="{info['desc']}"/><meta name="keywords" content="{info['kw']}"/>
     <link rel="canonical" href="{SITE_BASE}/{slug}/"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+    <script type="application/ld+json">{cat_schema}</script>
     <style>{marketplace_css()}</style></head><body>
     <header class="m-header"><div class="m-head-in"><a href="../index.html" class="brand">{LOGO_SVG}VELORA <span style="color:#ff6000;margin-left:4px;">ATELIER</span></a>
     <a href="../index.html" style="margin-left:auto;color:#ff6000;font-weight:800;text-decoration:none;font-size:13.5px;">← Back to Full Marketplace</a></div></header>
@@ -627,7 +657,7 @@ def build_product_pages():
         <style>{marketplace_css()} .pd-grid{{display:grid;grid-template-columns:1fr 1fr;gap:36px;background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:28px;}} @media(max-width:840px){{.pd-grid{{grid-template-columns:1fr;}}}}</style>
         </head><body>
         <header class="m-header"><div class="m-head-in"><a href="../../index.html" class="brand">{LOGO_SVG}VELORA <span style="color:#ff6000;margin-left:4px;">ATELIER</span></a>
-        <a href="../../index.html" style="margin-left:auto;color:#ff6000;font-weight:800;text-decoration:none;font-size:13.5px;">← All Products</a></div></header>
+        <div style="margin-left:auto;display:flex;gap:16px;align-items:center;"><a href="../../{p['cat']}/" style="color:#374151;font-weight:700;text-decoration:none;font-size:13px;">{p['cat_label']}</a><a href="../../index.html" style="color:#ff6000;font-weight:800;text-decoration:none;font-size:13.5px;">← All Products</a></div></div></header>
         <main class="wrap" style="padding-top:28px;">
           <div class="pd-grid">
             <img src="{img_url}" alt="{p['name']} — {p['kw']}" style="width:100%;max-height:460px;object-fit:cover;border-radius:12px;"/>
