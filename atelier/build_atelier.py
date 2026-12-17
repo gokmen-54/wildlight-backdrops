@@ -87,7 +87,7 @@ PRODUCTS = [
         "name": "Bohemian Neutral Arch & Textured Plaster Wall Art Print",
         "cat": "wall-art-canvas", "cat_label": "Wall Art & Canvas",
         "price": 79.00, "old_price": 122.00, "rating": 4.9, "reviews": 62, "sold": "180+ sold",
-        "badge": "HOME DECOR", "img": "../assets/backdrops/boho_studio.jpg",
+        "badge": "HOME DECOR", "img": "assets/boho_studio.jpg",
         "variants": ["16x20 in / Gallery Canvas", "24x36 in / Oak Frame"],
         "desc": "Neutral warm plaster and pampas-toned architectural print designed for calm bedrooms and living spaces.",
         "kw": "boho neutral wall art canvas, minimalist beige arch print, bedroom wall decor", "etsy": ETSY_SHOP,
@@ -97,7 +97,7 @@ PRODUCTS = [
         "name": "Enchanted Woodland Fine Art Nursery Gallery Canvas",
         "cat": "wall-art-canvas", "cat_label": "Wall Art & Canvas",
         "price": 84.00, "old_price": 129.00, "rating": 5.0, "reviews": 49, "sold": "150+ sold",
-        "badge": "NURSERY PICK", "img": "../assets/backdrops/enchanted_forest.jpg",
+        "badge": "NURSERY PICK", "img": "assets/enchanted_forest.jpg",
         "variants": ["16x20 in / Gallery Wrap", "24x36 in / Walnut Frame"],
         "desc": "Lush painterly woodland forest canvas print bringing serene storybook depth to nurseries and studios.",
         "kw": "enchanted forest nursery canvas, woodland fine art wall print, kids room wall art", "etsy": "https://www.etsy.com/listing/4300659778/enchanted-forest-backdrops-for",
@@ -137,7 +137,7 @@ PRODUCTS = [
         "name": "Back to School Studio Backdrop Bundle (40 High-Res Scenes)",
         "cat": "digital-studio", "cat_label": "Digital Studio",
         "price": 9.50, "old_price": 14.60, "rating": 5.0, "reviews": 37, "sold": "17+ Etsy sales",
-        "badge": "#1 ETSY PICK", "img": "../assets/backdrops/back-to-school-digital-backdrop.jpg",
+        "badge": "#1 ETSY PICK", "img": "assets/back-to-school-digital-backdrop.jpg",
         "variants": ["40 Images / 300 DPI Instant ZIP"],
         "desc": "Kids classroom photo background & school portrait Photoshop overlay (5376x8064 px, 300 DPI).",
         "kw": "back to school digital backdrop, school portrait photoshop overlay, kids classroom background", "etsy": "https://www.etsy.com/listing/4324086389/back-to-school-digital-backdrop-kids",
@@ -147,7 +147,7 @@ PRODUCTS = [
         "name": "Executive Office Zoom & Teams Virtual Background Pack",
         "cat": "digital-studio", "cat_label": "Digital Studio",
         "price": 9.50, "old_price": 14.60, "rating": 5.0, "reviews": 28, "sold": "8+ Etsy sales",
-        "badge": "REMOTE WORK", "img": "../assets/backdrops/minimal_concrete.jpg",
+        "badge": "REMOTE WORK", "img": "assets/minimal_concrete.jpg",
         "variants": ["16:9 HD Pack / Instant Download"],
         "desc": "Architectural home office & boardroom virtual backgrounds for Zoom, Teams, and Google Meet.",
         "kw": "office zoom virtual background, professional teams backdrop, luxury home office zoom", "etsy": "https://www.etsy.com/listing/4300878794/office-digital-backdrops-premium-office",
@@ -157,7 +157,7 @@ PRODUCTS = [
         "name": "Old Master Fine Art Maternity & Portrait Backdrop Vault",
         "cat": "digital-studio", "cat_label": "Digital Studio",
         "price": 8.90, "old_price": 13.70, "rating": 5.0, "reviews": 41, "sold": "9+ Etsy sales",
-        "badge": "FINE ART", "img": "../assets/backdrops/renaissance_canvas.jpg",
+        "badge": "FINE ART", "img": "assets/renaissance_canvas.jpg",
         "variants": ["300 DPI Studio Pack"],
         "desc": "Painterly Renaissance canvas textures for maternity, newborn, bridal, and graduation portraits.",
         "kw": "old master maternity digital backdrop, fine art portrait background, newborn backdrop", "etsy": "https://www.etsy.com/listing/4300972172/old-master-backdrop-maternity-digital",
@@ -167,7 +167,7 @@ PRODUCTS = [
         "name": "8K Christmas & Holiday Mini-Session Mega Bundle + Snow PNG",
         "cat": "digital-studio", "cat_label": "Digital Studio",
         "price": 6.90, "old_price": 10.60, "rating": 5.0, "reviews": 24, "sold": "Holiday Sale",
-        "badge": "35% OFF", "img": "../assets/backdrops/mega_holiday_bundle_cover.jpg",
+        "badge": "35% OFF", "img": "assets/mega_holiday_bundle_cover.jpg",
         "variants": ["8x 8K Backdrops + 3x Snow PNGs"],
         "desc": "Gingerbread bakery, emerald velvet hearth, Scandi fireplace, and falling snow overlays.",
         "kw": "christmas digital backdrop bundle, holiday mini session background, winter photoshop prop", "etsy": "https://www.etsy.com/listing/4300075285/christmas-digital-backdrop-bundle-8k",
@@ -410,7 +410,7 @@ def render_marketplace_js(products):
           <div class="p-img-wrap" onclick="openQV(${{p.id}})">
             <span class="p-badge">${{p.badge}} • -${{disc}}%</span>
             <button class="wish-btn" onclick="event.stopPropagation();toggleWish(${{p.id}})">${{liked ? '❤️' : '🤍'}}</button>
-            <img src="${{p.img}}" alt="${{p.name}} — ${{p.kw}}" loading="lazy"/>
+            <img src="${{p.img}}" alt="${{p.name}} — ${{p.kw}}" loading="eager"/>
           </div>
           <div class="p-body">
             <div>
@@ -499,7 +499,7 @@ def build_home():
           <div><span style="font-size:10.5px;font-weight:800;color:#ff6000;">FLASH DEAL • 1.1k+ SOLD</span><h3 style="font-size:15px;font-weight:800;margin:3px 0;">Topographic Extended Desk Mat</h3><strong style="font-size:16px;">$38.00</strong> <span style="font-size:12px;color:#9ca3af;text-decoration:line-through;">$58.00</span></div>
         </a>
         <a href="./product/back-to-school-digital-backdrop-bundle/" class="deal-box">
-          <img src="../assets/backdrops/back-to-school-digital-backdrop.jpg" alt="Back to School Backdrop" />
+          <img src="assets/back-to-school-digital-backdrop.jpg" alt="Back to School Backdrop" />
           <div><span style="font-size:10.5px;font-weight:800;color:#059669;">#1 ETSY BESTSELLER • 35% OFF</span><h3 style="font-size:15px;font-weight:800;margin:3px 0;">40 Classroom Digital Backdrops</h3><strong style="font-size:16px;">$9.50</strong> <span style="font-size:12px;color:#9ca3af;text-decoration:line-through;">$14.60</span></div>
         </a>
       </div>
