@@ -556,7 +556,7 @@ def build_home():
       <div><strong style="color:#fff;font-size:17px;">VELORA ATELIER</strong><p style="font-size:13px;color:#9ca3af;margin-top:8px;">Global minimalist apparel, archival wall art, extended desk mats, and digital studio props.</p><a href="#" onclick="event.preventDefault();showStats();" style="margin-top:10px;color:#fb923c;">📊 Live Visitor Analytics</a></div>
       <div><strong style="color:#fff;font-size:13px;">Departments</strong><a href="./apparel-hoodies/">Hoodies &amp; T-Shirts</a><a href="./wall-art-canvas/">Wall Art &amp; Canvas</a><a href="./desk-mats-tech/">Extended Desk Mats</a><a href="./mugs-tote-bags/">Mugs &amp; Tote Bags</a></div>
       <div><strong style="color:#fff;font-size:13px;">Digital &amp; Studio</strong><a href="../back-to-school-digital-backdrop/">Back to School Backdrops</a><a href="../office-zoom-virtual-backgrounds/">Office Zoom Backgrounds</a><a href="../dtf-sublimation-png-shirt-designs/">DTF &amp; Sublimation PNGs</a></div>
-      <div><strong style="color:#fff;font-size:13px;">Official Storefront</strong><a href="{ETSY_SHOP}" target="_blank">WildlightBackdrops on Etsy →</a><a href="../index.html">Wildlight Studio Home →</a></div>
+      <div><strong style="color:#fff;font-size:13px;">Official Storefront &amp; Legal</strong><a href="{ETSY_SHOP}" target="_blank">WildlightBackdrops on Etsy →</a><a href="../index.html">Wildlight Studio Home →</a><a href="./legal/">Privacy, Terms &amp; Checkout Policy →</a></div>
     </div>
   </footer>
   {render_marketplace_js(PRODUCTS)}
@@ -684,9 +684,35 @@ def build_product_pages():
             f.write(html)
 
 
+def build_legal_page():
+    ldir = os.path.join(BASE_DIR, "legal")
+    os.makedirs(ldir, exist_ok=True)
+    html = f"""<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+    <title>Privacy Policy, Terms &amp; Checkout Disclosure | VELORA ATELIER</title>
+    <link rel="canonical" href="{SITE_BASE}/legal/"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+    <style>{marketplace_css()}</style></head><body>
+    <header class="m-header"><div class="m-head-in"><a href="../index.html" class="brand">{LOGO_SVG}VELORA <span style="color:#ff6000;margin-left:4px;">ATELIER</span></a>
+    <a href="../index.html" style="margin-left:auto;color:#ff6000;font-weight:800;text-decoration:none;font-size:13.5px;">← Back to Storefront</a></div></header>
+    <main class="wrap" style="padding-top:32px;max-width:860px;">
+      <div style="background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:32px;line-height:1.7;color:#374151;font-size:14.5px;">
+        <h1 style="font-size:28px;font-weight:900;color:#111827;margin-bottom:16px;">Privacy Policy, Terms of Use &amp; Checkout Disclosure</h1>
+        <p style="margin-bottom:14px;"><strong>1. Storefront &amp; Verified Checkout Disclosure:</strong> VELORA ATELIER (<code>{SITE_BASE}/</code>) is a static product showcase operated by Muhammet Mustafa Gökmen. We do <strong>not</strong> process credit cards, bank payments, or personal checkout data directly on this domain. All purchases, payments, taxes, buyer protection, and shipping/returns are handled exclusively through our verified <a href="{ETSY_SHOP}" target="_blank" rel="noopener" style="color:#ff6000;font-weight:700;">WildlightBackdrops Etsy Shop</a> and Printify fulfillment partners.</p>
+        <p style="margin-bottom:14px;"><strong>2. Privacy &amp; Local Storage:</strong> This static catalog does not use third-party advertising trackers or sell personal data. Shopping bag selections and anonymous view counters are stored locally in your browser (<code>localStorage</code>) and can be cleared anytime.</p>
+        <p style="margin-bottom:14px;"><strong>3. Shipping, Digital Delivery &amp; Returns:</strong> Physical print-on-demand apparel, canvas wall art, desk mats, and stoneware items ship worldwide via Printify. Digital 300 DPI backdrops and templates are delivered instantly via Etsy after checkout. Return and refund eligibility follows Etsy Purchase Protection and listing policies.</p>
+        <p><strong>4. Contact:</strong> Gazi Süleyman Paşa Mah. Hacı Mecit Efendi Sk. No:8 Kat:2, 54700 Geyve / Sakarya, Turkey • Tel: +90 537 702 99 54.</p>
+      </div>
+    </main>
+    <footer><div class="f-grid"><div><strong style="color:#fff;">VELORA ATELIER</strong><p style="font-size:13px;color:#9ca3af;margin-top:8px;">Worldwide Printify Fulfillment via Etsy Checkout.</p></div></div></footer>
+    </body></html>"""
+    with open(os.path.join(ldir, "index.html"), "w", encoding="utf-8") as f:
+        f.write(html)
+
+
 if __name__ == "__main__":
     build_home()
     for s, inf in CATEGORIES.items():
         build_category(s, inf)
     build_product_pages()
+    build_legal_page()
     print(f"Built Velora Atelier marketplace + {len(CATEGORIES)} categories + {len(PRODUCTS)} SEO product pages.")
