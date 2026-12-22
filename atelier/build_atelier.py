@@ -348,6 +348,28 @@ def render_marketplace_js(products):
 
 
 def build_home():
+    video_schema = json.dumps([
+        {
+            "@context": "https://schema.org",
+            "@type": "VideoObject",
+            "name": "VELORA SOCKS — Designer & Plain Monogram Crew Socks Lookbook",
+            "description": "Lookbook showcase of VELORA SOCKS cushioned crew and mid-length monogram socks.",
+            "thumbnailUrl": f"{SITE_BASE}/assets/velora-socks-hero.jpg",
+            "contentUrl": f"{SITE_BASE}/assets/velora-socks-lookbook.mp4",
+            "uploadDate": "2026-12-22T18:30:00Z",
+            "duration": "PT11S",
+        },
+        {
+            "@context": "https://schema.org",
+            "@type": "VideoObject",
+            "name": "VELORA ESSENTIALS — 260gsm Plain Monogram Tees & Socks Lookbook",
+            "description": "Minimalist 260gsm heavyweight boxy cotton tees and monogram socks lookbook.",
+            "thumbnailUrl": f"{SITE_BASE}/assets/tee-solid-black.jpg",
+            "contentUrl": f"{SITE_BASE}/assets/velora-essentials-lookbook.mp4",
+            "uploadDate": "2026-12-22T18:30:00Z",
+            "duration": "PT10S",
+        },
+    ])
     html = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -357,6 +379,7 @@ def build_home():
   <meta name="description" content="Shop VELORA ATELIER global marketplace: minimalist heavyweight hoodies, BookTok tees, framed Bauhaus canvas wall art, extended topographic desk mats, stoneware mugs, and digital studio backdrops. Up to 35% OFF." />
   <meta name="keywords" content="minimalist heavyweight hoodie, booktok oversized t-shirt, topographic extended desk mat, japandi framed canvas wall art, stoneware studio mug, organic canvas tote bag, digital photography backdrops" />
   <link rel="canonical" href="{SITE_BASE}/" />
+  <script type="application/ld+json">{video_schema}</script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>{marketplace_css()}</style>
 </head>
@@ -668,10 +691,46 @@ def build_legal_page():
         f.write(html)
 
 
+def build_shopping_feed():
+    import xml.etree.ElementTree as ET
+    from xml.sax.saxutils import escape
+    items = []
+    for p in PRODUCTS:
+        img_url = p["img"] if p["img"].startswith("http") else f"{SITE_BASE}/{p['img']}"
+        brand = "VELORA SOCKS" if p["cat"] == "socks" else "VELORA ATELIER"
+        items.append(
+            f"""    <item>
+      <g:id>velora-{p['id']}</g:id>
+      <g:title>{escape(p['name'])}</g:title>
+      <g:description>{escape(p['desc'])}</g:description>
+      <g:link>{SITE_BASE}/product/{p['slug']}/</g:link>
+      <g:image_link>{escape(img_url)}</g:image_link>
+      <g:condition>new</g:condition>
+      <g:availability>in_stock</g:availability>
+      <g:price>{p['price']:.2f} USD</g:price>
+      <g:brand>{brand}</g:brand>
+    </item>"""
+        )
+    xml_out = f"""<?xml version="1.0" encoding="UTF-8"?>
+<rss xmlns:g="http://base.google.com/ns/1.0" version="2.0">
+  <channel>
+    <title>VELORA ATELIER Product Feed</title>
+    <link>{SITE_BASE}/</link>
+    <description>VELORA ATELIER &amp; VELORA SOCKS Google Merchant Center Product Feed</description>
+{chr(10).join(items)}
+  </channel>
+</rss>
+"""
+    ET.fromstring(xml_out)
+    with open(os.path.join(BASE_DIR, "products-feed.xml"), "w", encoding="utf-8") as f:
+        f.write(xml_out)
+
+
 if __name__ == "__main__":
     build_home()
     for s, inf in CATEGORIES.items():
         build_category(s, inf)
     build_product_pages()
     build_legal_page()
-    print(f"Built Velora Atelier marketplace + {len(CATEGORIES)} categories + {len(PRODUCTS)} SEO product pages.")
+    build_shopping_feed()
+    print(f"Built Velora Atelier marketplace + {len(CATEGORIES)} categories + {len(PRODUCTS)} SEO product pages + products-feed.xml.")
