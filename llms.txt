@@ -1,0 +1,14 @@
+# VELORA ATELIER & VELORA SOCKS
+> Global minimalist e-commerce storefront for extended desk mats, designer & plain monogram crew socks, 260gsm heavyweight tees, framed canvas wall art, and studio digital backdrops. Fulfilled worldwide via Printify and Etsy Checkout.
+
+## Main Storefront & Interactive Tools
+- [VELORA ATELIER Storefront](https://gokmen-54.github.io/wildlight-backdrops/atelier/): Full 63-product catalog with multi-currency switcher.
+- [VELORA SOCKS Brand](https://gokmen-54.github.io/wildlight-backdrops/atelier/socks/): Designer and plain monogram crew & mid-length socks.
+- [Desk Mat & Canvas Size Guide](https://gokmen-54.github.io/wildlight-backdrops/atelier/size-guide/): Interactive fit calculator for mechanical keyboards and living room wall art.
+- [Google Shopping Product Feed](https://gokmen-54.github.io/wildlight-backdrops/atelier/products-feed.xml): RSS/XML feed for all 63 products.
+
+## Categories
+- [Extended Desk Mats](https://gokmen-54.github.io/wildlight-backdrops/atelier/desk-mats-tech/)
+- [Apparel, Hoodies & Plain Tees](https://gokmen-54.github.io/wildlight-backdrops/atelier/apparel-hoodies/)
+- [Wall Art & Canvas](https://gokmen-54.github.io/wildlight-backdrops/atelier/wall-art-canvas/)
+- [Mugs & Tote Bags](https://gokmen-54.github.io/wildlight-backdrops/atelier/mugs-tote-bags/)

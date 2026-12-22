@@ -186,7 +186,7 @@ def render_marketplace_js(products):
     <!-- Quick View Modal -->
     <div id="qvModal" onclick="if(event.target===this)closeQV()" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:2200;align-items:center;justify-content:center;padding:16px;">
       <div style="background:#fff;border-radius:18px;max-width:780px;width:100%;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;gap:0;">
-        <img id="qvImg" src="" style="width:100%;height:100%;min-height:320px;object-fit:cover;" alt=""/>
+        <img id="qvImg" src="" style="width:100%;height:100%;min-height:320px;object-fit:cover;" alt="VELORA ATELIER product preview"/>
         <div style="padding:26px;display:flex;flex-direction:column;justify-content:space-between;">
           <div>
             <div style="display:flex;justify-content:space-between;align-items:start;">
@@ -375,10 +375,17 @@ def build_home():
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VELORA ATELIER | Global Marketplace — Heavyweight Hoodies, Canvas Wall Art, Desk Mats &amp; Studio Goods</title>
-  <meta name="description" content="Shop VELORA ATELIER global marketplace: minimalist heavyweight hoodies, BookTok tees, framed Bauhaus canvas wall art, extended topographic desk mats, stoneware mugs, and digital studio backdrops. Up to 35% OFF." />
-  <meta name="keywords" content="minimalist heavyweight hoodie, booktok oversized t-shirt, topographic extended desk mat, japandi framed canvas wall art, stoneware studio mug, organic canvas tote bag, digital photography backdrops" />
+  <title>VELORA ATELIER | Desk Mats, Designer Socks &amp; Canvas Art</title>
+  <meta name="description" content="Shop VELORA ATELIER: 900x400mm topographic desk mats, VELORA SOCKS crew &amp; mid-length socks, 260gsm monogram tees, and framed canvas art. Worldwide shipping." />
+  <meta name="keywords" content="minimalist heavyweight hoodie, booktok oversized t-shirt, topographic extended desk mat, velora socks, japandi framed canvas wall art" />
   <link rel="canonical" href="{SITE_BASE}/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="VELORA ATELIER | Desk Mats, Designer Socks &amp; Canvas Art" />
+  <meta property="og:description" content="Shop 900x400mm topographic desk mats, VELORA SOCKS, 260gsm plain monogram tees, and framed canvas wall art." />
+  <meta property="og:url" content="{SITE_BASE}/" />
+  <meta property="og:image" content="{SITE_BASE}/assets/velora-socks-hero.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="{SITE_BASE}/assets/velora-socks-hero.jpg" />
   <script type="application/ld+json">{video_schema}</script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>{marketplace_css()}</style>
@@ -593,9 +600,13 @@ def build_category(slug, info):
       <h1 style="font-size:clamp(26px,3.5vw,38px);font-weight:900;margin-bottom:8px;">{info['h1']}</h1>
       <p style="color:#4b5563;max-width:740px;margin-bottom:20px;">{info['desc']}</p>
       {vid_block}"""
+    cat_og_img = f"{SITE_BASE}/{info['hero_img']}"
     html = f"""<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
     <title>{info['title']} | VELORA ATELIER</title><meta name="description" content="{info['desc']}"/><meta name="keywords" content="{info['kw']}"/>
-    <link rel="canonical" href="{SITE_BASE}/{slug}/"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+    <link rel="canonical" href="{SITE_BASE}/{slug}/"/>
+    <meta property="og:type" content="website"/><meta property="og:title" content="{info['title']}"/><meta property="og:description" content="{info['desc']}"/><meta property="og:url" content="{SITE_BASE}/{slug}/"/><meta property="og:image" content="{cat_og_img}"/>
+    <meta name="twitter:card" content="summary_large_image"/><meta name="twitter:image" content="{cat_og_img}"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
     <script type="application/ld+json">{cat_schema}</script>
     <style>{marketplace_css()}</style></head><body>
     <header class="m-header"><div class="m-head-in"><a href="../index.html" class="brand">{LOGO_SVG}VELORA <span style="color:#ff6000;margin-left:4px;">ATELIER</span></a>
