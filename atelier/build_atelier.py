@@ -64,6 +64,12 @@ PRODUCTS = [
     {"id": 42, "slug": "victorian-firelit-hearth-backdrop", "name": "Victorian Firelit Holiday Hearth Portrait Backdrop", "cat": "digital-studio", "cat_label": "Digital Studio", "price": 7.5, "old_price": 11.5, "rating": 5.0, "reviews": 34, "sold": "Instant ZIP", "badge": "CLASSIC", "img": "assets/victorian-firelit-hearth-backdrop.jpg", "variants": ["8K Studio JPEG / 300 DPI"], "desc": "Rich warm firelit Victorian hearth composite backdrop for timeless holiday portraits.", "kw": "victorian hearth digital backdrop, classic christmas fireplace photography", "etsy": ETSY_SHOP},
     {"id": 45, "slug": "holiday-mini-session-vertical-vault", "name": "Vertical Holiday Portrait Studio Backdrop Vault", "cat": "digital-studio", "cat_label": "Digital Studio", "price": 8.9, "old_price": 13.7, "rating": 5.0, "reviews": 29, "sold": "Instant ZIP", "badge": "PORTRAIT 4:5", "img": "assets/holiday-mini-session-vertical-vault.jpg", "variants": ["Vertical 8K / 300 DPI"], "desc": "Vertical-cropped luxury holiday mini-session backgrounds tailored for full-body studio shots.", "kw": "vertical holiday digital backdrop, full body christmas studio background", "etsy": ETSY_SHOP},
     {"id": 16, "slug": "christmas-holiday-mega-backdrop-vault", "name": "8K Christmas & Holiday Mini-Session Mega Bundle + Snow PNG", "cat": "digital-studio", "cat_label": "Digital Studio", "price": 6.9, "old_price": 10.6, "rating": 5.0, "reviews": 24, "sold": "Holiday Sale", "badge": "35% OFF", "img": "assets/mega_holiday_bundle_cover.jpg", "variants": ["8x 8K Backdrops + 3x Snow PNGs"], "desc": "Gingerbread bakery, emerald velvet hearth, Scandi fireplace, and falling snow overlays.", "kw": "christmas digital backdrop bundle, holiday mini session background, winter photoshop prop", "etsy": "https://www.etsy.com/listing/4300075285/christmas-digital-backdrop-bundle-8k"},
+    {"id": 53, "slug": "bauhaus-terracotta-architect-crew-socks", "name": "VELORA SOCKS — Bauhaus Terracotta & Navy Ribbed Crew Socks", "cat": "socks", "cat_label": "VELORA SOCKS", "price": 15.9, "old_price": 24.0, "rating": 5.0, "reviews": 64, "sold": "New Brand Drop", "badge": "BRAND SIGNATURE", "img": "assets/sock-bauhaus-terracotta.jpg", "variants": ["One Size (US 6-11 / EU 37-44)", "3-Pair Studio Gift Box"], "desc": "Cushioned crew socks featuring bold Bauhaus geometric color blocks in burnt terracotta, ochre, and deep navy. Printify AOP/DTG worldwide fulfillment.", "kw": "bauhaus geometric crew socks, designer aesthetic socks, terracotta patterned socks gift", "etsy": ETSY_SHOP},
+    {"id": 54, "slug": "japanese-indigo-wave-crew-socks", "name": "VELORA SOCKS — Japanese Great Wave Indigo Art Crew Socks", "cat": "socks", "cat_label": "VELORA SOCKS", "price": 15.9, "old_price": 24.0, "rating": 5.0, "reviews": 78, "sold": "Bestseller Drop", "badge": "ART SERIES", "img": "assets/sock-japanese-wave.jpg", "variants": ["One Size (US 6-11 / EU 37-44)", "3-Pair Studio Gift Box"], "desc": "Crisp indigo and cream Japanese Great Wave woodblock-inspired crew socks crafted for everyday comfort and statement style.", "kw": "japanese wave crew socks, indigo art socks, ukiyo-e gift socks", "etsy": ETSY_SHOP},
+    {"id": 55, "slug": "booktok-cozy-library-crew-socks", "name": "VELORA SOCKS — BookTok Cozy Library & Coffee Crew Socks", "cat": "socks", "cat_label": "VELORA SOCKS", "price": 14.9, "old_price": 22.5, "rating": 5.0, "reviews": 92, "sold": "Reader Favorite", "badge": "BOOKTOK GIFT", "img": "assets/sock-booktok-library.jpg", "variants": ["One Size (US 6-11 / EU 37-44)", "3-Pair Reader Bundle"], "desc": "Warm oat cream crew socks patterned with tiny vintage books, espresso cups, and botanical leaves — the ultimate BookTok reader gift.", "kw": "booktok reader socks, book lover gift crew socks, cozy library socks", "etsy": ETSY_SHOP},
+    {"id": 56, "slug": "matcha-club-sage-botanical-socks", "name": "VELORA SOCKS — Slow Mornings Matcha & Sage Crew Socks", "cat": "socks", "cat_label": "VELORA SOCKS", "price": 14.9, "old_price": 22.5, "rating": 4.9, "reviews": 53, "sold": "New Drop", "badge": "COZY AESTHETIC", "img": "assets/sock-matcha-sage.jpg", "variants": ["One Size (US 6-11 / EU 37-44)", "3-Pair Studio Gift Box"], "desc": "Soft sage green and cream cushioned crew socks with minimalist matcha whisk & botanical leaf line-art.", "kw": "matcha sage green socks, aesthetic botanical crew socks, pinterest gift socks", "etsy": ETSY_SHOP},
+    {"id": 57, "slug": "obsidian-circuit-waveform-socks", "name": "VELORA SOCKS — Matte Obsidian Circuit & Waveform Crew Socks", "cat": "socks", "cat_label": "VELORA SOCKS", "price": 15.9, "old_price": 24.0, "rating": 5.0, "reviews": 47, "sold": "Engineer Pick", "badge": "TECHWEAR", "img": "assets/sock-obsidian-circuit.jpg", "variants": ["One Size (US 6-11 / EU 37-44)", "3-Pair Tech Gift Box"], "desc": "Sleek matte black crew socks featuring silver-white geometric signal waveform and circuit-line cuff accents for engineers and developers.", "kw": "engineer circuit socks, matte black waveform crew socks, developer gift socks", "etsy": ETSY_SHOP},
+    {"id": 58, "slug": "midnight-celestial-constellation-socks", "name": "VELORA SOCKS — Midnight Celestial Gold & Moon Crew Socks", "cat": "socks", "cat_label": "VELORA SOCKS", "price": 15.9, "old_price": 24.0, "rating": 5.0, "reviews": 71, "sold": "Gift Bestseller", "badge": "GIFT EDITION", "img": "assets/sock-celestial-moon.jpg", "variants": ["One Size (US 6-11 / EU 37-44)", "3-Pair Celestial Box"], "desc": "Deep midnight navy crew socks adorned with gold-toned crescent moons, stars, and fine-line celestial constellations.", "kw": "celestial moon crew socks, midnight navy star socks, valentine gift socks", "etsy": ETSY_SHOP},
 ]
 
 CATEGORIES = {
@@ -94,6 +100,14 @@ CATEGORIES = {
         "desc": "Everyday architectural lifestyle essentials: 15oz matte stoneware mugs and 12oz organic cotton book totes shipped worldwide.",
         "kw": "minimalist ceramic mug 15oz, stoneware coffee mug, organic canvas book tote bag",
         "hero_img": "assets/organic-canvas-architectural-tote-bag.jpg",
+    },
+    "socks": {
+        "title": "VELORA SOCKS — Designer Art-Woven Crew Socks Brand | BookTok, Bauhaus & Techwear",
+        "h1": "VELORA SOCKS — Designer Art-Woven Crew Socks",
+        "desc": "Meet VELORA SOCKS: boutique designer crew socks featuring Bauhaus geometry, Japanese indigo waves, BookTok reader motifs, sage matcha art, and celestial constellations. Worldwide Printify shipping.",
+        "kw": "velora socks, designer crew socks, bauhaus socks, booktok socks, japanese wave socks, custom art socks brand",
+        "hero_img": "assets/velora-socks-hero.jpg",
+        "logo_img": "assets/velora-socks-logo.jpg",
     },
 }
 
@@ -363,7 +377,9 @@ def build_home():
       </div>
     </div>
     <div class="cat-bar"><div class="cat-bar-in">
-      <button class="cat-pill active" onclick="setCat('all',this)">All Products (52)</button>
+      <button class="cat-pill active" onclick="setCat('all',this)">All Products (58)</button>
+      <a class="cat-pill" href="./socks/" style="background:#fff7ed;color:#c2410c;border-color:#fdba74;">🧦 VELORA SOCKS Brand (6) →</a>
+      <button class="cat-pill" onclick="setCat('socks',this)">Designer Socks (6)</button>
       <button class="cat-pill" onclick="setCat('apparel-hoodies',this)">Hoodies &amp; Tees (10)</button>
       <button class="cat-pill" onclick="setCat('wall-art-canvas',this)">Wall Art &amp; Canvas (13)</button>
       <button class="cat-pill" onclick="setCat('desk-mats-tech',this)">Extended Desk Mats (5)</button>
@@ -386,13 +402,13 @@ def build_home():
         <img src="assets/bauhaus-botanical-gold-framed-canvas.jpg" alt="VELORA ATELIER Living Room Canvas Collection" />
       </div>
       <div class="hero-side">
+        <a href="./socks/" class="deal-box" style="border-color:#fdba74;background:linear-gradient(135deg,#fff7ed,#ffffff);">
+          <img src="assets/velora-socks-logo.jpg" alt="VELORA SOCKS Brand Logo" />
+          <div><span style="font-size:10.5px;font-weight:800;color:#c2410c;">NEW BOUTIQUE LINE • 6 DESIGNS</span><h3 style="font-size:15px;font-weight:900;margin:3px 0;">VELORA SOCKS Brand</h3><strong style="font-size:15px;color:#111827;">From $14.90</strong> <span style="font-size:12px;color:#059669;font-weight:700;">Explore Line →</span></div>
+        </a>
         <a href="./product/topographic-contour-extended-desk-mat/" class="deal-box">
           <img src="assets/topographic-contour-extended-desk-mat.jpg" alt="Topographic Desk Mat" />
-          <div><span style="font-size:10.5px;font-weight:800;color:#ff6000;">FLASH DEAL • 1.1k+ SOLD</span><h3 style="font-size:15px;font-weight:800;margin:3px 0;">Topographic Extended Desk Mat</h3><strong style="font-size:16px;">$38.00</strong> <span style="font-size:12px;color:#9ca3af;text-decoration:line-through;">$58.00</span></div>
-        </a>
-        <a href="./product/executive-office-zoom-backgrounds-pack/" class="deal-box">
-          <img src="assets/minimal_concrete.jpg" alt="Executive Office Zoom Background Pack" />
-          <div><span style="font-size:10.5px;font-weight:800;color:#059669;">Q1 REMOTE WORK • INSTANT ETSY</span><h3 style="font-size:15px;font-weight:800;margin:3px 0;">Executive Office Zoom Pack</h3><strong style="font-size:16px;">$9.50</strong> <span style="font-size:12px;color:#9ca3af;text-decoration:line-through;">$14.60</span></div>
+          <div><span style="font-size:10.5px;font-weight:800;color:#ff6000;">FLASH DEAL • 1.1k+ SOLD</span><h3 style="font-size:15px;font-weight:800;margin:3px 0;">Topographic Extended Desk Mat</h3><strong style="font-size:16px;">$34.90</strong> <span style="font-size:12px;color:#9ca3af;text-decoration:line-through;">$58.00</span></div>
         </a>
       </div>
     </section>
@@ -401,7 +417,8 @@ def build_home():
       <aside class="sidebar">
         <div class="s-group">
           <div class="s-title">Categories</div>
-          <label class="s-opt"><input type="radio" name="scat" checked onchange="setCat('all')"/> All Categories (52)</label>
+          <label class="s-opt"><input type="radio" name="scat" checked onchange="setCat('all')"/> All Categories (58)</label>
+          <label class="s-opt"><input type="radio" name="scat" onchange="setCat('socks')"/> 🧦 VELORA SOCKS (6)</label>
           <label class="s-opt"><input type="radio" name="scat" onchange="setCat('apparel-hoodies')"/> Hoodies &amp; T-Shirts (10)</label>
           <label class="s-opt"><input type="radio" name="scat" onchange="setCat('wall-art-canvas')"/> Wall Art &amp; Canvas (13)</label>
           <label class="s-opt"><input type="radio" name="scat" onchange="setCat('desk-mats-tech')"/> Extended Desk Mats (5)</label>
@@ -501,6 +518,31 @@ def build_category(slug, info):
             }
         ]
     })
+    brand_banner = ""
+    if info.get("logo_img"):
+        brand_banner = f"""
+      <section style="background:linear-gradient(115deg,#0f172a 0%,#1e293b 55%,#7c2d12 100%);border-radius:18px;padding:28px;color:#fff;margin-bottom:26px;display:grid;grid-template-columns:1.1fr 0.9fr;gap:24px;align-items:center;">
+        <div>
+          <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px;">
+            <img src="../{info['logo_img']}" alt="VELORA SOCKS Logo" style="width:76px;height:76px;border-radius:16px;object-fit:cover;border:2px solid rgba(255,255,255,0.25);background:#fff;" />
+            <div>
+              <span style="display:inline-block;background:#ff6000;color:#fff;font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:999px;letter-spacing:0.6px;margin-bottom:6px;">BOUTIQUE DESIGNER SOCK BRAND</span>
+              <h1 style="font-size:clamp(24px,3.2vw,36px);font-weight:900;line-height:1.1;margin:0;">{info['h1']}</h1>
+            </div>
+          </div>
+          <p style="color:#e2e8f0;font-size:14.5px;line-height:1.6;margin-bottom:16px;">{info['desc']}</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;font-size:12px;font-weight:700;">
+            <span style="background:rgba(255,255,255,0.12);padding:6px 12px;border-radius:8px;">✓ Cushioned Crew Fit</span>
+            <span style="background:rgba(255,255,255,0.12);padding:6px 12px;border-radius:8px;">✓ One Size (EU 37–44)</span>
+            <span style="background:rgba(255,255,255,0.12);padding:6px 12px;border-radius:8px;">✓ Global Printify Fulfillment</span>
+          </div>
+        </div>
+        <img src="../{info['hero_img']}" alt="VELORA SOCKS Lookbook" style="width:100%;height:260px;object-fit:cover;border-radius:14px;box-shadow:0 16px 36px rgba(0,0,0,0.4);" />
+      </section>"""
+    else:
+        brand_banner = f"""
+      <h1 style="font-size:clamp(26px,3.5vw,38px);font-weight:900;margin-bottom:8px;">{info['h1']}</h1>
+      <p style="color:#4b5563;max-width:740px;margin-bottom:24px;">{info['desc']}</p>"""
     html = f"""<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
     <title>{info['title']} | VELORA ATELIER</title><meta name="description" content="{info['desc']}"/><meta name="keywords" content="{info['kw']}"/>
     <link rel="canonical" href="{SITE_BASE}/{slug}/"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
@@ -509,8 +551,7 @@ def build_category(slug, info):
     <header class="m-header"><div class="m-head-in"><a href="../index.html" class="brand">{LOGO_SVG}VELORA <span style="color:#ff6000;margin-left:4px;">ATELIER</span></a>
     <a href="../index.html" style="margin-left:auto;color:#ff6000;font-weight:800;text-decoration:none;font-size:13.5px;">← Back to Full Marketplace</a></div></header>
     <main class="wrap" style="padding-top:28px;">
-      <h1 style="font-size:clamp(26px,3.5vw,38px);font-weight:900;margin-bottom:8px;">{info['h1']}</h1>
-      <p style="color:#4b5563;max-width:740px;margin-bottom:24px;">{info['desc']}</p>
+      {brand_banner}
       <div class="p-grid">{cards}</div>
     </main>
     <footer><div class="f-grid"><div><strong style="color:#fff;">VELORA ATELIER</strong><p style="font-size:13px;color:#9ca3af;margin-top:8px;">Worldwide Printify Fulfillment via Etsy Checkout.</p></div></div></footer>
