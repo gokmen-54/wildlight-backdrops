@@ -378,6 +378,9 @@ def build_home():
   <title>VELORA ATELIER | Desk Mats, Designer Socks &amp; Canvas Art</title>
   <meta name="description" content="Shop VELORA ATELIER: 900x400mm topographic desk mats, VELORA SOCKS crew &amp; mid-length socks, 260gsm monogram tees, and framed canvas art. Worldwide shipping." />
   <meta name="keywords" content="minimalist heavyweight hoodie, booktok oversized t-shirt, topographic extended desk mat, velora socks, japandi framed canvas wall art" />
+  <link rel="icon" href="{SITE_BASE}/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="192x192" href="{SITE_BASE}/assets/favicon-192.png" />
+  <link rel="icon" type="image/png" sizes="48x48" href="{SITE_BASE}/assets/favicon-48.png" />
   <link rel="canonical" href="{SITE_BASE}/" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="VELORA ATELIER | Desk Mats, Designer Socks &amp; Canvas Art" />
@@ -603,6 +606,7 @@ def build_category(slug, info):
     cat_og_img = f"{SITE_BASE}/{info['hero_img']}"
     html = f"""<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
     <title>{info['title']} | VELORA ATELIER</title><meta name="description" content="{info['desc']}"/><meta name="keywords" content="{info['kw']}"/>
+    <link rel="icon" href="{SITE_BASE}/favicon.ico" sizes="any"/><link rel="icon" type="image/png" sizes="192x192" href="{SITE_BASE}/assets/favicon-192.png"/><link rel="icon" type="image/png" sizes="48x48" href="{SITE_BASE}/assets/favicon-48.png"/>
     <link rel="canonical" href="{SITE_BASE}/{slug}/"/>
     <meta property="og:type" content="website"/><meta property="og:title" content="{info['title']}"/><meta property="og:description" content="{info['desc']}"/><meta property="og:url" content="{SITE_BASE}/{slug}/"/><meta property="og:image" content="{cat_og_img}"/>
     <meta name="twitter:card" content="summary_large_image"/><meta name="twitter:image" content="{cat_og_img}"/>
@@ -644,6 +648,7 @@ def build_product_pages():
         <title>{p['name']} | VELORA ATELIER</title>
         <meta name="description" content="{p['desc']} Keywords: {p['kw']}. Worldwide Printify shipping via Etsy."/>
         <meta name="keywords" content="{p['kw']}, velora atelier, print on demand"/>
+        <link rel="icon" href="{SITE_BASE}/favicon.ico" sizes="any"/><link rel="icon" type="image/png" sizes="192x192" href="{SITE_BASE}/assets/favicon-192.png"/><link rel="icon" type="image/png" sizes="48x48" href="{SITE_BASE}/assets/favicon-48.png"/>
         <link rel="canonical" href="{SITE_BASE}/product/{p['slug']}/"/>
         <meta property="og:title" content="{p['name']}"/><meta property="og:description" content="{p['desc']}"/><meta property="og:image" content="{og_img}"/>
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
@@ -683,7 +688,9 @@ def build_legal_page():
     os.makedirs(ldir, exist_ok=True)
     html = f"""<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
     <title>Privacy Policy, Terms &amp; Checkout Disclosure | VELORA ATELIER</title>
+    <link rel="icon" href="{SITE_BASE}/favicon.ico" sizes="any"/><link rel="icon" type="image/png" sizes="192x192" href="{SITE_BASE}/assets/favicon-192.png"/><link rel="icon" type="image/png" sizes="48x48" href="{SITE_BASE}/assets/favicon-48.png"/>
     <link rel="canonical" href="{SITE_BASE}/legal/"/>
+    <meta property="og:title" content="Privacy Policy &amp; Terms | VELORA ATELIER"/><meta property="og:image" content="{SITE_BASE}/assets/velora-socks-logo.jpg"/>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
     <style>{marketplace_css()}</style></head><body>
     <header class="m-header"><div class="m-head-in"><a href="../index.html" class="brand">{LOGO_SVG}VELORA <span style="color:#ff6000;margin-left:4px;">ATELIER</span></a>
@@ -729,7 +736,9 @@ def build_size_guide_page():
     html = f"""<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
     <title>Desk Mat &amp; Canvas Wall Art Size Guide Calculator | VELORA ATELIER</title>
     <meta name="description" content="Free interactive Desk Mat size selector (800x300 vs 900x400mm for 60%, TKL, 100% keyboards) and Wall Art Canvas proportion calculator for sofas and bedrooms."/>
+    <link rel="icon" href="{SITE_BASE}/favicon.ico" sizes="any"/><link rel="icon" type="image/png" sizes="192x192" href="{SITE_BASE}/assets/favicon-192.png"/><link rel="icon" type="image/png" sizes="48x48" href="{SITE_BASE}/assets/favicon-48.png"/>
     <link rel="canonical" href="{SITE_BASE}/size-guide/"/>
+    <meta property="og:type" content="website"/><meta property="og:title" content="Desk Mat &amp; Canvas Wall Art Size Guide | VELORA ATELIER"/><meta property="og:image" content="{SITE_BASE}/assets/topographic-contour-extended-desk-mat.jpg"/>
     <script type="application/ld+json">{faq_schema}</script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
     <style>{marketplace_css()}</style></head><body>
