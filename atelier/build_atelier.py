@@ -417,6 +417,7 @@ def build_home():
       <button class="cat-pill" onclick="setCat('digital-studio',this)">Digital Studio Vault (18)</button>
       <a class="cat-pill" href="./apparel-hoodies/">Apparel Guide →</a>
       <a class="cat-pill" href="./wall-art-canvas/">Canvas Guide →</a>
+      <a class="cat-pill" href="./size-guide/" style="background:#eff6ff;color:#1d4ed8;border-color:#93c5fd;">📐 Size &amp; Fit Guide →</a>
     </div></div>
   </header>
 
@@ -691,6 +692,116 @@ def build_legal_page():
         f.write(html)
 
 
+def build_size_guide_page():
+    sdir = os.path.join(BASE_DIR, "size-guide")
+    os.makedirs(sdir, exist_ok=True)
+    faq_schema = json.dumps({
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "WebApplication",
+                "name": "Interactive Desk Mat & Canvas Wall Art Size Visualizer | VELORA ATELIER",
+                "url": f"{SITE_BASE}/size-guide/",
+                "applicationCategory": "DesignApplication",
+                "operatingSystem": "Web",
+                "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+            },
+            {
+                "@type": "FAQPage",
+                "mainEntity": [
+                    {"@type": "Question", "name": "What size desk mat fits a TKL or 75% mechanical keyboard?", "acceptedAnswer": {"@type": "Answer", "text": "A 900x400mm (35.4 x 15.7 in) extended desk mat leaves generous mouse sweep room beside a TKL or 75% keyboard and fits desks 120cm or wider."}},
+                    {"@type": "Question", "name": "What size canvas wall art goes over a 72-inch or 84-inch sofa?", "acceptedAnswer": {"@type": "Answer", "text": "Following the interior designer two-thirds rule (60-75% of sofa width), a 24x36 inch horizontal canvas or a 2-piece 18x24 inch set balances a 72-84 inch sofa cleanly."}},
+                ],
+            },
+        ],
+    })
+    html = f"""<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+    <title>Desk Mat &amp; Canvas Wall Art Size Guide Calculator | VELORA ATELIER</title>
+    <meta name="description" content="Free interactive Desk Mat size selector (800x300 vs 900x400mm for 60%, TKL, 100% keyboards) and Wall Art Canvas proportion calculator for sofas and bedrooms."/>
+    <link rel="canonical" href="{SITE_BASE}/size-guide/"/>
+    <script type="application/ld+json">{faq_schema}</script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+    <style>{marketplace_css()}</style></head><body>
+    <header class="m-header"><div class="m-head-in"><a href="../index.html" class="brand">{LOGO_SVG}VELORA <span style="color:#ff6000;margin-left:4px;">ATELIER</span></a>
+    <a href="../index.html" style="margin-left:auto;color:#ff6000;font-weight:800;text-decoration:none;font-size:13.5px;">← Back to Storefront</a></div></header>
+    <main class="wrap" style="padding-top:28px;max-width:1040px;">
+      <h1 style="font-size:clamp(26px,3.4vw,38px);font-weight:900;margin-bottom:8px;">Interactive Desk Mat &amp; Wall Art Size Visualizer</h1>
+      <p style="color:#4b5563;max-width:740px;margin-bottom:24px;">Find the exact extended desk mat fit for your mechanical keyboard or calculate the ideal framed canvas width above your sofa using the 2/3 interior design rule.</p>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px;margin-bottom:28px;">
+        <section style="background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:24px;">
+          <span style="font-size:11px;font-weight:800;color:#ff6000;text-transform:uppercase;">Tool 1 • Desk Setup Fit</span>
+          <h2 style="font-size:20px;font-weight:900;margin:6px 0 14px;">Keyboard &amp; Desk Mat Fit Selector</h2>
+          <label style="font-size:12px;font-weight:700;display:block;margin-bottom:6px;">Keyboard Layout</label>
+          <select id="kbSel" class="p-var" onchange="calcDesk()" style="padding:10px;font-size:13px;">
+            <option value="300">60% / 65% Compact (~300mm)</option>
+            <option value="360" selected>75% / TKL Mechanical (~360mm)</option>
+            <option value="440">100% Full-Size + Numpad (~440mm)</option>
+          </select>
+          <label style="font-size:12px;font-weight:700;display:block;margin:10px 0 6px;">Desk Width (cm)</label>
+          <input id="deskW" type="number" min="80" max="240" value="140" oninput="calcDesk()" class="p-var" style="padding:10px;font-size:13px;"/>
+          <div style="background:#0f172a;color:#fff;border-radius:12px;padding:16px;margin-top:12px;">
+            <div style="font-size:11px;color:#94a3b8;font-weight:700;">RECOMMENDED MAT SIZE</div>
+            <div id="deskRec" style="font-size:22px;font-weight:900;color:#fb923c;margin:4px 0;">900 x 400 mm (Extended)</div>
+            <div id="deskNote" style="font-size:12.5px;color:#cbd5e1;">Leaves ~490mm clear mouse sweep space next to your TKL keyboard.</div>
+          </div>
+          <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;">
+            <a href="../product/topographic-contour-extended-desk-mat/" class="add-btn" style="text-decoration:none;text-align:center;flex:1;padding:10px;font-size:12.5px;">Topographic Mat →</a>
+            <a href="../product/japanese-wave-extended-desk-mat/" class="add-btn" style="text-decoration:none;text-align:center;flex:1;background:#111827;padding:10px;font-size:12.5px;">Indigo Wave Mat →</a>
+          </div>
+        </section>
+
+        <section style="background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:24px;">
+          <span style="font-size:11px;font-weight:800;color:#059669;text-transform:uppercase;">Tool 2 • 2/3 Design Rule</span>
+          <h2 style="font-size:20px;font-weight:900;margin:6px 0 14px;">Sofa &amp; Wall Art Canvas Calculator</h2>
+          <label style="font-size:12px;font-weight:700;display:block;margin-bottom:6px;">Sofa / Bed / Credenza Width (inches)</label>
+          <input id="sofaIn" type="number" min="36" max="140" value="80" oninput="calcWall()" class="p-var" style="padding:10px;font-size:13px;"/>
+          <label style="font-size:12px;font-weight:700;display:block;margin:10px 0 6px;">Layout Style</label>
+          <select id="wallStyle" class="p-var" onchange="calcWall()" style="padding:10px;font-size:13px;">
+            <option value="single" selected>Single Statement Canvas</option>
+            <option value="pair">2-Piece Framed Set</option>
+          </select>
+          <div style="background:#0f172a;color:#fff;border-radius:12px;padding:16px;margin-top:12px;">
+            <div style="font-size:11px;color:#94a3b8;font-weight:700;">IDEAL ARTWORK WIDTH (60–75%)</div>
+            <div id="wallRec" style="font-size:22px;font-weight:900;color:#34d399;margin:4px 0;">30 x 40 in (or 24 x 36 in)</div>
+            <div id="wallNote" style="font-size:12.5px;color:#cbd5e1;">Target span: 48–60 in wide centered 6–8 in above your sofa back.</div>
+          </div>
+          <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;">
+            <a href="../product/wabi-sabi-plaster-relief-canvas/" class="add-btn" style="text-decoration:none;text-align:center;flex:1;padding:10px;font-size:12.5px;">Wabi-Sabi Canvas →</a>
+            <a href="../product/bauhaus-botanical-gold-framed-canvas/" class="add-btn" style="text-decoration:none;text-align:center;flex:1;background:#111827;padding:10px;font-size:12.5px;">Bauhaus Canvas →</a>
+          </div>
+        </section>
+      </div>
+    </main>
+    <script>
+    function calcDesk(){{
+      const kb = +document.getElementById('kbSel').value;
+      const dw = +document.getElementById('deskW').value || 140;
+      const use900 = dw >= 110;
+      const matW = use900 ? 900 : 800;
+      const sweep = Math.max(180, matW - kb - 50);
+      document.getElementById('deskRec').textContent = use900 ? '900 x 400 mm (Extended)' : '800 x 300 mm (Compact)';
+      document.getElementById('deskNote').textContent = 'Leaves ~' + sweep + 'mm clear mouse sweep space next to your keyboard.';
+    }}
+    function calcWall(){{
+      const sw = +document.getElementById('sofaIn').value || 80;
+      const st = document.getElementById('wallStyle').value;
+      const minW = Math.round(sw * 0.60), maxW = Math.round(sw * 0.75);
+      let rec = '24 x 36 in Gallery Canvas';
+      if(st === 'pair') rec = sw >= 78 ? 'Two 24 x 36 in Panels' : 'Two 18 x 24 in Panels';
+      else if(sw >= 84) rec = '30 x 40 in Oversized Canvas';
+      else if(sw < 56) rec = '16 x 20 in Studio Canvas';
+      document.getElementById('wallRec').textContent = rec;
+      document.getElementById('wallNote').textContent = 'Target span: ' + minW + '–' + maxW + ' in wide, hung 6–8 in above furniture.';
+    }}
+    calcDesk(); calcWall();
+    </script>
+    <footer><div class="f-grid"><div><strong style="color:#fff;">VELORA ATELIER</strong><p style="font-size:13px;color:#9ca3af;margin-top:8px;">Worldwide Printify Fulfillment via Etsy Checkout.</p></div></div></footer>
+    </body></html>"""
+    with open(os.path.join(sdir, "index.html"), "w", encoding="utf-8") as f:
+        f.write(html)
+
+
 def build_shopping_feed():
     import xml.etree.ElementTree as ET
     from xml.sax.saxutils import escape
@@ -732,5 +843,6 @@ if __name__ == "__main__":
         build_category(s, inf)
     build_product_pages()
     build_legal_page()
+    build_size_guide_page()
     build_shopping_feed()
     print(f"Built Velora Atelier marketplace + {len(CATEGORIES)} categories + {len(PRODUCTS)} SEO product pages + products-feed.xml.")
