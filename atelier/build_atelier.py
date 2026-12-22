@@ -116,6 +116,13 @@ CATEGORIES = {
         "logo_img": "assets/velora-socks-logo.jpg",
         "video_file": "assets/velora-socks-lookbook.mp4",
     },
+    "digital-studio": {
+        "title": "8K Digital Photography Backdrops, Photoshop Overlays & Engineering Excel Suites",
+        "h1": "8K Studio Digital Backdrops, BookTok Reels & Excel Toolkits",
+        "desc": "Instant 300 DPI digital photography backdrops, falling snow overlays, Bookstagram reels, and electrical/PLC Excel calculator suites via verified Etsy checkout.",
+        "kw": "digital photography backdrops, 8k christmas backdrop, sports photography backdrop, maternity photoshop background, plc excel calculator",
+        "hero_img": "assets/mega_holiday_bundle_cover.jpg",
+    },
 }
 
 
@@ -427,6 +434,7 @@ def build_home():
       <button class="cat-pill" onclick="setCat('digital-studio',this)">Digital Studio Vault (18)</button>
       <a class="cat-pill" href="./apparel-hoodies/">Apparel Guide →</a>
       <a class="cat-pill" href="./wall-art-canvas/">Canvas Guide →</a>
+      <a class="cat-pill" href="./digital-studio/">Digital Studio →</a>
       <a class="cat-pill" href="./size-guide/" style="background:#eff6ff;color:#1d4ed8;border-color:#93c5fd;">📐 Size &amp; Fit Guide →</a>
     </div></div>
   </header>
