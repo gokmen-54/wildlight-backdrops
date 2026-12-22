@@ -70,15 +70,21 @@ PRODUCTS = [
     {"id": 56, "slug": "matcha-club-sage-botanical-socks", "name": "VELORA SOCKS — Slow Mornings Matcha & Sage Crew Socks", "cat": "socks", "cat_label": "VELORA SOCKS", "price": 14.9, "old_price": 22.5, "rating": 4.9, "reviews": 53, "sold": "New Drop", "badge": "COZY AESTHETIC", "img": "assets/sock-matcha-sage.jpg", "variants": ["One Size (US 6-11 / EU 37-44)", "3-Pair Studio Gift Box"], "desc": "Soft sage green and cream cushioned crew socks with minimalist matcha whisk & botanical leaf line-art.", "kw": "matcha sage green socks, aesthetic botanical crew socks, pinterest gift socks", "etsy": ETSY_SHOP},
     {"id": 57, "slug": "obsidian-circuit-waveform-socks", "name": "VELORA SOCKS — Matte Obsidian Circuit & Waveform Crew Socks", "cat": "socks", "cat_label": "VELORA SOCKS", "price": 15.9, "old_price": 24.0, "rating": 5.0, "reviews": 47, "sold": "Engineer Pick", "badge": "TECHWEAR", "img": "assets/sock-obsidian-circuit.jpg", "variants": ["One Size (US 6-11 / EU 37-44)", "3-Pair Tech Gift Box"], "desc": "Sleek matte black crew socks featuring silver-white geometric signal waveform and circuit-line cuff accents for engineers and developers.", "kw": "engineer circuit socks, matte black waveform crew socks, developer gift socks", "etsy": ETSY_SHOP},
     {"id": 58, "slug": "midnight-celestial-constellation-socks", "name": "VELORA SOCKS — Midnight Celestial Gold & Moon Crew Socks", "cat": "socks", "cat_label": "VELORA SOCKS", "price": 15.9, "old_price": 24.0, "rating": 5.0, "reviews": 71, "sold": "Gift Bestseller", "badge": "GIFT EDITION", "img": "assets/sock-celestial-moon.jpg", "variants": ["One Size (US 6-11 / EU 37-44)", "3-Pair Celestial Box"], "desc": "Deep midnight navy crew socks adorned with gold-toned crescent moons, stars, and fine-line celestial constellations.", "kw": "celestial moon crew socks, midnight navy star socks, valentine gift socks", "etsy": ETSY_SHOP},
+    {"id": 59, "slug": "velora-essential-solid-black-crew-socks", "name": "VELORA SOCKS — Essential Solid Obsidian Black Monogram Crew Socks", "cat": "socks", "cat_label": "VELORA SOCKS", "price": 14.9, "old_price": 22.0, "rating": 5.0, "reviews": 88, "sold": "Brand Essential", "badge": "MONOGRAM SOLID", "img": "assets/sock-solid-black.jpg", "variants": ["One Size (US 6-11 / EU 37-44)", "3-Pair Essential Pack"], "desc": "Clean matte obsidian black ribbed crew socks finished solely with our signature terracotta woven 'V' monogram cuff emblem.", "kw": "plain black crew socks monogram, minimalist solid black socks, velora essential socks", "etsy": ETSY_SHOP},
+    {"id": 60, "slug": "velora-essential-solid-cream-crew-socks", "name": "VELORA SOCKS — Essential Solid Warm Oat Cream Monogram Crew Socks", "cat": "socks", "cat_label": "VELORA SOCKS", "price": 14.9, "old_price": 22.0, "rating": 5.0, "reviews": 79, "sold": "Brand Essential", "badge": "MONOGRAM SOLID", "img": "assets/sock-solid-cream.jpg", "variants": ["One Size (US 6-11 / EU 37-44)", "3-Pair Essential Pack"], "desc": "Warm oat cream ribbed crew socks with a minimal obsidian navy woven 'V' monogram at the cuff — effortless daily luxury.", "kw": "plain cream crew socks, minimalist oat solid socks, velora socks essential", "etsy": ETSY_SHOP},
+    {"id": 61, "slug": "velora-essential-heavyweight-obsidian-tee", "name": "VELORA ESSENTIALS — 260gsm Solid Obsidian Black Monogram Tee", "cat": "apparel-hoodies", "cat_label": "T-Shirts", "price": 32.0, "old_price": 48.0, "rating": 5.0, "reviews": 114, "sold": "Signature Blank", "badge": "260GSM ESSENTIAL", "img": "assets/tee-solid-black.jpg", "variants": ["S / Matte Obsidian", "M / Matte Obsidian", "L / Matte Obsidian", "XL / Matte Obsidian"], "desc": "Plain heavyweight 260gsm boxy cotton t-shirt finished with a subtle cream embroidered 'V' monogram crest on the left chest.", "kw": "plain heavyweight black t-shirt, minimalist embroidered logo tee, 260gsm boxy tee", "etsy": ETSY_SHOP},
+    {"id": 62, "slug": "velora-essential-heavyweight-cream-tee", "name": "VELORA ESSENTIALS — 260gsm Solid Warm Oat Cream Monogram Tee", "cat": "apparel-hoodies", "cat_label": "T-Shirts", "price": 32.0, "old_price": 48.0, "rating": 5.0, "reviews": 103, "sold": "Signature Blank", "badge": "260GSM ESSENTIAL", "img": "assets/tee-solid-cream.jpg", "variants": ["S / Warm Oat Cream", "M / Warm Oat Cream", "L / Warm Oat Cream", "XL / Warm Oat Cream"], "desc": "Clean warm oat cream 260gsm heavyweight boxy cotton t-shirt with our signature burnt terracotta 'V' chest emblem.", "kw": "plain cream heavyweight t-shirt, minimalist monogram chest tee, comfort colors style tee", "etsy": ETSY_SHOP},
+    {"id": 63, "slug": "velora-essential-heavyweight-sage-tee", "name": "VELORA ESSENTIALS — 260gsm Garment-Washed Sage Monogram Tee", "cat": "apparel-hoodies", "cat_label": "T-Shirts", "price": 32.0, "old_price": 48.0, "rating": 4.9, "reviews": 91, "sold": "Signature Blank", "badge": "260GSM ESSENTIAL", "img": "assets/tee-solid-sage.jpg", "variants": ["S / Washed Sage", "M / Washed Sage", "L / Washed Sage", "XL / Washed Sage"], "desc": "Soft garment-washed sage green 260gsm boxy t-shirt featuring a minimal cream embroidered 'V' monogram on the chest.", "kw": "plain sage green heavyweight tee, minimalist washed t-shirt, velora essentials tee", "etsy": ETSY_SHOP},
 ]
 
 CATEGORIES = {
     "apparel-hoodies": {
-        "title": "Minimalist Heavyweight Hoodies, BookTok Tees & Engineer Crewnecks",
-        "h1": "Minimalist Studio Apparel & Heavyweight Hoodies",
-        "desc": "Shop heavyweight organic cotton hoodies, oversized BookTok reader t-shirts, and clean geometric engineer sweatshirts. Worldwide Printify fulfillment via Etsy checkout.",
-        "kw": "minimalist heavyweight hoodie, booktok oversized t-shirt, engineer crewneck sweatshirt",
-        "hero_img": "assets/minimalist-bauhaus-heavyweight-hoodie.jpg",
+        "title": "Minimalist Heavyweight Hoodies, Plain Monogram Tees & BookTok Apparel",
+        "h1": "Minimalist Studio Apparel, Plain 260gsm Tees & Heavyweight Hoodies",
+        "desc": "Shop plain 260gsm embroidered monogram tees, heavyweight organic cotton hoodies, and BookTok graphics. Worldwide Printify fulfillment via Etsy checkout.",
+        "kw": "plain heavyweight t-shirt, minimalist monogram tee, minimalist heavyweight hoodie, booktok oversized t-shirt",
+        "hero_img": "assets/tee-solid-black.jpg",
+        "video_file": "assets/velora-essentials-lookbook.mp4",
     },
     "wall-art-canvas": {
         "title": "Japandi & Bauhaus Framed Gallery Canvas Wall Art",
@@ -102,12 +108,13 @@ CATEGORIES = {
         "hero_img": "assets/organic-canvas-architectural-tote-bag.jpg",
     },
     "socks": {
-        "title": "VELORA SOCKS — Designer Art-Woven Crew Socks Brand | BookTok, Bauhaus & Techwear",
-        "h1": "VELORA SOCKS — Designer Art-Woven Crew Socks",
-        "desc": "Meet VELORA SOCKS: boutique designer crew socks featuring Bauhaus geometry, Japanese indigo waves, BookTok reader motifs, sage matcha art, and celestial constellations. Worldwide Printify shipping.",
-        "kw": "velora socks, designer crew socks, bauhaus socks, booktok socks, japanese wave socks, custom art socks brand",
+        "title": "VELORA SOCKS — Designer & Plain Monogram Crew Socks Brand",
+        "h1": "VELORA SOCKS — Designer & Plain Monogram Crew Socks",
+        "desc": "Meet VELORA SOCKS: essential solid monogram socks alongside art-woven Bauhaus, Japanese Wave, BookTok, and celestial crew socks. Worldwide Printify shipping.",
+        "kw": "velora socks, plain monogram crew socks, designer crew socks, bauhaus socks, booktok socks, japanese wave socks",
         "hero_img": "assets/velora-socks-hero.jpg",
         "logo_img": "assets/velora-socks-logo.jpg",
+        "video_file": "assets/velora-socks-lookbook.mp4",
     },
 }
 
@@ -377,10 +384,10 @@ def build_home():
       </div>
     </div>
     <div class="cat-bar"><div class="cat-bar-in">
-      <button class="cat-pill active" onclick="setCat('all',this)">All Products (58)</button>
-      <a class="cat-pill" href="./socks/" style="background:#fff7ed;color:#c2410c;border-color:#fdba74;">🧦 VELORA SOCKS Brand (6) →</a>
-      <button class="cat-pill" onclick="setCat('socks',this)">Designer Socks (6)</button>
-      <button class="cat-pill" onclick="setCat('apparel-hoodies',this)">Hoodies &amp; Tees (10)</button>
+      <button class="cat-pill active" onclick="setCat('all',this)">All Products (63)</button>
+      <a class="cat-pill" href="./socks/" style="background:#fff7ed;color:#c2410c;border-color:#fdba74;">🧦 VELORA SOCKS Brand (8) →</a>
+      <button class="cat-pill" onclick="setCat('socks',this)">Designer &amp; Plain Socks (8)</button>
+      <button class="cat-pill" onclick="setCat('apparel-hoodies',this)">Hoodies &amp; Plain Tees (13)</button>
       <button class="cat-pill" onclick="setCat('wall-art-canvas',this)">Wall Art &amp; Canvas (13)</button>
       <button class="cat-pill" onclick="setCat('desk-mats-tech',this)">Extended Desk Mats (5)</button>
       <button class="cat-pill" onclick="setCat('mugs-tote-bags',this)">Mugs &amp; Tote Bags (6)</button>
@@ -404,7 +411,7 @@ def build_home():
       <div class="hero-side">
         <a href="./socks/" class="deal-box" style="border-color:#fdba74;background:linear-gradient(135deg,#fff7ed,#ffffff);">
           <img src="assets/velora-socks-logo.jpg" alt="VELORA SOCKS Brand Logo" />
-          <div><span style="font-size:10.5px;font-weight:800;color:#c2410c;">NEW BOUTIQUE LINE • 6 DESIGNS</span><h3 style="font-size:15px;font-weight:900;margin:3px 0;">VELORA SOCKS Brand</h3><strong style="font-size:15px;color:#111827;">From $14.90</strong> <span style="font-size:12px;color:#059669;font-weight:700;">Explore Line →</span></div>
+          <div><span style="font-size:10.5px;font-weight:800;color:#c2410c;">NEW BOUTIQUE LINE • 8 DESIGNS</span><h3 style="font-size:15px;font-weight:900;margin:3px 0;">VELORA SOCKS Brand</h3><strong style="font-size:15px;color:#111827;">From $14.90</strong> <span style="font-size:12px;color:#059669;font-weight:700;">Explore Line →</span></div>
         </a>
         <a href="./product/topographic-contour-extended-desk-mat/" class="deal-box">
           <img src="assets/topographic-contour-extended-desk-mat.jpg" alt="Topographic Desk Mat" />
@@ -413,13 +420,30 @@ def build_home():
       </div>
     </section>
 
+    <section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-bottom:24px;">
+      <div style="background:#0f172a;border-radius:16px;overflow:hidden;border:1px solid #1e293b;color:#fff;">
+        <video src="assets/velora-socks-lookbook.mp4" poster="assets/velora-socks-hero.jpg" autoplay muted loop playsinline controls style="width:100%;height:240px;object-fit:cover;display:block;"></video>
+        <div style="padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;">
+          <div><span style="font-size:10.5px;font-weight:800;color:#fb923c;letter-spacing:0.5px;">BRAND FILM • VELORA SOCKS</span><div style="font-size:15px;font-weight:800;margin-top:2px;">Plain Monogram &amp; Art-Woven Crew Socks</div></div>
+          <a href="./socks/" style="background:#ff6000;color:#fff;padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:800;font-size:12.5px;white-space:nowrap;">Shop Socks →</a>
+        </div>
+      </div>
+      <div style="background:#0f172a;border-radius:16px;overflow:hidden;border:1px solid #1e293b;color:#fff;">
+        <video src="assets/velora-essentials-lookbook.mp4" poster="assets/tee-solid-black.jpg" autoplay muted loop playsinline controls style="width:100%;height:240px;object-fit:cover;display:block;"></video>
+        <div style="padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;">
+          <div><span style="font-size:10.5px;font-weight:800;color:#34d399;letter-spacing:0.5px;">BRAND FILM • VELORA ESSENTIALS</span><div style="font-size:15px;font-weight:800;margin-top:2px;">260gsm Plain Monogram Tees &amp; Socks</div></div>
+          <a href="./apparel-hoodies/" style="background:#10b981;color:#fff;padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:800;font-size:12.5px;white-space:nowrap;">Shop Tees →</a>
+        </div>
+      </div>
+    </section>
+
     <section class="mp-layout" id="marketplace">
       <aside class="sidebar">
         <div class="s-group">
           <div class="s-title">Categories</div>
-          <label class="s-opt"><input type="radio" name="scat" checked onchange="setCat('all')"/> All Categories (58)</label>
-          <label class="s-opt"><input type="radio" name="scat" onchange="setCat('socks')"/> 🧦 VELORA SOCKS (6)</label>
-          <label class="s-opt"><input type="radio" name="scat" onchange="setCat('apparel-hoodies')"/> Hoodies &amp; T-Shirts (10)</label>
+          <label class="s-opt"><input type="radio" name="scat" checked onchange="setCat('all')"/> All Categories (63)</label>
+          <label class="s-opt"><input type="radio" name="scat" onchange="setCat('socks')"/> 🧦 VELORA SOCKS (8)</label>
+          <label class="s-opt"><input type="radio" name="scat" onchange="setCat('apparel-hoodies')"/> Hoodies &amp; Plain Tees (13)</label>
           <label class="s-opt"><input type="radio" name="scat" onchange="setCat('wall-art-canvas')"/> Wall Art &amp; Canvas (13)</label>
           <label class="s-opt"><input type="radio" name="scat" onchange="setCat('desk-mats-tech')"/> Extended Desk Mats (5)</label>
           <label class="s-opt"><input type="radio" name="scat" onchange="setCat('mugs-tote-bags')"/> Ceramic Mugs &amp; Totes (6)</label>
@@ -537,12 +561,14 @@ def build_category(slug, info):
             <span style="background:rgba(255,255,255,0.12);padding:6px 12px;border-radius:8px;">✓ Global Printify Fulfillment</span>
           </div>
         </div>
-        <img src="../{info['hero_img']}" alt="VELORA SOCKS Lookbook" style="width:100%;height:260px;object-fit:cover;border-radius:14px;box-shadow:0 16px 36px rgba(0,0,0,0.4);" />
+        <video src="../{info['video_file']}" poster="../{info['hero_img']}" autoplay muted loop playsinline controls style="width:100%;height:260px;object-fit:cover;border-radius:14px;box-shadow:0 16px 36px rgba(0,0,0,0.4);"></video>
       </section>"""
     else:
+        vid_block = f'<video src="../{info["video_file"]}" poster="../{info["hero_img"]}" autoplay muted loop playsinline controls style="width:100%;max-height:320px;object-fit:cover;border-radius:16px;margin-bottom:22px;box-shadow:0 12px 30px rgba(0,0,0,0.12);"></video>' if info.get("video_file") else ""
         brand_banner = f"""
       <h1 style="font-size:clamp(26px,3.5vw,38px);font-weight:900;margin-bottom:8px;">{info['h1']}</h1>
-      <p style="color:#4b5563;max-width:740px;margin-bottom:24px;">{info['desc']}</p>"""
+      <p style="color:#4b5563;max-width:740px;margin-bottom:20px;">{info['desc']}</p>
+      {vid_block}"""
     html = f"""<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
     <title>{info['title']} | VELORA ATELIER</title><meta name="description" content="{info['desc']}"/><meta name="keywords" content="{info['kw']}"/>
     <link rel="canonical" href="{SITE_BASE}/{slug}/"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
